@@ -1,0 +1,5091 @@
+{
+  "date": "2026-12-02",
+  "report_type": "evening",
+  "generated_at": "2026-12-02T17:30:46",
+  "us_macro": [
+    {
+      "symbol": "SP500",
+      "name": "S&P 500",
+      "value": 7404.2001953125,
+      "change_pct": 0.81,
+      "date": "2026-12-01"
+    },
+    {
+      "symbol": "Nasdaq",
+      "name": "Nasdaq",
+      "value": 24800.05078125,
+      "change_pct": 1.31,
+      "date": "2026-12-01"
+    },
+    {
+      "symbol": "SOX",
+      "name": "費半 (SOX)",
+      "value": 9883.1904296875,
+      "change_pct": 4.71,
+      "date": "2026-12-01"
+    },
+    {
+      "symbol": "DJI",
+      "name": "道瓊",
+      "value": 50935.328125,
+      "change_pct": 0.22,
+      "date": "2026-12-01"
+    },
+    {
+      "symbol": "Nasdaq_Fut",
+      "name": "Nasdaq 期貨",
+      "value": 27563.25,
+      "change_pct": 1.71,
+      "date": "2026-12-01"
+    },
+    {
+      "symbol": "VIX",
+      "name": "VIX",
+      "value": 19.260000228881836,
+      "change_pct": -12.3,
+      "date": "2026-12-01"
+    },
+    {
+      "symbol": "TSM",
+      "name": "台積電 ADR",
+      "value": 378.32000732421875,
+      "change_pct": 3.54,
+      "date": "2026-12-01"
+    },
+    {
+      "symbol": "EWT",
+      "name": "台灣 ETF",
+      "value": 94.05999755859375,
+      "change_pct": 3.46,
+      "date": "2026-12-01"
+    },
+    {
+      "symbol": "Gold",
+      "name": "黃金期貨",
+      "value": 3627.699951171875,
+      "change_pct": -1.04,
+      "date": "2026-12-01"
+    },
+    {
+      "symbol": "Crude_Oil",
+      "name": "布蘭特原油",
+      "value": 94.79000091552734,
+      "change_pct": -0.91,
+      "date": "2026-12-01"
+    },
+    {
+      "symbol": "DXY",
+      "name": "美元指數",
+      "value": 104.72000122070312,
+      "change_pct": 0.32,
+      "date": "2026-12-01"
+    }
+  ],
+  "asia_market": {
+    "indices": [
+      {
+        "symbol": "^N225",
+        "name": "日經225",
+        "region": "Japan",
+        "currency": "JPY",
+        "exchange": "XTKS",
+        "value": 60632.73,
+        "change_pct": 0.46,
+        "value_date": "2026-12-02",
+        "baseline_date": "2026-12-01"
+      },
+      {
+        "symbol": "^KS11",
+        "name": "KOSPI",
+        "region": "Korea",
+        "currency": "KRW",
+        "exchange": "XKRX",
+        "value": 5348.86,
+        "change_pct": 1.22,
+        "value_date": "2026-12-02",
+        "baseline_date": "2026-12-01"
+      }
+    ],
+    "summary": "日經225 60632.73 (+0.46%)；KOSPI 5348.86 (+1.22%)",
+    "source": "yfinance"
+  },
+  "sentiment": {
+    "cnn": {
+      "value": 34,
+      "label": "Fear"
+    },
+    "crypto": {
+      "value": 12,
+      "label": "Extreme Fear"
+    },
+    "tw_market": {
+      "gainers": 207,
+      "losers": 819,
+      "total": 1082
+    },
+    "tw_greed": {
+      "value": 28,
+      "label": "恐懼 (Fear)"
+    },
+    "tw_index": {
+      "date": "2026-12-02",
+      "price": 41252.01,
+      "change": -288.03,
+      "change_pct": -0.69,
+      "up_count": 207,
+      "down_count": 819,
+      "unchanged_count": 56,
+      "total_stocks": 1082,
+      "source": "market_stats_twse"
+    }
+  },
+  "institutional": {
+    "foreign_net": -2.7,
+    "trust_net": 49.0,
+    "dealer_net": -56.9,
+    "date": "2026-12-02",
+    "source": "market_stats_twse",
+    "note": "億元，當日彙總",
+    "stale": false,
+    "age_days": null,
+    "foreign_threshold": 767.4
+  },
+  "sector_flow": {
+    "top5_strong": [
+      {
+        "sector": "鋼鐵工業",
+        "market": "OTC",
+        "relative_strength": 3.02,
+        "avg_change": 3.96,
+        "rising": 5,
+        "falling": 8,
+        "change_source": "index"
+      },
+      {
+        "sector": "航運業",
+        "market": "Listed",
+        "relative_strength": 0.9,
+        "avg_change": 0.21,
+        "rising": 5,
+        "falling": 20,
+        "change_source": "index"
+      },
+      {
+        "sector": "半導體業",
+        "market": "Listed",
+        "relative_strength": 0.88,
+        "avg_change": 0.19,
+        "rising": 8,
+        "falling": 78,
+        "change_source": "index"
+      },
+      {
+        "sector": "綠能環保",
+        "market": "Listed",
+        "relative_strength": 0.83,
+        "avg_change": 0.14,
+        "rising": 4,
+        "falling": 12,
+        "change_source": "stock_mean"
+      },
+      {
+        "sector": "建材營造業",
+        "market": "Listed",
+        "relative_strength": 0.66,
+        "avg_change": -0.03,
+        "rising": 17,
+        "falling": 32,
+        "change_source": "index"
+      }
+    ],
+    "top5_weak": [
+      {
+        "sector": "電器電纜",
+        "market": "OTC",
+        "relative_strength": -6.11,
+        "avg_change": -5.17,
+        "rising": 0,
+        "falling": 1,
+        "change_source": "stock_mean"
+      },
+      {
+        "sector": "電子零組件業",
+        "market": "OTC",
+        "relative_strength": -3.67,
+        "avg_change": -2.73,
+        "rising": 18,
+        "falling": 84,
+        "change_source": "index"
+      },
+      {
+        "sector": "塑膠工業",
+        "market": "Listed",
+        "relative_strength": -3.67,
+        "avg_change": -4.36,
+        "rising": 4,
+        "falling": 17,
+        "change_source": "index"
+      },
+      {
+        "sector": "半導體業",
+        "market": "OTC",
+        "relative_strength": -3.65,
+        "avg_change": -2.71,
+        "rising": 13,
+        "falling": 92,
+        "change_source": "index"
+      },
+      {
+        "sector": "油電燃氣業",
+        "market": "Listed",
+        "relative_strength": -3.64,
+        "avg_change": -4.33,
+        "rising": 1,
+        "falling": 5,
+        "change_source": "index"
+      }
+    ],
+    "date": "2026-12-02"
+  },
+  "tw_market_internals": {
+    "turnover": {
+      "date": "2026-12-02",
+      "price": 41252.01,
+      "change": -288.03,
+      "trade_value": 1019875488256,
+      "trade_volume": 12365861881,
+      "transaction_count": 4783382,
+      "up_count": 207,
+      "down_count": 819,
+      "limit_up_count": 15,
+      "limit_down_count": 0
+    },
+    "otc_index": {
+      "date": "2026-12-02",
+      "price": 310.92,
+      "change": -6.54,
+      "trade_value": 220959151,
+      "up_count": 202,
+      "down_count": 609
+    },
+    "foreign_futures_oi": {
+      "date": "2026-12-02",
+      "contract": "臺股期貨",
+      "net_oi_vol": -108075,
+      "long_oi_vol": 7260,
+      "short_oi_vol": 115335
+    },
+    "valuation": {
+      "market_per": 19.73,
+      "market_pbr": 3.46,
+      "market_yield": 1.8,
+      "date": "2026-12-01",
+      "stale": false,
+      "age_days": 1
+    }
+  },
+  "commodity_history": {
+    "series": [
+      {
+        "symbol": "Crude_Oil",
+        "name": "Brent 原油",
+        "values": [
+          {
+            "date": "2026-10-20",
+            "raw": 108.79000091552734,
+            "normalized": 100.0
+          },
+          {
+            "date": "2026-10-21",
+            "raw": 108.81999969482422,
+            "normalized": 100.03
+          },
+          {
+            "date": "2026-10-22",
+            "raw": 113.16999816894531,
+            "normalized": 104.03
+          },
+          {
+            "date": "2026-10-23",
+            "raw": 116.72000122070312,
+            "normalized": 107.29
+          },
+          {
+            "date": "2026-10-26",
+            "raw": 115.80999755859375,
+            "normalized": 106.45
+          },
+          {
+            "date": "2026-10-27",
+            "raw": 113.87999725341797,
+            "normalized": 104.68
+          },
+          {
+            "date": "2026-10-28",
+            "raw": 115.31999969482422,
+            "normalized": 106.0
+          },
+          {
+            "date": "2026-10-29",
+            "raw": 114.87999725341797,
+            "normalized": 105.6
+          },
+          {
+            "date": "2026-10-30",
+            "raw": 117.63999938964844,
+            "normalized": 108.13
+          },
+          {
+            "date": "2026-11-02",
+            "raw": 104.7699966430664,
+            "normalized": 96.3
+          },
+          {
+            "date": "2026-11-03",
+            "raw": 103.5999984741211,
+            "normalized": 95.23
+          },
+          {
+            "date": "2026-11-04",
+            "raw": 94.62000274658203,
+            "normalized": 86.97
+          },
+          {
+            "date": "2026-11-05",
+            "raw": 98.29000091552734,
+            "normalized": 90.35
+          },
+          {
+            "date": "2026-11-06",
+            "raw": 98.31999969482422,
+            "normalized": 90.38
+          },
+          {
+            "date": "2026-11-09",
+            "raw": 92.56999969482422,
+            "normalized": 85.09
+          },
+          {
+            "date": "2026-11-10",
+            "raw": 91.48999786376953,
+            "normalized": 84.1
+          },
+          {
+            "date": "2026-11-11",
+            "raw": 92.76000213623047,
+            "normalized": 85.27
+          },
+          {
+            "date": "2026-11-12",
+            "raw": 95.81999969482422,
+            "normalized": 88.08
+          },
+          {
+            "date": "2026-11-13",
+            "raw": 95.83999633789062,
+            "normalized": 88.1
+          },
+          {
+            "date": "2026-11-16",
+            "raw": 92.44000244140625,
+            "normalized": 84.97
+          },
+          {
+            "date": "2026-11-17",
+            "raw": 93.13999938964844,
+            "normalized": 85.61
+          },
+          {
+            "date": "2026-11-18",
+            "raw": 91.94999694824219,
+            "normalized": 84.52
+          },
+          {
+            "date": "2026-11-19",
+            "raw": 91.9800033569336,
+            "normalized": 84.55
+          },
+          {
+            "date": "2026-11-20",
+            "raw": 92.56999969482422,
+            "normalized": 85.09
+          },
+          {
+            "date": "2026-11-23",
+            "raw": 89.37000274658203,
+            "normalized": 82.15
+          },
+          {
+            "date": "2026-11-24",
+            "raw": 91.4000015258789,
+            "normalized": 84.02
+          },
+          {
+            "date": "2026-11-25",
+            "raw": 94.61000061035156,
+            "normalized": 86.97
+          },
+          {
+            "date": "2026-11-27",
+            "raw": 95.44000244140625,
+            "normalized": 87.73
+          },
+          {
+            "date": "2026-11-30",
+            "raw": 95.66000366210938,
+            "normalized": 87.93
+          },
+          {
+            "date": "2026-12-01",
+            "raw": 94.79000091552734,
+            "normalized": 87.13
+          }
+        ],
+        "latest": 94.79000091552734,
+        "change_pct": -0.91
+      },
+      {
+        "symbol": "Gold",
+        "name": "黃金",
+        "values": [
+          {
+            "date": "2026-10-20",
+            "raw": 4142.60009765625,
+            "normalized": 100.0
+          },
+          {
+            "date": "2026-10-21",
+            "raw": 4150.0,
+            "normalized": 100.18
+          },
+          {
+            "date": "2026-10-22",
+            "raw": 4060.39990234375,
+            "normalized": 98.02
+          },
+          {
+            "date": "2026-10-23",
+            "raw": 4007.89990234375,
+            "normalized": 96.75
+          },
+          {
+            "date": "2026-10-26",
+            "raw": 4038.39990234375,
+            "normalized": 97.48
+          },
+          {
+            "date": "2026-10-27",
+            "raw": 4074.60009765625,
+            "normalized": 98.36
+          },
+          {
+            "date": "2026-10-28",
+            "raw": 4051.60009765625,
+            "normalized": 97.8
+          },
+          {
+            "date": "2026-10-29",
+            "raw": 4031.39990234375,
+            "normalized": 97.32
+          },
+          {
+            "date": "2026-10-30",
+            "raw": 3898.89990234375,
+            "normalized": 94.12
+          },
+          {
+            "date": "2026-11-02",
+            "raw": 3969.60009765625,
+            "normalized": 95.82
+          },
+          {
+            "date": "2026-11-03",
+            "raw": 3940.39990234375,
+            "normalized": 95.12
+          },
+          {
+            "date": "2026-11-04",
+            "raw": 4073.0,
+            "normalized": 98.32
+          },
+          {
+            "date": "2026-11-05",
+            "raw": 4113.5,
+            "normalized": 99.3
+          },
+          {
+            "date": "2026-11-06",
+            "raw": 4074.89990234375,
+            "normalized": 98.37
+          },
+          {
+            "date": "2026-11-09",
+            "raw": 4114.5,
+            "normalized": 99.32
+          },
+          {
+            "date": "2026-11-10",
+            "raw": 4030.199951171875,
+            "normalized": 97.29
+          },
+          {
+            "date": "2026-11-11",
+            "raw": 4000.5,
+            "normalized": 96.57
+          },
+          {
+            "date": "2026-11-12",
+            "raw": 3885.300048828125,
+            "normalized": 93.79
+          },
+          {
+            "date": "2026-11-13",
+            "raw": 3886.300048828125,
+            "normalized": 93.81
+          },
+          {
+            "date": "2026-11-16",
+            "raw": 3853.0,
+            "normalized": 93.01
+          },
+          {
+            "date": "2026-11-17",
+            "raw": 3864.199951171875,
+            "normalized": 93.28
+          },
+          {
+            "date": "2026-11-18",
+            "raw": 3741.89990234375,
+            "normalized": 90.33
+          },
+          {
+            "date": "2026-11-19",
+            "raw": 3685.5,
+            "normalized": 88.97
+          },
+          {
+            "date": "2026-11-20",
+            "raw": 3515.39990234375,
+            "normalized": 84.86
+          },
+          {
+            "date": "2026-11-23",
+            "raw": 3651.39990234375,
+            "normalized": 88.14
+          },
+          {
+            "date": "2026-11-24",
+            "raw": 3561.89990234375,
+            "normalized": 85.98
+          },
+          {
+            "date": "2026-11-25",
+            "raw": 3535.800048828125,
+            "normalized": 85.35
+          },
+          {
+            "date": "2026-11-27",
+            "raw": 3639.60009765625,
+            "normalized": 87.86
+          },
+          {
+            "date": "2026-11-30",
+            "raw": 3665.800048828125,
+            "normalized": 88.49
+          },
+          {
+            "date": "2026-12-01",
+            "raw": 3627.699951171875,
+            "normalized": 87.57
+          }
+        ],
+        "latest": 3627.699951171875,
+        "change_pct": -1.04
+      },
+      {
+        "symbol": "DXY",
+        "name": "美元指數",
+        "values": [
+          {
+            "date": "2026-10-20",
+            "raw": 101.7300033569336,
+            "normalized": 100.0
+          },
+          {
+            "date": "2026-10-21",
+            "raw": 101.77999877929688,
+            "normalized": 100.05
+          },
+          {
+            "date": "2026-10-22",
+            "raw": 101.61000061035156,
+            "normalized": 99.88
+          },
+          {
+            "date": "2026-10-23",
+            "raw": 101.80999755859375,
+            "normalized": 100.08
+          },
+          {
+            "date": "2026-10-26",
+            "raw": 101.95999908447266,
+            "normalized": 100.23
+          },
+          {
+            "date": "2026-10-27",
+            "raw": 102.31999969482422,
+            "normalized": 100.58
+          },
+          {
+            "date": "2026-10-28",
+            "raw": 102.19000244140625,
+            "normalized": 100.45
+          },
+          {
+            "date": "2026-10-29",
+            "raw": 102.04000091552734,
+            "normalized": 100.3
+          },
+          {
+            "date": "2026-10-30",
+            "raw": 101.87999725341797,
+            "normalized": 100.15
+          },
+          {
+            "date": "2026-11-02",
+            "raw": 101.75,
+            "normalized": 100.02
+          },
+          {
+            "date": "2026-11-03",
+            "raw": 101.87000274658203,
+            "normalized": 100.14
+          },
+          {
+            "date": "2026-11-04",
+            "raw": 101.51000213623047,
+            "normalized": 99.78
+          },
+          {
+            "date": "2026-11-05",
+            "raw": 101.55000305175781,
+            "normalized": 99.82
+          },
+          {
+            "date": "2026-11-06",
+            "raw": 102.30000305175781,
+            "normalized": 100.56
+          },
+          {
+            "date": "2026-11-09",
+            "raw": 101.6500015258789,
+            "normalized": 99.92
+          },
+          {
+            "date": "2026-11-10",
+            "raw": 102.2300033569336,
+            "normalized": 100.49
+          },
+          {
+            "date": "2026-11-11",
+            "raw": 102.91000366210938,
+            "normalized": 101.16
+          },
+          {
+            "date": "2026-11-12",
+            "raw": 103.16999816894531,
+            "normalized": 101.42
+          },
+          {
+            "date": "2026-11-13",
+            "raw": 103.41000366210938,
+            "normalized": 101.65
+          },
+          {
+            "date": "2026-11-16",
+            "raw": 103.55000305175781,
+            "normalized": 101.79
+          },
+          {
+            "date": "2026-11-17",
+            "raw": 103.48999786376953,
+            "normalized": 101.73
+          },
+          {
+            "date": "2026-11-18",
+            "raw": 103.86000061035156,
+            "normalized": 102.09
+          },
+          {
+            "date": "2026-11-19",
+            "raw": 103.9000015258789,
+            "normalized": 102.13
+          },
+          {
+            "date": "2026-11-20",
+            "raw": 103.80999755859375,
+            "normalized": 102.04
+          },
+          {
+            "date": "2026-11-23",
+            "raw": 104.31999969482422,
+            "normalized": 102.55
+          },
+          {
+            "date": "2026-11-24",
+            "raw": 103.80999755859375,
+            "normalized": 102.04
+          },
+          {
+            "date": "2026-11-25",
+            "raw": 103.66999816894531,
+            "normalized": 101.91
+          },
+          {
+            "date": "2026-11-27",
+            "raw": 104.01000213623047,
+            "normalized": 102.24
+          },
+          {
+            "date": "2026-11-30",
+            "raw": 104.38999938964844,
+            "normalized": 102.61
+          },
+          {
+            "date": "2026-12-01",
+            "raw": 104.72000122070312,
+            "normalized": 102.94
+          }
+        ],
+        "latest": 104.72000122070312,
+        "change_pct": 0.32
+      }
+    ],
+    "dates": [
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01"
+    ],
+    "source": "macro_economic_data"
+  },
+  "yield_oil_history": {
+    "series": [
+      {
+        "symbol": "US_10Y",
+        "name": "美國10年期公債殖利率",
+        "values": [
+          {
+            "date": "2026-06-10",
+            "raw": 4.55,
+            "normalized": 100.0
+          },
+          {
+            "date": "2026-06-11",
+            "raw": 4.45,
+            "normalized": 97.8
+          },
+          {
+            "date": "2026-06-12",
+            "raw": 4.48,
+            "normalized": 98.46
+          },
+          {
+            "date": "2026-06-15",
+            "raw": 4.47,
+            "normalized": 98.24
+          },
+          {
+            "date": "2026-06-16",
+            "raw": 4.43,
+            "normalized": 97.36
+          },
+          {
+            "date": "2026-06-17",
+            "raw": 4.49,
+            "normalized": 98.68
+          },
+          {
+            "date": "2026-06-18",
+            "raw": 4.46,
+            "normalized": 98.02
+          },
+          {
+            "date": "2026-06-22",
+            "raw": 4.51,
+            "normalized": 99.12
+          },
+          {
+            "date": "2026-06-23",
+            "raw": 4.5,
+            "normalized": 98.9
+          },
+          {
+            "date": "2026-06-24",
+            "raw": 4.41,
+            "normalized": 96.92
+          },
+          {
+            "date": "2026-06-25",
+            "raw": 4.4,
+            "normalized": 96.7
+          },
+          {
+            "date": "2026-06-26",
+            "raw": 4.38,
+            "normalized": 96.26
+          },
+          {
+            "date": "2026-06-29",
+            "raw": 4.38,
+            "normalized": 96.26
+          },
+          {
+            "date": "2026-06-30",
+            "raw": 4.44,
+            "normalized": 97.58
+          },
+          {
+            "date": "2026-07-01",
+            "raw": 4.48,
+            "normalized": 98.46
+          },
+          {
+            "date": "2026-07-02",
+            "raw": 4.49,
+            "normalized": 98.68
+          },
+          {
+            "date": "2026-07-06",
+            "raw": 4.48,
+            "normalized": 98.46
+          },
+          {
+            "date": "2026-07-07",
+            "raw": 4.55,
+            "normalized": 100.0
+          },
+          {
+            "date": "2026-07-08",
+            "raw": 4.56,
+            "normalized": 100.22
+          },
+          {
+            "date": "2026-07-09",
+            "raw": 4.54,
+            "normalized": 99.78
+          },
+          {
+            "date": "2026-07-10",
+            "raw": 4.56,
+            "normalized": 100.22
+          },
+          {
+            "date": "2026-07-13",
+            "raw": 4.62,
+            "normalized": 101.54
+          },
+          {
+            "date": "2026-07-14",
+            "raw": 4.58,
+            "normalized": 100.66
+          },
+          {
+            "date": "2026-07-15",
+            "raw": 4.55,
+            "normalized": 100.0
+          },
+          {
+            "date": "2026-07-16",
+            "raw": 4.57,
+            "normalized": 100.44
+          },
+          {
+            "date": "2026-07-17",
+            "raw": 4.55,
+            "normalized": 100.0
+          },
+          {
+            "date": "2026-07-20",
+            "raw": 4.6,
+            "normalized": 101.1
+          },
+          {
+            "date": "2026-07-21",
+            "raw": 4.63,
+            "normalized": 101.76
+          },
+          {
+            "date": "2026-07-22",
+            "raw": 4.67,
+            "normalized": 102.64
+          },
+          {
+            "date": "2026-07-23",
+            "raw": 4.71,
+            "normalized": 103.52
+          },
+          {
+            "date": "2026-07-24",
+            "raw": 4.69,
+            "normalized": 103.08
+          },
+          {
+            "date": "2026-07-27",
+            "raw": 4.65,
+            "normalized": 102.2
+          },
+          {
+            "date": "2026-07-28",
+            "raw": 4.61,
+            "normalized": 101.32
+          },
+          {
+            "date": "2026-07-29",
+            "raw": 4.67,
+            "normalized": 102.64
+          },
+          {
+            "date": "2026-07-30",
+            "raw": 4.68,
+            "normalized": 102.86
+          },
+          {
+            "date": "2026-07-31",
+            "raw": 4.75,
+            "normalized": 104.4
+          },
+          {
+            "date": "2026-08-03",
+            "raw": 4.7,
+            "normalized": 103.3
+          },
+          {
+            "date": "2026-08-04",
+            "raw": 4.63,
+            "normalized": 101.76
+          },
+          {
+            "date": "2026-08-05",
+            "raw": 4.63,
+            "normalized": 101.76
+          },
+          {
+            "date": "2026-08-06",
+            "raw": 4.69,
+            "normalized": 103.08
+          },
+          {
+            "date": "2026-08-07",
+            "raw": 4.65,
+            "normalized": 102.2
+          },
+          {
+            "date": "2026-08-10",
+            "raw": 4.72,
+            "normalized": 103.74
+          },
+          {
+            "date": "2026-08-11",
+            "raw": 4.7,
+            "normalized": 103.3
+          },
+          {
+            "date": "2026-08-12",
+            "raw": 4.68,
+            "normalized": 102.86
+          },
+          {
+            "date": "2026-08-13",
+            "raw": 4.63,
+            "normalized": 101.76
+          },
+          {
+            "date": "2026-08-14",
+            "raw": 4.68,
+            "normalized": 102.86
+          },
+          {
+            "date": "2026-08-17",
+            "raw": 4.72,
+            "normalized": 103.74
+          },
+          {
+            "date": "2026-08-18",
+            "raw": 4.71,
+            "normalized": 103.52
+          },
+          {
+            "date": "2026-08-19",
+            "raw": 4.65,
+            "normalized": 102.2
+          },
+          {
+            "date": "2026-08-20",
+            "raw": 4.69,
+            "normalized": 103.08
+          },
+          {
+            "date": "2026-08-21",
+            "raw": 4.74,
+            "normalized": 104.18
+          },
+          {
+            "date": "2026-08-24",
+            "raw": 4.7,
+            "normalized": 103.3
+          },
+          {
+            "date": "2026-08-25",
+            "raw": 4.64,
+            "normalized": 101.98
+          },
+          {
+            "date": "2026-08-26",
+            "raw": 4.66,
+            "normalized": 102.42
+          },
+          {
+            "date": "2026-08-27",
+            "raw": 4.67,
+            "normalized": 102.64
+          },
+          {
+            "date": "2026-08-28",
+            "raw": 4.73,
+            "normalized": 103.96
+          },
+          {
+            "date": "2026-08-31",
+            "raw": 4.75,
+            "normalized": 104.4
+          },
+          {
+            "date": "2026-09-01",
+            "raw": 4.79,
+            "normalized": 105.27
+          },
+          {
+            "date": "2026-09-02",
+            "raw": 4.79,
+            "normalized": 105.27
+          },
+          {
+            "date": "2026-09-03",
+            "raw": 4.77,
+            "normalized": 104.84
+          },
+          {
+            "date": "2026-09-04",
+            "raw": 4.78,
+            "normalized": 105.05
+          },
+          {
+            "date": "2026-09-08",
+            "raw": 4.8,
+            "normalized": 105.49
+          },
+          {
+            "date": "2026-09-09",
+            "raw": 4.83,
+            "normalized": 106.15
+          },
+          {
+            "date": "2026-09-10",
+            "raw": 4.95,
+            "normalized": 108.79
+          },
+          {
+            "date": "2026-09-11",
+            "raw": 4.96,
+            "normalized": 109.01
+          },
+          {
+            "date": "2026-09-14",
+            "raw": 4.97,
+            "normalized": 109.23
+          },
+          {
+            "date": "2026-09-15",
+            "raw": 5.0,
+            "normalized": 109.89
+          },
+          {
+            "date": "2026-09-16",
+            "raw": 5.01,
+            "normalized": 110.11
+          },
+          {
+            "date": "2026-09-17",
+            "raw": 4.94,
+            "normalized": 108.57
+          },
+          {
+            "date": "2026-09-18",
+            "raw": 5.01,
+            "normalized": 110.11
+          },
+          {
+            "date": "2026-09-21",
+            "raw": 4.96,
+            "normalized": 109.01
+          },
+          {
+            "date": "2026-09-22",
+            "raw": 4.96,
+            "normalized": 109.01
+          },
+          {
+            "date": "2026-09-23",
+            "raw": 5.11,
+            "normalized": 112.31
+          },
+          {
+            "date": "2026-09-24",
+            "raw": 5.18,
+            "normalized": 113.85
+          },
+          {
+            "date": "2026-09-25",
+            "raw": 5.17,
+            "normalized": 113.63
+          },
+          {
+            "date": "2026-09-28",
+            "raw": 5.24,
+            "normalized": 115.16
+          },
+          {
+            "date": "2026-09-29",
+            "raw": 5.26,
+            "normalized": 115.6
+          },
+          {
+            "date": "2026-09-30",
+            "raw": 5.29,
+            "normalized": 116.26
+          },
+          {
+            "date": "2026-10-01",
+            "raw": 5.24,
+            "normalized": 115.16
+          },
+          {
+            "date": "2026-10-02",
+            "raw": 5.28,
+            "normalized": 116.04
+          },
+          {
+            "date": "2026-10-05",
+            "raw": 5.31,
+            "normalized": 116.7
+          },
+          {
+            "date": "2026-10-06",
+            "raw": 5.27,
+            "normalized": 115.82
+          },
+          {
+            "date": "2026-10-07",
+            "raw": 5.28,
+            "normalized": 116.04
+          },
+          {
+            "date": "2026-10-08",
+            "raw": 5.22,
+            "normalized": 114.73
+          },
+          {
+            "date": "2026-10-09",
+            "raw": 5.24,
+            "normalized": 115.16
+          },
+          {
+            "date": "2026-10-13",
+            "raw": 5.21,
+            "normalized": 114.51
+          },
+          {
+            "date": "2026-10-14",
+            "raw": 5.19,
+            "normalized": 114.07
+          },
+          {
+            "date": "2026-10-15",
+            "raw": 5.1,
+            "normalized": 112.09
+          },
+          {
+            "date": "2026-10-16",
+            "raw": 5.09,
+            "normalized": 111.87
+          },
+          {
+            "date": "2026-10-19",
+            "raw": 5.15,
+            "normalized": 113.19
+          },
+          {
+            "date": "2026-10-20",
+            "raw": 5.12,
+            "normalized": 112.53
+          },
+          {
+            "date": "2026-10-21",
+            "raw": 5.13,
+            "normalized": 112.75
+          },
+          {
+            "date": "2026-10-22",
+            "raw": 4.96,
+            "normalized": 109.01
+          },
+          {
+            "date": "2026-10-23",
+            "raw": 5.0,
+            "normalized": 109.89
+          },
+          {
+            "date": "2026-10-26",
+            "raw": 5.0,
+            "normalized": 109.89
+          },
+          {
+            "date": "2026-10-27",
+            "raw": 4.99,
+            "normalized": 109.67
+          },
+          {
+            "date": "2026-10-28",
+            "raw": 5.05,
+            "normalized": 110.99
+          },
+          {
+            "date": "2026-10-29",
+            "raw": 4.98,
+            "normalized": 109.45
+          },
+          {
+            "date": "2026-10-30",
+            "raw": 4.94,
+            "normalized": 108.57
+          },
+          {
+            "date": "2026-11-02",
+            "raw": 4.91,
+            "normalized": 107.91
+          },
+          {
+            "date": "2026-11-03",
+            "raw": 4.95,
+            "normalized": 108.79
+          },
+          {
+            "date": "2026-11-04",
+            "raw": 4.9,
+            "normalized": 107.69
+          },
+          {
+            "date": "2026-11-05",
+            "raw": 4.84,
+            "normalized": 106.37
+          },
+          {
+            "date": "2026-11-06",
+            "raw": 4.86,
+            "normalized": 106.81
+          },
+          {
+            "date": "2026-11-09",
+            "raw": 4.88,
+            "normalized": 107.25
+          },
+          {
+            "date": "2026-11-10",
+            "raw": 4.98,
+            "normalized": 109.45
+          },
+          {
+            "date": "2026-11-12",
+            "raw": 5.1,
+            "normalized": 112.09
+          },
+          {
+            "date": "2026-11-13",
+            "raw": 5.15,
+            "normalized": 113.19
+          },
+          {
+            "date": "2026-11-16",
+            "raw": 5.12,
+            "normalized": 112.53
+          },
+          {
+            "date": "2026-11-17",
+            "raw": 5.1,
+            "normalized": 112.09
+          },
+          {
+            "date": "2026-11-18",
+            "raw": 5.07,
+            "normalized": 111.43
+          },
+          {
+            "date": "2026-11-19",
+            "raw": 5.04,
+            "normalized": 110.77
+          },
+          {
+            "date": "2026-11-20",
+            "raw": 4.92,
+            "normalized": 108.13
+          },
+          {
+            "date": "2026-11-23",
+            "raw": 4.92,
+            "normalized": 108.13
+          },
+          {
+            "date": "2026-11-24",
+            "raw": 4.91,
+            "normalized": 107.91
+          },
+          {
+            "date": "2026-11-25",
+            "raw": 4.85,
+            "normalized": 106.59
+          },
+          {
+            "date": "2026-11-27",
+            "raw": 4.94,
+            "normalized": 108.57
+          },
+          {
+            "date": "2026-11-30",
+            "raw": 4.93,
+            "normalized": 108.35
+          }
+        ],
+        "latest": 4.93,
+        "change_pct": -0.2
+      },
+      {
+        "symbol": "Crude_Oil",
+        "name": "Brent 原油",
+        "values": [
+          {
+            "date": "2026-06-10",
+            "raw": 93.0999984741211,
+            "normalized": 100.0
+          },
+          {
+            "date": "2026-06-11",
+            "raw": 90.37999725341797,
+            "normalized": 97.08
+          },
+          {
+            "date": "2026-06-12",
+            "raw": 87.33000183105469,
+            "normalized": 93.8
+          },
+          {
+            "date": "2026-06-15",
+            "raw": 83.16999816894531,
+            "normalized": 89.33
+          },
+          {
+            "date": "2026-06-16",
+            "raw": 78.95999908447266,
+            "normalized": 84.81
+          },
+          {
+            "date": "2026-06-17",
+            "raw": 79.55000305175781,
+            "normalized": 85.45
+          },
+          {
+            "date": "2026-06-18",
+            "raw": 79.8499984741211,
+            "normalized": 85.77
+          },
+          {
+            "date": "2026-06-22",
+            "raw": 77.9000015258789,
+            "normalized": 83.67
+          },
+          {
+            "date": "2026-06-23",
+            "raw": 77.08000183105469,
+            "normalized": 82.79
+          },
+          {
+            "date": "2026-06-24",
+            "raw": 73.73999786376953,
+            "normalized": 79.21
+          },
+          {
+            "date": "2026-06-25",
+            "raw": 75.26000213623047,
+            "normalized": 80.84
+          },
+          {
+            "date": "2026-06-26",
+            "raw": 71.98999786376953,
+            "normalized": 77.33
+          },
+          {
+            "date": "2026-06-29",
+            "raw": 73.1500015258789,
+            "normalized": 78.57
+          },
+          {
+            "date": "2026-06-30",
+            "raw": 72.91999816894531,
+            "normalized": 78.32
+          },
+          {
+            "date": "2026-07-01",
+            "raw": 71.56999969482422,
+            "normalized": 76.87
+          },
+          {
+            "date": "2026-07-02",
+            "raw": 71.80000305175781,
+            "normalized": 77.12
+          },
+          {
+            "date": "2026-07-06",
+            "raw": 71.98999786376953,
+            "normalized": 77.33
+          },
+          {
+            "date": "2026-07-07",
+            "raw": 74.16000366210938,
+            "normalized": 79.66
+          },
+          {
+            "date": "2026-07-08",
+            "raw": 78.0199966430664,
+            "normalized": 83.8
+          },
+          {
+            "date": "2026-07-09",
+            "raw": 76.30000305175781,
+            "normalized": 81.95
+          },
+          {
+            "date": "2026-07-10",
+            "raw": 76.01000213623047,
+            "normalized": 81.64
+          },
+          {
+            "date": "2026-07-13",
+            "raw": 83.30000305175781,
+            "normalized": 89.47
+          },
+          {
+            "date": "2026-07-14",
+            "raw": 84.7300033569336,
+            "normalized": 91.01
+          },
+          {
+            "date": "2026-07-15",
+            "raw": 84.94999694824219,
+            "normalized": 91.25
+          },
+          {
+            "date": "2026-07-16",
+            "raw": 84.2300033569336,
+            "normalized": 90.47
+          },
+          {
+            "date": "2026-07-17",
+            "raw": 88.0999984741211,
+            "normalized": 94.63
+          },
+          {
+            "date": "2026-07-20",
+            "raw": 89.22000122070312,
+            "normalized": 95.83
+          },
+          {
+            "date": "2026-07-21",
+            "raw": 91.01000213623047,
+            "normalized": 97.76
+          },
+          {
+            "date": "2026-07-22",
+            "raw": 94.06999969482422,
+            "normalized": 101.04
+          },
+          {
+            "date": "2026-07-23",
+            "raw": 100.69000244140625,
+            "normalized": 108.15
+          },
+          {
+            "date": "2026-07-24",
+            "raw": 96.77999877929688,
+            "normalized": 103.95
+          },
+          {
+            "date": "2026-07-27",
+            "raw": 88.36000061035156,
+            "normalized": 94.91
+          },
+          {
+            "date": "2026-07-28",
+            "raw": 84.08999633789062,
+            "normalized": 90.32
+          },
+          {
+            "date": "2026-07-29",
+            "raw": 90.73999786376953,
+            "normalized": 97.47
+          },
+          {
+            "date": "2026-07-30",
+            "raw": 89.02999877929688,
+            "normalized": 95.63
+          },
+          {
+            "date": "2026-07-31",
+            "raw": 90.12000274658203,
+            "normalized": 96.8
+          },
+          {
+            "date": "2026-08-03",
+            "raw": 83.7699966430664,
+            "normalized": 89.98
+          },
+          {
+            "date": "2026-08-04",
+            "raw": 79.36000061035156,
+            "normalized": 85.24
+          },
+          {
+            "date": "2026-08-05",
+            "raw": 79.44999694824219,
+            "normalized": 85.34
+          },
+          {
+            "date": "2026-08-06",
+            "raw": 82.48999786376953,
+            "normalized": 88.6
+          },
+          {
+            "date": "2026-08-07",
+            "raw": 83.55000305175781,
+            "normalized": 89.74
+          },
+          {
+            "date": "2026-08-10",
+            "raw": 87.72000122070312,
+            "normalized": 94.22
+          },
+          {
+            "date": "2026-08-11",
+            "raw": 88.91000366210938,
+            "normalized": 95.5
+          },
+          {
+            "date": "2026-08-12",
+            "raw": 88.9800033569336,
+            "normalized": 95.57
+          },
+          {
+            "date": "2026-08-13",
+            "raw": 87.06999969482422,
+            "normalized": 93.52
+          },
+          {
+            "date": "2026-08-14",
+            "raw": 88.5199966430664,
+            "normalized": 95.08
+          },
+          {
+            "date": "2026-08-17",
+            "raw": 90.87000274658203,
+            "normalized": 97.6
+          },
+          {
+            "date": "2026-08-18",
+            "raw": 91.0199966430664,
+            "normalized": 97.77
+          },
+          {
+            "date": "2026-08-19",
+            "raw": 91.62000274658203,
+            "normalized": 98.41
+          },
+          {
+            "date": "2026-08-20",
+            "raw": 93.77999877929688,
+            "normalized": 100.73
+          },
+          {
+            "date": "2026-08-21",
+            "raw": 94.38999938964844,
+            "normalized": 101.39
+          },
+          {
+            "date": "2026-08-24",
+            "raw": 92.16999816894531,
+            "normalized": 99.0
+          },
+          {
+            "date": "2026-08-25",
+            "raw": 88.58000183105469,
+            "normalized": 95.15
+          },
+          {
+            "date": "2026-08-26",
+            "raw": 87.83999633789062,
+            "normalized": 94.35
+          },
+          {
+            "date": "2026-08-27",
+            "raw": 89.69999694824219,
+            "normalized": 96.35
+          },
+          {
+            "date": "2026-08-28",
+            "raw": 89.30999755859375,
+            "normalized": 95.93
+          },
+          {
+            "date": "2026-08-31",
+            "raw": 90.48999786376953,
+            "normalized": 97.2
+          },
+          {
+            "date": "2026-09-01",
+            "raw": 94.6500015258789,
+            "normalized": 101.66
+          },
+          {
+            "date": "2026-09-02",
+            "raw": 95.62999725341797,
+            "normalized": 102.72
+          },
+          {
+            "date": "2026-09-03",
+            "raw": 95.5199966430664,
+            "normalized": 102.6
+          },
+          {
+            "date": "2026-09-04",
+            "raw": 96.27999877929688,
+            "normalized": 103.42
+          },
+          {
+            "date": "2026-09-08",
+            "raw": 97.91999816894531,
+            "normalized": 105.18
+          },
+          {
+            "date": "2026-09-09",
+            "raw": 101.20999908447266,
+            "normalized": 108.71
+          },
+          {
+            "date": "2026-09-10",
+            "raw": 107.62999725341797,
+            "normalized": 115.61
+          },
+          {
+            "date": "2026-09-11",
+            "raw": 104.61000061035156,
+            "normalized": 112.36
+          },
+          {
+            "date": "2026-09-14",
+            "raw": 105.68000030517578,
+            "normalized": 113.51
+          },
+          {
+            "date": "2026-09-15",
+            "raw": 108.75,
+            "normalized": 116.81
+          },
+          {
+            "date": "2026-09-16",
+            "raw": 105.83000183105469,
+            "normalized": 113.67
+          },
+          {
+            "date": "2026-09-17",
+            "raw": 104.81999969482422,
+            "normalized": 112.59
+          },
+          {
+            "date": "2026-09-18",
+            "raw": 103.87000274658203,
+            "normalized": 111.57
+          },
+          {
+            "date": "2026-09-21",
+            "raw": 100.33999633789062,
+            "normalized": 107.78
+          },
+          {
+            "date": "2026-09-22",
+            "raw": 99.25,
+            "normalized": 106.61
+          },
+          {
+            "date": "2026-09-23",
+            "raw": 103.08000183105469,
+            "normalized": 110.72
+          },
+          {
+            "date": "2026-09-24",
+            "raw": 106.5999984741211,
+            "normalized": 114.5
+          },
+          {
+            "date": "2026-09-25",
+            "raw": 104.31999969482422,
+            "normalized": 112.05
+          },
+          {
+            "date": "2026-09-28",
+            "raw": 105.27999877929688,
+            "normalized": 113.08
+          },
+          {
+            "date": "2026-09-29",
+            "raw": 102.58999633789062,
+            "normalized": 110.19
+          },
+          {
+            "date": "2026-09-30",
+            "raw": 103.52999877929688,
+            "normalized": 111.2
+          },
+          {
+            "date": "2026-10-01",
+            "raw": 102.30999755859375,
+            "normalized": 109.89
+          },
+          {
+            "date": "2026-10-02",
+            "raw": 102.25,
+            "normalized": 109.83
+          },
+          {
+            "date": "2026-10-05",
+            "raw": 100.31999969482422,
+            "normalized": 107.76
+          },
+          {
+            "date": "2026-10-06",
+            "raw": 100.58000183105469,
+            "normalized": 108.03
+          },
+          {
+            "date": "2026-10-07",
+            "raw": 100.19999694824219,
+            "normalized": 107.63
+          },
+          {
+            "date": "2026-10-08",
+            "raw": 104.27999877929688,
+            "normalized": 112.01
+          },
+          {
+            "date": "2026-10-09",
+            "raw": 104.72000122070312,
+            "normalized": 112.48
+          },
+          {
+            "date": "2026-10-13",
+            "raw": 105.69000244140625,
+            "normalized": 113.52
+          },
+          {
+            "date": "2026-10-14",
+            "raw": 106.05999755859375,
+            "normalized": 113.92
+          },
+          {
+            "date": "2026-10-15",
+            "raw": 105.91999816894531,
+            "normalized": 113.77
+          },
+          {
+            "date": "2026-10-16",
+            "raw": 109.86000061035156,
+            "normalized": 118.0
+          },
+          {
+            "date": "2026-10-19",
+            "raw": 109.55000305175781,
+            "normalized": 117.67
+          },
+          {
+            "date": "2026-10-20",
+            "raw": 108.79000091552734,
+            "normalized": 116.85
+          },
+          {
+            "date": "2026-10-21",
+            "raw": 108.81999969482422,
+            "normalized": 116.89
+          },
+          {
+            "date": "2026-10-22",
+            "raw": 113.16999816894531,
+            "normalized": 121.56
+          },
+          {
+            "date": "2026-10-23",
+            "raw": 116.72000122070312,
+            "normalized": 125.37
+          },
+          {
+            "date": "2026-10-26",
+            "raw": 115.80999755859375,
+            "normalized": 124.39
+          },
+          {
+            "date": "2026-10-27",
+            "raw": 113.87999725341797,
+            "normalized": 122.32
+          },
+          {
+            "date": "2026-10-28",
+            "raw": 115.31999969482422,
+            "normalized": 123.87
+          },
+          {
+            "date": "2026-10-29",
+            "raw": 114.87999725341797,
+            "normalized": 123.39
+          },
+          {
+            "date": "2026-10-30",
+            "raw": 117.63999938964844,
+            "normalized": 126.36
+          },
+          {
+            "date": "2026-11-02",
+            "raw": 104.7699966430664,
+            "normalized": 112.53
+          },
+          {
+            "date": "2026-11-03",
+            "raw": 103.5999984741211,
+            "normalized": 111.28
+          },
+          {
+            "date": "2026-11-04",
+            "raw": 94.62000274658203,
+            "normalized": 101.63
+          },
+          {
+            "date": "2026-11-05",
+            "raw": 98.29000091552734,
+            "normalized": 105.57
+          },
+          {
+            "date": "2026-11-06",
+            "raw": 98.31999969482422,
+            "normalized": 105.61
+          },
+          {
+            "date": "2026-11-09",
+            "raw": 92.56999969482422,
+            "normalized": 99.43
+          },
+          {
+            "date": "2026-11-10",
+            "raw": 91.48999786376953,
+            "normalized": 98.27
+          },
+          {
+            "date": "2026-11-12",
+            "raw": 95.81999969482422,
+            "normalized": 102.92
+          },
+          {
+            "date": "2026-11-13",
+            "raw": 95.83999633789062,
+            "normalized": 102.94
+          },
+          {
+            "date": "2026-11-16",
+            "raw": 92.44000244140625,
+            "normalized": 99.29
+          },
+          {
+            "date": "2026-11-17",
+            "raw": 93.13999938964844,
+            "normalized": 100.04
+          },
+          {
+            "date": "2026-11-18",
+            "raw": 91.94999694824219,
+            "normalized": 98.76
+          },
+          {
+            "date": "2026-11-19",
+            "raw": 91.9800033569336,
+            "normalized": 98.8
+          },
+          {
+            "date": "2026-11-20",
+            "raw": 92.56999969482422,
+            "normalized": 99.43
+          },
+          {
+            "date": "2026-11-23",
+            "raw": 89.37000274658203,
+            "normalized": 95.99
+          },
+          {
+            "date": "2026-11-24",
+            "raw": 91.4000015258789,
+            "normalized": 98.17
+          },
+          {
+            "date": "2026-11-25",
+            "raw": 94.61000061035156,
+            "normalized": 101.62
+          },
+          {
+            "date": "2026-11-27",
+            "raw": 95.44000244140625,
+            "normalized": 102.51
+          },
+          {
+            "date": "2026-11-30",
+            "raw": 95.66000366210938,
+            "normalized": 102.75
+          }
+        ],
+        "latest": 95.66000366210938,
+        "change_pct": 0.23
+      }
+    ],
+    "dates": [
+      "2026-06-10",
+      "2026-06-11",
+      "2026-06-12",
+      "2026-06-15",
+      "2026-06-16",
+      "2026-06-17",
+      "2026-06-18",
+      "2026-06-22",
+      "2026-06-23",
+      "2026-06-24",
+      "2026-06-25",
+      "2026-06-26",
+      "2026-06-29",
+      "2026-06-30",
+      "2026-07-01",
+      "2026-07-02",
+      "2026-07-06",
+      "2026-07-07",
+      "2026-07-08",
+      "2026-07-09",
+      "2026-07-10",
+      "2026-07-13",
+      "2026-07-14",
+      "2026-07-15",
+      "2026-07-16",
+      "2026-07-17",
+      "2026-07-20",
+      "2026-07-21",
+      "2026-07-22",
+      "2026-07-23",
+      "2026-07-24",
+      "2026-07-27",
+      "2026-07-28",
+      "2026-07-29",
+      "2026-07-30",
+      "2026-07-31",
+      "2026-08-03",
+      "2026-08-04",
+      "2026-08-05",
+      "2026-08-06",
+      "2026-08-07",
+      "2026-08-10",
+      "2026-08-11",
+      "2026-08-12",
+      "2026-08-13",
+      "2026-08-14",
+      "2026-08-17",
+      "2026-08-18",
+      "2026-08-19",
+      "2026-08-20",
+      "2026-08-21",
+      "2026-08-24",
+      "2026-08-25",
+      "2026-08-26",
+      "2026-08-27",
+      "2026-08-28",
+      "2026-08-31",
+      "2026-09-01",
+      "2026-09-02",
+      "2026-09-03",
+      "2026-09-04",
+      "2026-09-08",
+      "2026-09-09",
+      "2026-09-10",
+      "2026-09-11",
+      "2026-09-14",
+      "2026-09-15",
+      "2026-09-16",
+      "2026-09-17",
+      "2026-09-18",
+      "2026-09-21",
+      "2026-09-22",
+      "2026-09-23",
+      "2026-09-24",
+      "2026-09-25",
+      "2026-09-28",
+      "2026-09-29",
+      "2026-09-30",
+      "2026-10-01",
+      "2026-10-02",
+      "2026-10-05",
+      "2026-10-06",
+      "2026-10-07",
+      "2026-10-08",
+      "2026-10-09",
+      "2026-10-13",
+      "2026-10-14",
+      "2026-10-15",
+      "2026-10-16",
+      "2026-10-19",
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-27",
+      "2026-11-30"
+    ],
+    "source": "macro_economic_data"
+  },
+  "us_sector_history": {
+    "series": [
+      {
+        "symbol": "XLC",
+        "name": "通訊服務",
+        "values": [
+          {
+            "date": "2026-10-20",
+            "raw": 110.19000244140625,
+            "normalized": 100.0
+          },
+          {
+            "date": "2026-10-21",
+            "raw": 108.97000122070312,
+            "normalized": 98.89
+          },
+          {
+            "date": "2026-10-22",
+            "raw": 107.41999816894531,
+            "normalized": 97.49
+          },
+          {
+            "date": "2026-10-23",
+            "raw": 105.51000213623047,
+            "normalized": 95.75
+          },
+          {
+            "date": "2026-10-26",
+            "raw": 103.8499984741211,
+            "normalized": 94.25
+          },
+          {
+            "date": "2026-10-27",
+            "raw": 103.58000183105469,
+            "normalized": 94.0
+          },
+          {
+            "date": "2026-10-28",
+            "raw": 103.13999938964844,
+            "normalized": 93.6
+          },
+          {
+            "date": "2026-10-29",
+            "raw": 101.20999908447266,
+            "normalized": 91.85
+          },
+          {
+            "date": "2026-10-30",
+            "raw": 99.9000015258789,
+            "normalized": 90.66
+          },
+          {
+            "date": "2026-11-02",
+            "raw": 100.26000213623047,
+            "normalized": 90.99
+          },
+          {
+            "date": "2026-11-03",
+            "raw": 101.44000244140625,
+            "normalized": 92.06
+          },
+          {
+            "date": "2026-11-04",
+            "raw": 104.95999908447266,
+            "normalized": 95.25
+          },
+          {
+            "date": "2026-11-05",
+            "raw": 104.33999633789062,
+            "normalized": 94.69
+          },
+          {
+            "date": "2026-11-06",
+            "raw": 104.79000091552734,
+            "normalized": 95.1
+          },
+          {
+            "date": "2026-11-09",
+            "raw": 107.36000061035156,
+            "normalized": 97.43
+          },
+          {
+            "date": "2026-11-10",
+            "raw": 107.76000213623047,
+            "normalized": 97.79
+          },
+          {
+            "date": "2026-11-11",
+            "raw": 108.5999984741211,
+            "normalized": 98.56
+          },
+          {
+            "date": "2026-11-12",
+            "raw": 107.55999755859375,
+            "normalized": 97.61
+          },
+          {
+            "date": "2026-11-13",
+            "raw": 108.69000244140625,
+            "normalized": 98.64
+          },
+          {
+            "date": "2026-11-16",
+            "raw": 106.81999969482422,
+            "normalized": 96.94
+          },
+          {
+            "date": "2026-11-17",
+            "raw": 105.26000213623047,
+            "normalized": 95.53
+          },
+          {
+            "date": "2026-11-18",
+            "raw": 105.58000183105469,
+            "normalized": 95.82
+          },
+          {
+            "date": "2026-11-19",
+            "raw": 102.76000213623047,
+            "normalized": 93.26
+          },
+          {
+            "date": "2026-11-20",
+            "raw": 100.02999877929688,
+            "normalized": 90.78
+          },
+          {
+            "date": "2026-11-23",
+            "raw": 103.5999984741211,
+            "normalized": 94.02
+          },
+          {
+            "date": "2026-11-24",
+            "raw": 104.44999694824219,
+            "normalized": 94.79
+          },
+          {
+            "date": "2026-11-25",
+            "raw": 105.37999725341797,
+            "normalized": 95.63
+          },
+          {
+            "date": "2026-11-27",
+            "raw": 107.4800033569336,
+            "normalized": 97.54
+          },
+          {
+            "date": "2026-11-30",
+            "raw": 109.26000213623047,
+            "normalized": 99.16
+          },
+          {
+            "date": "2026-12-01",
+            "raw": 110.88999938964844,
+            "normalized": 100.64
+          }
+        ],
+        "latest": 110.88999938964844,
+        "change_pct": 1.49
+      },
+      {
+        "symbol": "XLE",
+        "name": "能源",
+        "values": [
+          {
+            "date": "2026-10-20",
+            "raw": 67.97000122070312,
+            "normalized": 100.0
+          },
+          {
+            "date": "2026-10-21",
+            "raw": 68.16000366210938,
+            "normalized": 100.28
+          },
+          {
+            "date": "2026-10-22",
+            "raw": 67.56999969482422,
+            "normalized": 99.41
+          },
+          {
+            "date": "2026-10-23",
+            "raw": 69.33000183105469,
+            "normalized": 102.0
+          },
+          {
+            "date": "2026-10-26",
+            "raw": 69.63999938964844,
+            "normalized": 102.46
+          },
+          {
+            "date": "2026-10-27",
+            "raw": 68.20999908447266,
+            "normalized": 100.35
+          },
+          {
+            "date": "2026-10-28",
+            "raw": 68.44999694824219,
+            "normalized": 100.71
+          },
+          {
+            "date": "2026-10-29",
+            "raw": 68.70999908447266,
+            "normalized": 101.09
+          },
+          {
+            "date": "2026-10-30",
+            "raw": 70.0199966430664,
+            "normalized": 103.02
+          },
+          {
+            "date": "2026-11-02",
+            "raw": 67.25,
+            "normalized": 98.94
+          },
+          {
+            "date": "2026-11-03",
+            "raw": 66.68000030517578,
+            "normalized": 98.1
+          },
+          {
+            "date": "2026-11-04",
+            "raw": 63.52000045776367,
+            "normalized": 93.45
+          },
+          {
+            "date": "2026-11-05",
+            "raw": 61.630001068115234,
+            "normalized": 90.67
+          },
+          {
+            "date": "2026-11-06",
+            "raw": 61.619998931884766,
+            "normalized": 90.66
+          },
+          {
+            "date": "2026-11-09",
+            "raw": 61.939998626708984,
+            "normalized": 91.13
+          },
+          {
+            "date": "2026-11-10",
+            "raw": 62.209999084472656,
+            "normalized": 91.53
+          },
+          {
+            "date": "2026-11-11",
+            "raw": 63.369998931884766,
+            "normalized": 93.23
+          },
+          {
+            "date": "2026-11-12",
+            "raw": 64.33000183105469,
+            "normalized": 94.64
+          },
+          {
+            "date": "2026-11-13",
+            "raw": 64.95999908447266,
+            "normalized": 95.57
+          },
+          {
+            "date": "2026-11-16",
+            "raw": 63.689998626708984,
+            "normalized": 93.7
+          },
+          {
+            "date": "2026-11-17",
+            "raw": 63.36000061035156,
+            "normalized": 93.22
+          },
+          {
+            "date": "2026-11-18",
+            "raw": 61.290000915527344,
+            "normalized": 90.17
+          },
+          {
+            "date": "2026-11-19",
+            "raw": 60.88999938964844,
+            "normalized": 89.58
+          },
+          {
+            "date": "2026-11-20",
+            "raw": 60.5099983215332,
+            "normalized": 89.02
+          },
+          {
+            "date": "2026-11-23",
+            "raw": 59.869998931884766,
+            "normalized": 88.08
+          },
+          {
+            "date": "2026-11-24",
+            "raw": 60.45000076293945,
+            "normalized": 88.94
+          },
+          {
+            "date": "2026-11-25",
+            "raw": 60.900001525878906,
+            "normalized": 89.6
+          },
+          {
+            "date": "2026-11-27",
+            "raw": 61.66999816894531,
+            "normalized": 90.73
+          },
+          {
+            "date": "2026-11-30",
+            "raw": 62.220001220703125,
+            "normalized": 91.54
+          },
+          {
+            "date": "2026-12-01",
+            "raw": 63.09000015258789,
+            "normalized": 92.82
+          }
+        ],
+        "latest": 63.09000015258789,
+        "change_pct": 1.4
+      },
+      {
+        "symbol": "XLF",
+        "name": "金融",
+        "values": [
+          {
+            "date": "2026-10-20",
+            "raw": 55.720001220703125,
+            "normalized": 100.0
+          },
+          {
+            "date": "2026-10-21",
+            "raw": 56.040000915527344,
+            "normalized": 100.57
+          },
+          {
+            "date": "2026-10-22",
+            "raw": 56.650001525878906,
+            "normalized": 101.67
+          },
+          {
+            "date": "2026-10-23",
+            "raw": 55.900001525878906,
+            "normalized": 100.32
+          },
+          {
+            "date": "2026-10-26",
+            "raw": 56.02000045776367,
+            "normalized": 100.54
+          },
+          {
+            "date": "2026-10-27",
+            "raw": 55.880001068115234,
+            "normalized": 100.29
+          },
+          {
+            "date": "2026-10-28",
+            "raw": 56.130001068115234,
+            "normalized": 100.74
+          },
+          {
+            "date": "2026-10-29",
+            "raw": 56.939998626708984,
+            "normalized": 102.19
+          },
+          {
+            "date": "2026-10-30",
+            "raw": 56.5099983215332,
+            "normalized": 101.42
+          },
+          {
+            "date": "2026-11-02",
+            "raw": 57.560001373291016,
+            "normalized": 103.3
+          },
+          {
+            "date": "2026-11-03",
+            "raw": 57.189998626708984,
+            "normalized": 102.64
+          },
+          {
+            "date": "2026-11-04",
+            "raw": 59.20000076293945,
+            "normalized": 106.25
+          },
+          {
+            "date": "2026-11-05",
+            "raw": 57.5,
+            "normalized": 103.19
+          },
+          {
+            "date": "2026-11-06",
+            "raw": 57.15999984741211,
+            "normalized": 102.58
+          },
+          {
+            "date": "2026-11-09",
+            "raw": 57.9900016784668,
+            "normalized": 104.07
+          },
+          {
+            "date": "2026-11-10",
+            "raw": 58.290000915527344,
+            "normalized": 104.61
+          },
+          {
+            "date": "2026-11-11",
+            "raw": 58.630001068115234,
+            "normalized": 105.22
+          },
+          {
+            "date": "2026-11-12",
+            "raw": 58.209999084472656,
+            "normalized": 104.47
+          },
+          {
+            "date": "2026-11-13",
+            "raw": 58.68000030517578,
+            "normalized": 105.31
+          },
+          {
+            "date": "2026-11-16",
+            "raw": 58.18000030517578,
+            "normalized": 104.41
+          },
+          {
+            "date": "2026-11-17",
+            "raw": 57.06999969482422,
+            "normalized": 102.42
+          },
+          {
+            "date": "2026-11-18",
+            "raw": 56.41999816894531,
+            "normalized": 101.26
+          },
+          {
+            "date": "2026-11-19",
+            "raw": 55.58000183105469,
+            "normalized": 99.75
+          },
+          {
+            "date": "2026-11-20",
+            "raw": 54.56999969482422,
+            "normalized": 97.94
+          },
+          {
+            "date": "2026-11-23",
+            "raw": 55.650001525878906,
+            "normalized": 99.87
+          },
+          {
+            "date": "2026-11-24",
+            "raw": 56.11000061035156,
+            "normalized": 100.7
+          },
+          {
+            "date": "2026-11-25",
+            "raw": 56.5099983215332,
+            "normalized": 101.42
+          },
+          {
+            "date": "2026-11-27",
+            "raw": 57.15999984741211,
+            "normalized": 102.58
+          },
+          {
+            "date": "2026-11-30",
+            "raw": 56.869998931884766,
+            "normalized": 102.06
+          },
+          {
+            "date": "2026-12-01",
+            "raw": 56.84000015258789,
+            "normalized": 102.01
+          }
+        ],
+        "latest": 56.84000015258789,
+        "change_pct": -0.05
+      },
+      {
+        "symbol": "XLI",
+        "name": "工業",
+        "values": [
+          {
+            "date": "2026-10-20",
+            "raw": 166.8000030517578,
+            "normalized": 100.0
+          },
+          {
+            "date": "2026-10-21",
+            "raw": 168.30999755859375,
+            "normalized": 100.91
+          },
+          {
+            "date": "2026-10-22",
+            "raw": 166.72999572753906,
+            "normalized": 99.96
+          },
+          {
+            "date": "2026-10-23",
+            "raw": 164.6199951171875,
+            "normalized": 98.69
+          },
+          {
+            "date": "2026-10-26",
+            "raw": 166.9600067138672,
+            "normalized": 100.1
+          },
+          {
+            "date": "2026-10-27",
+            "raw": 167.9199981689453,
+            "normalized": 100.67
+          },
+          {
+            "date": "2026-10-28",
+            "raw": 168.49000549316406,
+            "normalized": 101.01
+          },
+          {
+            "date": "2026-10-29",
+            "raw": 170.1300048828125,
+            "normalized": 102.0
+          },
+          {
+            "date": "2026-10-30",
+            "raw": 167.39999389648438,
+            "normalized": 100.36
+          },
+          {
+            "date": "2026-11-02",
+            "raw": 169.7100067138672,
+            "normalized": 101.74
+          },
+          {
+            "date": "2026-11-03",
+            "raw": 171.32000732421875,
+            "normalized": 102.71
+          },
+          {
+            "date": "2026-11-04",
+            "raw": 169.4600067138672,
+            "normalized": 101.59
+          },
+          {
+            "date": "2026-11-05",
+            "raw": 162.47000122070312,
+            "normalized": 97.4
+          },
+          {
+            "date": "2026-11-06",
+            "raw": 162.6699981689453,
+            "normalized": 97.52
+          },
+          {
+            "date": "2026-11-09",
+            "raw": 168.88999938964844,
+            "normalized": 101.25
+          },
+          {
+            "date": "2026-11-10",
+            "raw": 168.72999572753906,
+            "normalized": 101.16
+          },
+          {
+            "date": "2026-11-11",
+            "raw": 170.97000122070312,
+            "normalized": 102.5
+          },
+          {
+            "date": "2026-11-12",
+            "raw": 169.44000244140625,
+            "normalized": 101.58
+          },
+          {
+            "date": "2026-11-13",
+            "raw": 168.77999877929688,
+            "normalized": 101.19
+          },
+          {
+            "date": "2026-11-16",
+            "raw": 165.66000366210938,
+            "normalized": 99.32
+          },
+          {
+            "date": "2026-11-17",
+            "raw": 164.75,
+            "normalized": 98.77
+          },
+          {
+            "date": "2026-11-18",
+            "raw": 164.66000366210938,
+            "normalized": 98.72
+          },
+          {
+            "date": "2026-11-19",
+            "raw": 161.36000061035156,
+            "normalized": 96.74
+          },
+          {
+            "date": "2026-11-20",
+            "raw": 156.3699951171875,
+            "normalized": 93.75
+          },
+          {
+            "date": "2026-11-23",
+            "raw": 162.47000122070312,
+            "normalized": 97.4
+          },
+          {
+            "date": "2026-11-24",
+            "raw": 161.61000061035156,
+            "normalized": 96.89
+          },
+          {
+            "date": "2026-11-25",
+            "raw": 162.9499969482422,
+            "normalized": 97.69
+          },
+          {
+            "date": "2026-11-27",
+            "raw": 165.55999755859375,
+            "normalized": 99.26
+          },
+          {
+            "date": "2026-11-30",
+            "raw": 166.9499969482422,
+            "normalized": 100.09
+          },
+          {
+            "date": "2026-12-01",
+            "raw": 170.02000427246094,
+            "normalized": 101.93
+          }
+        ],
+        "latest": 170.02000427246094,
+        "change_pct": 1.84
+      },
+      {
+        "symbol": "XLK",
+        "name": "科技",
+        "values": [
+          {
+            "date": "2026-10-20",
+            "raw": 185.44000244140625,
+            "normalized": 100.0
+          },
+          {
+            "date": "2026-10-21",
+            "raw": 188.5399932861328,
+            "normalized": 101.67
+          },
+          {
+            "date": "2026-10-22",
+            "raw": 182.33999633789062,
+            "normalized": 98.33
+          },
+          {
+            "date": "2026-10-23",
+            "raw": 183.22999572753906,
+            "normalized": 98.81
+          },
+          {
+            "date": "2026-10-26",
+            "raw": 186.32000732421875,
+            "normalized": 100.47
+          },
+          {
+            "date": "2026-10-27",
+            "raw": 189.49000549316406,
+            "normalized": 102.18
+          },
+          {
+            "date": "2026-10-28",
+            "raw": 191.0,
+            "normalized": 103.0
+          },
+          {
+            "date": "2026-10-29",
+            "raw": 188.74000549316406,
+            "normalized": 101.78
+          },
+          {
+            "date": "2026-10-30",
+            "raw": 179.50999450683594,
+            "normalized": 96.8
+          },
+          {
+            "date": "2026-11-02",
+            "raw": 174.22000122070312,
+            "normalized": 93.95
+          },
+          {
+            "date": "2026-11-03",
+            "raw": 176.50999450683594,
+            "normalized": 95.18
+          },
+          {
+            "date": "2026-11-04",
+            "raw": 176.5,
+            "normalized": 95.18
+          },
+          {
+            "date": "2026-11-05",
+            "raw": 162.3800048828125,
+            "normalized": 87.56
+          },
+          {
+            "date": "2026-11-06",
+            "raw": 164.74000549316406,
+            "normalized": 88.84
+          },
+          {
+            "date": "2026-11-09",
+            "raw": 170.8800048828125,
+            "normalized": 92.15
+          },
+          {
+            "date": "2026-11-10",
+            "raw": 168.91000366210938,
+            "normalized": 91.09
+          },
+          {
+            "date": "2026-11-11",
+            "raw": 174.36000061035156,
+            "normalized": 94.03
+          },
+          {
+            "date": "2026-11-12",
+            "raw": 173.77000427246094,
+            "normalized": 93.71
+          },
+          {
+            "date": "2026-11-13",
+            "raw": 170.27999877929688,
+            "normalized": 91.82
+          },
+          {
+            "date": "2026-11-16",
+            "raw": 164.75999450683594,
+            "normalized": 88.85
+          },
+          {
+            "date": "2026-11-17",
+            "raw": 163.25999450683594,
+            "normalized": 88.04
+          },
+          {
+            "date": "2026-11-18",
+            "raw": 163.80999755859375,
+            "normalized": 88.34
+          },
+          {
+            "date": "2026-11-19",
+            "raw": 160.69000244140625,
+            "normalized": 86.65
+          },
+          {
+            "date": "2026-11-20",
+            "raw": 149.00999450683594,
+            "normalized": 80.35
+          },
+          {
+            "date": "2026-11-23",
+            "raw": 162.3800048828125,
+            "normalized": 87.56
+          },
+          {
+            "date": "2026-11-24",
+            "raw": 157.08999633789062,
+            "normalized": 84.71
+          },
+          {
+            "date": "2026-11-25",
+            "raw": 155.7899932861328,
+            "normalized": 84.01
+          },
+          {
+            "date": "2026-11-27",
+            "raw": 160.14999389648438,
+            "normalized": 86.36
+          },
+          {
+            "date": "2026-11-30",
+            "raw": 161.85000610351562,
+            "normalized": 87.28
+          },
+          {
+            "date": "2026-12-01",
+            "raw": 165.5399932861328,
+            "normalized": 89.27
+          }
+        ],
+        "latest": 165.5399932861328,
+        "change_pct": 2.28
+      },
+      {
+        "symbol": "XLB",
+        "name": "原物料",
+        "values": [
+          {
+            "date": "2026-10-20",
+            "raw": 51.22999954223633,
+            "normalized": 100.0
+          },
+          {
+            "date": "2026-10-21",
+            "raw": 51.31999969482422,
+            "normalized": 100.18
+          },
+          {
+            "date": "2026-10-22",
+            "raw": 51.689998626708984,
+            "normalized": 100.9
+          },
+          {
+            "date": "2026-10-23",
+            "raw": 51.310001373291016,
+            "normalized": 100.16
+          },
+          {
+            "date": "2026-10-26",
+            "raw": 51.380001068115234,
+            "normalized": 100.29
+          },
+          {
+            "date": "2026-10-27",
+            "raw": 51.779998779296875,
+            "normalized": 101.07
+          },
+          {
+            "date": "2026-10-28",
+            "raw": 51.86000061035156,
+            "normalized": 101.23
+          },
+          {
+            "date": "2026-10-29",
+            "raw": 52.529998779296875,
+            "normalized": 102.54
+          },
+          {
+            "date": "2026-10-30",
+            "raw": 52.7400016784668,
+            "normalized": 102.95
+          },
+          {
+            "date": "2026-11-02",
+            "raw": 53.66999816894531,
+            "normalized": 104.76
+          },
+          {
+            "date": "2026-11-03",
+            "raw": 52.59000015258789,
+            "normalized": 102.65
+          },
+          {
+            "date": "2026-11-04",
+            "raw": 53.900001525878906,
+            "normalized": 105.21
+          },
+          {
+            "date": "2026-11-05",
+            "raw": 52.33000183105469,
+            "normalized": 102.15
+          },
+          {
+            "date": "2026-11-06",
+            "raw": 51.95000076293945,
+            "normalized": 101.41
+          },
+          {
+            "date": "2026-11-09",
+            "raw": 52.939998626708984,
+            "normalized": 103.34
+          },
+          {
+            "date": "2026-11-10",
+            "raw": 52.849998474121094,
+            "normalized": 103.16
+          },
+          {
+            "date": "2026-11-11",
+            "raw": 53.02000045776367,
+            "normalized": 103.49
+          },
+          {
+            "date": "2026-11-12",
+            "raw": 52.34000015258789,
+            "normalized": 102.17
+          },
+          {
+            "date": "2026-11-13",
+            "raw": 52.22999954223633,
+            "normalized": 101.95
+          },
+          {
+            "date": "2026-11-16",
+            "raw": 51.470001220703125,
+            "normalized": 100.47
+          },
+          {
+            "date": "2026-11-17",
+            "raw": 50.84000015258789,
+            "normalized": 99.24
+          },
+          {
+            "date": "2026-11-18",
+            "raw": 50.459999084472656,
+            "normalized": 98.5
+          },
+          {
+            "date": "2026-11-19",
+            "raw": 49.41999816894531,
+            "normalized": 96.47
+          },
+          {
+            "date": "2026-11-20",
+            "raw": 48.34000015258789,
+            "normalized": 94.36
+          },
+          {
+            "date": "2026-11-23",
+            "raw": 49.900001525878906,
+            "normalized": 97.4
+          },
+          {
+            "date": "2026-11-24",
+            "raw": 50.16999816894531,
+            "normalized": 97.93
+          },
+          {
+            "date": "2026-11-25",
+            "raw": 51.209999084472656,
+            "normalized": 99.96
+          },
+          {
+            "date": "2026-11-27",
+            "raw": 52.150001525878906,
+            "normalized": 101.8
+          },
+          {
+            "date": "2026-11-30",
+            "raw": 51.84000015258789,
+            "normalized": 101.19
+          },
+          {
+            "date": "2026-12-01",
+            "raw": 51.70000076293945,
+            "normalized": 100.92
+          }
+        ],
+        "latest": 51.70000076293945,
+        "change_pct": -0.27
+      },
+      {
+        "symbol": "XLRE",
+        "name": "不動產",
+        "values": [
+          {
+            "date": "2026-10-20",
+            "raw": 42.380001068115234,
+            "normalized": 100.0
+          },
+          {
+            "date": "2026-10-21",
+            "raw": 42.060001373291016,
+            "normalized": 99.24
+          },
+          {
+            "date": "2026-10-22",
+            "raw": 42.52000045776367,
+            "normalized": 100.33
+          },
+          {
+            "date": "2026-10-23",
+            "raw": 42.56999969482422,
+            "normalized": 100.45
+          },
+          {
+            "date": "2026-10-26",
+            "raw": 42.79999923706055,
+            "normalized": 100.99
+          },
+          {
+            "date": "2026-10-27",
+            "raw": 42.439998626708984,
+            "normalized": 100.14
+          },
+          {
+            "date": "2026-10-28",
+            "raw": 42.130001068115234,
+            "normalized": 99.41
+          },
+          {
+            "date": "2026-10-29",
+            "raw": 43.060001373291016,
+            "normalized": 101.6
+          },
+          {
+            "date": "2026-10-30",
+            "raw": 43.16999816894531,
+            "normalized": 101.86
+          },
+          {
+            "date": "2026-11-02",
+            "raw": 43.63999938964844,
+            "normalized": 102.97
+          },
+          {
+            "date": "2026-11-03",
+            "raw": 43.66999816894531,
+            "normalized": 103.04
+          },
+          {
+            "date": "2026-11-04",
+            "raw": 45.119998931884766,
+            "normalized": 106.47
+          },
+          {
+            "date": "2026-11-05",
+            "raw": 44.29999923706055,
+            "normalized": 104.53
+          },
+          {
+            "date": "2026-11-06",
+            "raw": 44.0,
+            "normalized": 103.82
+          },
+          {
+            "date": "2026-11-09",
+            "raw": 44.63999938964844,
+            "normalized": 105.33
+          },
+          {
+            "date": "2026-11-10",
+            "raw": 44.58000183105469,
+            "normalized": 105.19
+          },
+          {
+            "date": "2026-11-11",
+            "raw": 44.59000015258789,
+            "normalized": 105.21
+          },
+          {
+            "date": "2026-11-12",
+            "raw": 44.36000061035156,
+            "normalized": 104.67
+          },
+          {
+            "date": "2026-11-13",
+            "raw": 44.369998931884766,
+            "normalized": 104.7
+          },
+          {
+            "date": "2026-11-16",
+            "raw": 44.25,
+            "normalized": 104.41
+          },
+          {
+            "date": "2026-11-17",
+            "raw": 43.59000015258789,
+            "normalized": 102.86
+          },
+          {
+            "date": "2026-11-18",
+            "raw": 43.619998931884766,
+            "normalized": 102.93
+          },
+          {
+            "date": "2026-11-19",
+            "raw": 42.880001068115234,
+            "normalized": 101.18
+          },
+          {
+            "date": "2026-11-20",
+            "raw": 42.459999084472656,
+            "normalized": 100.19
+          },
+          {
+            "date": "2026-11-23",
+            "raw": 42.900001525878906,
+            "normalized": 101.23
+          },
+          {
+            "date": "2026-11-24",
+            "raw": 43.459999084472656,
+            "normalized": 102.55
+          },
+          {
+            "date": "2026-11-25",
+            "raw": 43.86000061035156,
+            "normalized": 103.49
+          },
+          {
+            "date": "2026-11-27",
+            "raw": 44.13999938964844,
+            "normalized": 104.15
+          },
+          {
+            "date": "2026-11-30",
+            "raw": 43.689998626708984,
+            "normalized": 103.09
+          },
+          {
+            "date": "2026-12-01",
+            "raw": 43.560001373291016,
+            "normalized": 102.78
+          }
+        ],
+        "latest": 43.560001373291016,
+        "change_pct": -0.3
+      },
+      {
+        "symbol": "XLU",
+        "name": "公用事業",
+        "values": [
+          {
+            "date": "2026-10-20",
+            "raw": 41.880001068115234,
+            "normalized": 100.0
+          },
+          {
+            "date": "2026-10-21",
+            "raw": 42.0,
+            "normalized": 100.29
+          },
+          {
+            "date": "2026-10-22",
+            "raw": 42.869998931884766,
+            "normalized": 102.36
+          },
+          {
+            "date": "2026-10-23",
+            "raw": 42.560001373291016,
+            "normalized": 101.62
+          },
+          {
+            "date": "2026-10-26",
+            "raw": 42.54999923706055,
+            "normalized": 101.6
+          },
+          {
+            "date": "2026-10-27",
+            "raw": 42.849998474121094,
+            "normalized": 102.32
+          },
+          {
+            "date": "2026-10-28",
+            "raw": 42.4900016784668,
+            "normalized": 101.46
+          },
+          {
+            "date": "2026-10-29",
+            "raw": 43.13999938964844,
+            "normalized": 103.01
+          },
+          {
+            "date": "2026-10-30",
+            "raw": 43.43000030517578,
+            "normalized": 103.7
+          },
+          {
+            "date": "2026-11-02",
+            "raw": 43.66999816894531,
+            "normalized": 104.27
+          },
+          {
+            "date": "2026-11-03",
+            "raw": 43.41999816894531,
+            "normalized": 103.68
+          },
+          {
+            "date": "2026-11-04",
+            "raw": 43.61000061035156,
+            "normalized": 104.13
+          },
+          {
+            "date": "2026-11-05",
+            "raw": 43.29999923706055,
+            "normalized": 103.39
+          },
+          {
+            "date": "2026-11-06",
+            "raw": 43.130001068115234,
+            "normalized": 102.98
+          },
+          {
+            "date": "2026-11-09",
+            "raw": 43.790000915527344,
+            "normalized": 104.56
+          },
+          {
+            "date": "2026-11-10",
+            "raw": 43.72999954223633,
+            "normalized": 104.42
+          },
+          {
+            "date": "2026-11-11",
+            "raw": 43.81999969482422,
+            "normalized": 104.63
+          },
+          {
+            "date": "2026-11-12",
+            "raw": 43.810001373291016,
+            "normalized": 104.61
+          },
+          {
+            "date": "2026-11-13",
+            "raw": 44.040000915527344,
+            "normalized": 105.16
+          },
+          {
+            "date": "2026-11-16",
+            "raw": 44.119998931884766,
+            "normalized": 105.35
+          },
+          {
+            "date": "2026-11-17",
+            "raw": 43.41999816894531,
+            "normalized": 103.68
+          },
+          {
+            "date": "2026-11-18",
+            "raw": 43.54999923706055,
+            "normalized": 103.99
+          },
+          {
+            "date": "2026-11-19",
+            "raw": 43.0099983215332,
+            "normalized": 102.7
+          },
+          {
+            "date": "2026-11-20",
+            "raw": 42.689998626708984,
+            "normalized": 101.93
+          },
+          {
+            "date": "2026-11-23",
+            "raw": 43.31999969482422,
+            "normalized": 103.44
+          },
+          {
+            "date": "2026-11-24",
+            "raw": 43.400001525878906,
+            "normalized": 103.63
+          },
+          {
+            "date": "2026-11-25",
+            "raw": 43.61000061035156,
+            "normalized": 104.13
+          },
+          {
+            "date": "2026-11-27",
+            "raw": 43.72999954223633,
+            "normalized": 104.42
+          },
+          {
+            "date": "2026-11-30",
+            "raw": 43.560001373291016,
+            "normalized": 104.01
+          },
+          {
+            "date": "2026-12-01",
+            "raw": 43.88999938964844,
+            "normalized": 104.8
+          }
+        ],
+        "latest": 43.88999938964844,
+        "change_pct": 0.76
+      },
+      {
+        "symbol": "XLV",
+        "name": "醫療保健",
+        "values": [
+          {
+            "date": "2026-10-20",
+            "raw": 179.82000732421875,
+            "normalized": 100.0
+          },
+          {
+            "date": "2026-10-21",
+            "raw": 178.94000244140625,
+            "normalized": 99.51
+          },
+          {
+            "date": "2026-10-22",
+            "raw": 181.3000030517578,
+            "normalized": 100.82
+          },
+          {
+            "date": "2026-10-23",
+            "raw": 179.27999877929688,
+            "normalized": 99.7
+          },
+          {
+            "date": "2026-10-26",
+            "raw": 179.27999877929688,
+            "normalized": 99.7
+          },
+          {
+            "date": "2026-10-27",
+            "raw": 179.17999267578125,
+            "normalized": 99.64
+          },
+          {
+            "date": "2026-10-28",
+            "raw": 179.72000122070312,
+            "normalized": 99.94
+          },
+          {
+            "date": "2026-10-29",
+            "raw": 184.0399932861328,
+            "normalized": 102.35
+          },
+          {
+            "date": "2026-10-30",
+            "raw": 184.8699951171875,
+            "normalized": 102.81
+          },
+          {
+            "date": "2026-11-02",
+            "raw": 184.60000610351562,
+            "normalized": 102.66
+          },
+          {
+            "date": "2026-11-03",
+            "raw": 184.02000427246094,
+            "normalized": 102.34
+          },
+          {
+            "date": "2026-11-04",
+            "raw": 189.66000366210938,
+            "normalized": 105.47
+          },
+          {
+            "date": "2026-11-05",
+            "raw": 184.91000366210938,
+            "normalized": 102.83
+          },
+          {
+            "date": "2026-11-06",
+            "raw": 184.8000030517578,
+            "normalized": 102.77
+          },
+          {
+            "date": "2026-11-09",
+            "raw": 188.3300018310547,
+            "normalized": 104.73
+          },
+          {
+            "date": "2026-11-10",
+            "raw": 188.8800048828125,
+            "normalized": 105.04
+          },
+          {
+            "date": "2026-11-11",
+            "raw": 188.9499969482422,
+            "normalized": 105.08
+          },
+          {
+            "date": "2026-11-12",
+            "raw": 187.8300018310547,
+            "normalized": 104.45
+          },
+          {
+            "date": "2026-11-13",
+            "raw": 188.85000610351562,
+            "normalized": 105.02
+          },
+          {
+            "date": "2026-11-16",
+            "raw": 187.8800048828125,
+            "normalized": 104.48
+          },
+          {
+            "date": "2026-11-17",
+            "raw": 185.24000549316406,
+            "normalized": 103.01
+          },
+          {
+            "date": "2026-11-18",
+            "raw": 181.1699981689453,
+            "normalized": 100.75
+          },
+          {
+            "date": "2026-11-19",
+            "raw": 177.4600067138672,
+            "normalized": 98.69
+          },
+          {
+            "date": "2026-11-20",
+            "raw": 177.24000549316406,
+            "normalized": 98.57
+          },
+          {
+            "date": "2026-11-23",
+            "raw": 179.4199981689453,
+            "normalized": 99.78
+          },
+          {
+            "date": "2026-11-24",
+            "raw": 184.72000122070312,
+            "normalized": 102.72
+          },
+          {
+            "date": "2026-11-25",
+            "raw": 183.67999267578125,
+            "normalized": 102.15
+          },
+          {
+            "date": "2026-11-27",
+            "raw": 184.1999969482422,
+            "normalized": 102.44
+          },
+          {
+            "date": "2026-11-30",
+            "raw": 183.3000030517578,
+            "normalized": 101.94
+          },
+          {
+            "date": "2026-12-01",
+            "raw": 180.7899932861328,
+            "normalized": 100.54
+          }
+        ],
+        "latest": 180.7899932861328,
+        "change_pct": -1.37
+      },
+      {
+        "symbol": "XLY",
+        "name": "非必需消費",
+        "values": [
+          {
+            "date": "2026-10-20",
+            "raw": 115.5,
+            "normalized": 100.0
+          },
+          {
+            "date": "2026-10-21",
+            "raw": 115.52999877929688,
+            "normalized": 100.03
+          },
+          {
+            "date": "2026-10-22",
+            "raw": 115.01000213623047,
+            "normalized": 99.58
+          },
+          {
+            "date": "2026-10-23",
+            "raw": 113.0999984741211,
+            "normalized": 97.92
+          },
+          {
+            "date": "2026-10-26",
+            "raw": 114.26000213623047,
+            "normalized": 98.93
+          },
+          {
+            "date": "2026-10-27",
+            "raw": 115.44999694824219,
+            "normalized": 99.96
+          },
+          {
+            "date": "2026-10-28",
+            "raw": 115.33000183105469,
+            "normalized": 99.85
+          },
+          {
+            "date": "2026-10-29",
+            "raw": 116.19999694824219,
+            "normalized": 100.61
+          },
+          {
+            "date": "2026-10-30",
+            "raw": 115.37999725341797,
+            "normalized": 99.9
+          },
+          {
+            "date": "2026-11-02",
+            "raw": 118.16000366210938,
+            "normalized": 102.3
+          },
+          {
+            "date": "2026-11-03",
+            "raw": 117.33000183105469,
+            "normalized": 101.58
+          },
+          {
+            "date": "2026-11-04",
+            "raw": 122.33000183105469,
+            "normalized": 105.91
+          },
+          {
+            "date": "2026-11-05",
+            "raw": 117.63999938964844,
+            "normalized": 101.85
+          },
+          {
+            "date": "2026-11-06",
+            "raw": 117.58000183105469,
+            "normalized": 101.8
+          },
+          {
+            "date": "2026-11-09",
+            "raw": 121.01000213623047,
+            "normalized": 104.77
+          },
+          {
+            "date": "2026-11-10",
+            "raw": 121.05000305175781,
+            "normalized": 104.81
+          },
+          {
+            "date": "2026-11-11",
+            "raw": 120.98999786376953,
+            "normalized": 104.75
+          },
+          {
+            "date": "2026-11-12",
+            "raw": 120.45999908447266,
+            "normalized": 104.29
+          },
+          {
+            "date": "2026-11-13",
+            "raw": 119.9800033569336,
+            "normalized": 103.88
+          },
+          {
+            "date": "2026-11-16",
+            "raw": 118.1500015258789,
+            "normalized": 102.29
+          },
+          {
+            "date": "2026-11-17",
+            "raw": 117.0999984741211,
+            "normalized": 101.39
+          },
+          {
+            "date": "2026-11-18",
+            "raw": 119.19999694824219,
+            "normalized": 103.2
+          },
+          {
+            "date": "2026-11-19",
+            "raw": 115.87999725341797,
+            "normalized": 100.33
+          },
+          {
+            "date": "2026-11-20",
+            "raw": 112.45999908447266,
+            "normalized": 97.37
+          },
+          {
+            "date": "2026-11-23",
+            "raw": 116.93000030517578,
+            "normalized": 101.24
+          },
+          {
+            "date": "2026-11-24",
+            "raw": 117.72000122070312,
+            "normalized": 101.92
+          },
+          {
+            "date": "2026-11-25",
+            "raw": 117.48999786376953,
+            "normalized": 101.72
+          },
+          {
+            "date": "2026-11-27",
+            "raw": 119.97000122070312,
+            "normalized": 103.87
+          },
+          {
+            "date": "2026-11-30",
+            "raw": 120.29000091552734,
+            "normalized": 104.15
+          },
+          {
+            "date": "2026-12-01",
+            "raw": 121.41000366210938,
+            "normalized": 105.12
+          }
+        ],
+        "latest": 121.41000366210938,
+        "change_pct": 0.93
+      },
+      {
+        "symbol": "XLP",
+        "name": "必需消費",
+        "values": [
+          {
+            "date": "2026-10-20",
+            "raw": 87.75,
+            "normalized": 100.0
+          },
+          {
+            "date": "2026-10-21",
+            "raw": 87.11000061035156,
+            "normalized": 99.27
+          },
+          {
+            "date": "2026-10-22",
+            "raw": 89.98999786376953,
+            "normalized": 102.55
+          },
+          {
+            "date": "2026-10-23",
+            "raw": 88.26000213623047,
+            "normalized": 100.58
+          },
+          {
+            "date": "2026-10-26",
+            "raw": 87.95999908447266,
+            "normalized": 100.24
+          },
+          {
+            "date": "2026-10-27",
+            "raw": 87.1500015258789,
+            "normalized": 99.32
+          },
+          {
+            "date": "2026-10-28",
+            "raw": 86.83999633789062,
+            "normalized": 98.96
+          },
+          {
+            "date": "2026-10-29",
+            "raw": 88.18000030517578,
+            "normalized": 100.49
+          },
+          {
+            "date": "2026-10-30",
+            "raw": 89.41999816894531,
+            "normalized": 101.9
+          },
+          {
+            "date": "2026-11-02",
+            "raw": 90.83000183105469,
+            "normalized": 103.51
+          },
+          {
+            "date": "2026-11-03",
+            "raw": 88.94999694824219,
+            "normalized": 101.37
+          },
+          {
+            "date": "2026-11-04",
+            "raw": 91.94000244140625,
+            "normalized": 104.77
+          },
+          {
+            "date": "2026-11-05",
+            "raw": 91.25,
+            "normalized": 103.99
+          },
+          {
+            "date": "2026-11-06",
+            "raw": 90.08000183105469,
+            "normalized": 102.66
+          },
+          {
+            "date": "2026-11-09",
+            "raw": 90.88999938964844,
+            "normalized": 103.58
+          },
+          {
+            "date": "2026-11-10",
+            "raw": 91.02999877929688,
+            "normalized": 103.74
+          },
+          {
+            "date": "2026-11-11",
+            "raw": 91.44999694824219,
+            "normalized": 104.22
+          },
+          {
+            "date": "2026-11-12",
+            "raw": 91.05999755859375,
+            "normalized": 103.77
+          },
+          {
+            "date": "2026-11-13",
+            "raw": 92.3499984741211,
+            "normalized": 105.24
+          },
+          {
+            "date": "2026-11-16",
+            "raw": 92.5999984741211,
+            "normalized": 105.53
+          },
+          {
+            "date": "2026-11-17",
+            "raw": 91.45999908447266,
+            "normalized": 104.23
+          },
+          {
+            "date": "2026-11-18",
+            "raw": 91.18000030517578,
+            "normalized": 103.91
+          },
+          {
+            "date": "2026-11-19",
+            "raw": 89.86000061035156,
+            "normalized": 102.4
+          },
+          {
+            "date": "2026-11-20",
+            "raw": 90.45999908447266,
+            "normalized": 103.09
+          },
+          {
+            "date": "2026-11-23",
+            "raw": 90.37999725341797,
+            "normalized": 103.0
+          },
+          {
+            "date": "2026-11-24",
+            "raw": 91.87999725341797,
+            "normalized": 104.71
+          },
+          {
+            "date": "2026-11-25",
+            "raw": 92.30000305175781,
+            "normalized": 105.19
+          },
+          {
+            "date": "2026-11-27",
+            "raw": 92.68000030517578,
+            "normalized": 105.62
+          },
+          {
+            "date": "2026-11-30",
+            "raw": 91.20999908447266,
+            "normalized": 103.94
+          },
+          {
+            "date": "2026-12-01",
+            "raw": 90.5199966430664,
+            "normalized": 103.16
+          }
+        ],
+        "latest": 90.5199966430664,
+        "change_pct": -0.76
+      }
+    ],
+    "dates": [
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-10-30",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01"
+    ],
+    "source": "macro_economic_data",
+    "universe": "us_sector_etf"
+  },
+  "social_pulse": {
+    "bullish_pct": 67,
+    "bearish_pct": 0,
+    "total_kols": 6,
+    "top_themes": [
+      {
+        "theme": "強勢美元與科技股反彈",
+        "score": 85
+      },
+      {
+        "theme": "防禦性配置與避險需求",
+        "score": 75
+      },
+      {
+        "theme": "AI 交易分歧與政策干擾",
+        "score": 70
+      }
+    ]
+  },
+  "market_news": {
+    "news_list": [
+      {
+        "title": "1.美國數據強勁，激勵美元走強",
+        "url": "https://www.moneydj.com/kmdj/report/reportviewer.aspx?a=d57fcb65-0e3b-403a-8007-a911956ea75a",
+        "source": "MoneyDJ",
+        "date": "",
+        "category": "熱門排行",
+        "summary": "1.美國數據強勁，激勵美元走強",
+        "published_at": null,
+        "bucket": "tw"
+      },
+      {
+        "title": "2.富蘭克林：防禦當道，公用事業...",
+        "url": "https://www.moneydj.com/kmdj/report/reportviewer.aspx?a=c46a9db3-5bd0-4075-8044-11c9fd4bfabe",
+        "source": "MoneyDJ",
+        "date": "",
+        "category": "熱門排行",
+        "summary": "2.富蘭克林：防禦當道，公用事業...",
+        "published_at": null,
+        "bucket": "tw"
+      },
+      {
+        "title": "3.科技類股漲勢，推動美元走強",
+        "url": "https://www.moneydj.com/kmdj/report/reportviewer.aspx?a=338d32e0-8c31-4bd3-ad67-c18955351be4",
+        "source": "MoneyDJ",
+        "date": "",
+        "category": "熱門排行",
+        "summary": "3.科技類股漲勢，推動美元走強",
+        "published_at": null,
+        "bucket": "tw"
+      },
+      {
+        "title": "4.東方匯理實質收息多重資產基金...",
+        "url": "https://www.moneydj.com/kmdj/report/reportviewer.aspx?a=329f85ff-0901-4d1a-a171-44b77a239eb4",
+        "source": "MoneyDJ",
+        "date": "",
+        "category": "熱門排行",
+        "summary": "4.東方匯理實質收息多重資產基金...",
+        "published_at": null,
+        "bucket": "tw"
+      },
+      {
+        "title": "5.東方匯理新興市場非投資等級債...",
+        "url": "https://www.moneydj.com/kmdj/report/reportviewer.aspx?a=562e7fc0-d189-4b94-b416-7957304f1ad0",
+        "source": "MoneyDJ",
+        "date": "",
+        "category": "熱門排行",
+        "summary": "5.東方匯理新興市場非投資等級債...",
+        "published_at": null,
+        "bucket": "tw"
+      },
+      {
+        "title": "5.東方匯理全球策略收益基金十月份經理...",
+        "url": "https://www.moneydj.com/kmdj/report/reportviewer.aspx?a=d816401c-758f-4728-858d-59e3a782c540",
+        "source": "MoneyDJ",
+        "date": "",
+        "category": "熱門排行",
+        "summary": "5.東方匯理全球策略收益基金十月份經理...",
+        "published_at": null,
+        "bucket": "tw"
+      },
+      {
+        "id": "6678268",
+        "title": "金融業超額力挺！臺銀主辦第一生技47億聯貸案 大埔智慧新廠明年Q4投產",
+        "summary": "臺銀統籌主辦第一生技新台幣47億元聯貸案今簽約，8家金融機構參與並達超額募集。\n資金將用於償還負債、充實周轉金，並支應嘉義大埔智慧新廠興建與設備購置。\n第一生技新廠預計2027年第4季投產，將導入自動化與KRONES設備擴產。",
+        "url": "https://news.cnyes.com/news/id/6678268",
+        "published_at": 1796202977,
+        "source": "cnyes",
+        "category": "tw_stock",
+        "bucket": "tw_cnyes"
+      },
+      {
+        "id": "6678236",
+        "title": "欣巴巴奪高捷橘線 O9 苓雅運動園區站 BC 基地開發案今正式簽約",
+        "summary": "高雄捷運橘線O9苓雅運動園區站BC基地完成簽約，由欣巴巴及其集團投資約135億元開發。\n基地面積約4,570坪、總樓地板面積逾6.2萬坪，規劃3棟28至31層建物，預計2033年10月完工。\n完工後將串聯A基地與高雄Highline，打造商辦、飯店、住宅及運動商業複合地標。",
+        "url": "https://news.cnyes.com/news/id/6678236",
+        "published_at": 1796201355,
+        "source": "cnyes",
+        "category": "tw_stock",
+        "bucket": "tw_cnyes"
+      },
+      {
+        "id": "6678250",
+        "title": "港股震盪、AI需求激增與水資源緊張，市場展現多元動態分析",
+        "summary": "港股震盪、AI需求激增與水資源緊張，市場展現多元動態分析",
+        "url": "https://news.cnyes.com/news/id/6678250",
+        "published_at": 1796201106,
+        "source": "cnyes",
+        "category": "ai_news",
+        "bucket": "api"
+      },
+      {
+        "id": "6678237",
+        "title": "美股市場動態：AI需求激增引發資源競爭，華為開源助推國產技術，體育產業面臨挑戰",
+        "summary": "美股市場動態：AI需求激增引發資源競爭，華為開源助推國產技術，體育產業面臨挑戰",
+        "url": "https://news.cnyes.com/news/id/6678237",
+        "published_at": 1796201104,
+        "source": "cnyes",
+        "category": "ai_news",
+        "bucket": "api"
+      }
+    ],
+    "themes": [
+      {
+        "name": "美國強勁數據推升美元與科技股",
+        "insight": "美國經濟數據表現優於預期，支撐美元走強，同時科技類股漲勢持續，成為市場主要驅動力。",
+        "score": 90,
+        "sources": [
+          "MoneyDJ",
+          "cnyes"
+        ],
+        "evidence": [
+          "美國數據強勁，激勵美元走強",
+          "科技類股漲勢，推動美元走強"
+        ]
+      },
+      {
+        "name": "市場轉向防禦性資產配置",
+        "insight": "面對市場波動與高利率環境，投資人傾向將資金轉向公用事業、基礎建設及多重資產基金，以進行防禦性布局。",
+        "score": 80,
+        "sources": [
+          "MoneyDJ"
+        ],
+        "evidence": [
+          "富蘭克林：防禦當道，公用事業...",
+          "東方匯理實質收息多重資產基金...",
+          "東方匯理全球策略收益基金十月份經理..."
+        ]
+      },
+      {
+        "name": "AI 需求激增引發資源競爭與技術變革",
+        "insight": "AI 需求持續擴張，不僅帶動相關產業發展，亦引發對資源競爭的關注，同時華為開源等技術動態正影響市場格局。",
+        "score": 75,
+        "sources": [
+          "cnyes"
+        ],
+        "evidence": [
+          "AI需求激增與水資源緊張",
+          "AI需求激增引發資源競爭，華為開源助推國產技術"
+        ]
+      },
+      {
+        "name": "台灣產業投資與開發案進展",
+        "insight": "台灣企業在生技與不動產開發領域展現積極投資意願，包括大型聯貸案與捷運站周邊的複合式開發計畫。",
+        "score": 70,
+        "sources": [
+          "cnyes"
+        ],
+        "evidence": [
+          "臺銀主辦第一生技47億聯貸案",
+          "欣巴巴奪高捷橘線 O9 苓雅運動園區站 BC 基地開發案"
+        ]
+      }
+    ],
+    "source_groups": [
+      {
+        "name": "MoneyDJ 熱門排行",
+        "subtitle": "台灣盤面與主題彙整",
+        "icon": "🇹🇼",
+        "items": [
+          {
+            "title": "1.美國數據強勁，激勵美元走強",
+            "url": "https://www.moneydj.com/kmdj/report/reportviewer.aspx?a=d57fcb65-0e3b-403a-8007-a911956ea75a",
+            "source": "MoneyDJ",
+            "date": "",
+            "category": "熱門排行",
+            "summary": "1.美國數據強勁，激勵美元走強",
+            "published_at": null,
+            "bucket": "tw"
+          },
+          {
+            "title": "2.富蘭克林：防禦當道，公用事業...",
+            "url": "https://www.moneydj.com/kmdj/report/reportviewer.aspx?a=c46a9db3-5bd0-4075-8044-11c9fd4bfabe",
+            "source": "MoneyDJ",
+            "date": "",
+            "category": "熱門排行",
+            "summary": "2.富蘭克林：防禦當道，公用事業...",
+            "published_at": null,
+            "bucket": "tw"
+          },
+          {
+            "title": "3.科技類股漲勢，推動美元走強",
+            "url": "https://www.moneydj.com/kmdj/report/reportviewer.aspx?a=338d32e0-8c31-4bd3-ad67-c18955351be4",
+            "source": "MoneyDJ",
+            "date": "",
+            "category": "熱門排行",
+            "summary": "3.科技類股漲勢，推動美元走強",
+            "published_at": null,
+            "bucket": "tw"
+          },
+          {
+            "title": "4.東方匯理實質收息多重資產基金...",
+            "url": "https://www.moneydj.com/kmdj/report/reportviewer.aspx?a=329f85ff-0901-4d1a-a171-44b77a239eb4",
+            "source": "MoneyDJ",
+            "date": "",
+            "category": "熱門排行",
+            "summary": "4.東方匯理實質收息多重資產基金...",
+            "published_at": null,
+            "bucket": "tw"
+          }
+        ],
+        "count": 6
+      },
+      {
+        "name": "鉅亨網台灣",
+        "subtitle": "CNYES 台股新聞",
+        "icon": "🗞️",
+        "items": [
+          {
+            "id": "6678268",
+            "title": "金融業超額力挺！臺銀主辦第一生技47億聯貸案 大埔智慧新廠明年Q4投產",
+            "summary": "臺銀統籌主辦第一生技新台幣47億元聯貸案今簽約，8家金融機構參與並達超額募集。\n資金將用於償還負債、充實周轉金，並支應嘉義大埔智慧新廠興建與設備購置。\n第一生技新廠預計2027年第4季投產，將導入自動化與KRONES設備擴產。",
+            "url": "https://news.cnyes.com/news/id/6678268",
+            "published_at": 1796202977,
+            "source": "cnyes",
+            "category": "tw_stock",
+            "bucket": "tw_cnyes"
+          },
+          {
+            "id": "6678236",
+            "title": "欣巴巴奪高捷橘線 O9 苓雅運動園區站 BC 基地開發案今正式簽約",
+            "summary": "高雄捷運橘線O9苓雅運動園區站BC基地完成簽約，由欣巴巴及其集團投資約135億元開發。\n基地面積約4,570坪、總樓地板面積逾6.2萬坪，規劃3棟28至31層建物，預計2033年10月完工。\n完工後將串聯A基地與高雄Highline，打造商辦、飯店、住宅及運動商業複合地標。",
+            "url": "https://news.cnyes.com/news/id/6678236",
+            "published_at": 1796201355,
+            "source": "cnyes",
+            "category": "tw_stock",
+            "bucket": "tw_cnyes"
+          },
+          {
+            "id": "6678216",
+            "title": "六大金控推動淨零 國泰金接棒永續金融先行者聯盟主席 明年聚焦中小企轉型",
+            "summary": "第一金控主辦永續金融先行者聯盟第四屆成果發表並交棒國泰金，聯盟納入普惠金融為第六項承諾。\n金管會陳彥良肯定六大金控四年協作，指金融業除資金外也要兼顧勞工、在地權益與公正轉型。\n第一金控推14場推廣活動、短影音破百萬觀看，並以綠建築、綠電與赤道原則工具落實減碳。",
+            "url": "https://news.cnyes.com/news/id/6678216",
+            "published_at": 1796200798,
+            "source": "cnyes",
+            "category": "tw_stock",
+            "bucket": "tw_cnyes"
+          },
+          {
+            "id": "6678233",
+            "title": "急彈逾10%後爆量收斂！反彈進入關鍵「第二週中期」，是反轉還是挑戰季線前的健康洗盤？",
+            "summary": "台股近一週反彈逾10%後早盤開高走低，集中市場成交金額約9919億元，屬漲多拉回消化。\n融資單日大減後歷史回測顯示反彈慣性約2至3週，現處第二週中期，後續仍看季線附近。\n盤面資金轉向非電傳產與低基期補漲股，長廣、尖點、新應材、金像電受關注。",
+            "url": "https://news.cnyes.com/news/id/6678233",
+            "published_at": 1796200583,
+            "source": "cnyes",
+            "category": "tw_stock",
+            "bucket": "tw_cnyes"
+          }
+        ],
+        "count": 20
+      },
+      {
+        "name": "美股 / 宏觀",
+        "subtitle": "CNYES 美股新聞",
+        "icon": "🇺🇸",
+        "items": [
+          {
+            "id": "6678029",
+            "title": "馬斯克一小時深度對談！稱對Optimus來說「我們就是神」、警告AI超級智慧恐成崇拜對象",
+            "summary": "馬斯克接受《Tablet》Podcast專訪，談AI、人形機器人、宗教與文明存續，指人類應成為數位智慧的最後防線\n他稱特斯拉Optimus像「人造人」，並回顧創辦OpenAI是為防AI失控、確保人類在智慧生命中保有一席之地\n馬斯克憂心核戰或超級智慧引發文明崩塌，主張把人類知識備份到月球、火星與深空",
+            "url": "https://news.cnyes.com/news/id/6678029",
+            "published_at": 1796200804,
+            "source": "cnyes",
+            "category": "us_stock",
+            "bucket": "us"
+          },
+          {
+            "id": "6678076",
+            "title": "OpenAI今年估燒450億美元、比預期多80% 投資人開始厭倦",
+            "summary": "OpenAI今年預估燒掉450億美元現金，比年初預測高出80%，明年估再燒400億美元。\n募資目標從300億降至200億美元，目前募得110億美元，部分投資人坦言已厭倦追加資金。\nOpenAI上修今年營收預估至350億美元，但第三季營收仍比對手Anthropic少約70億美元。",
+            "url": "https://news.cnyes.com/news/id/6678076",
+            "published_at": 1796199604,
+            "source": "cnyes",
+            "category": "us_stock",
+            "bucket": "us"
+          },
+          {
+            "id": "6677855",
+            "title": "跑分輸Kimi、解一題卻省一半以上 亞馬遜Ergo登全球開放模型第二",
+            "summary": "亞馬遜首款自研開放權重模型 Ergo 躍居全球開放權重模型第二，僅次於 Kimi K3.1 Pro。\nErgo 在大型程式碼庫除錯測試中居開放權重模型之首，科學推理仍落後閉源旗艦。\n綜合評測中，Ergo 每項任務平均花費 1.64 美元，不到 Kimi 的一半。",
+            "url": "https://news.cnyes.com/news/id/6677855",
+            "published_at": 1796199003,
+            "source": "cnyes",
+            "category": "us_stock",
+            "bucket": "us"
+          },
+          {
+            "id": "6677670",
+            "title": "美國「國家隊」已入股41家企業！英特爾股價狂飆189% 下一站瞄準輝達？",
+            "summary": "川普據傳有意讓美國政府取得輝達(NVDA-US)股權，延續入股英特爾、MP Materials等做法。\n白宮高層指川普尚未向輝達表達意願；美國政府截至11月中旬已持有41家公司股權。\n英特爾案美國政府投入89億美元、持股帳面價值約257億美元；MP Materials股價目前約較轉換價漲24%。",
+            "url": "https://news.cnyes.com/news/id/6677670",
+            "published_at": 1796197215,
+            "source": "cnyes",
+            "category": "us_stock",
+            "bucket": "us"
+          }
+        ],
+        "count": 17
+      },
+      {
+        "name": "全球頭條",
+        "subtitle": "Bloomberg / Reuters / CNBC",
+        "icon": "🌍",
+        "items": [
+          {
+            "id": "gn_bloomberg_1796198139_1006",
+            "title": "Asian Stocks to Climb on AI Rally, Treasuries Fall: Markets Wrap",
+            "summary": "Asian Stocks to Climb on AI Rally, Treasuries Fall: Markets Wrap",
+            "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQYk9nVkhPY25TZERJT1hiT3JwbENQbUVyS3JfMVVmTXIwdS0yekthVnZ2NGtSS3FFNFdBVm9vQ3MxU3o3VkxNTW9NLTlDeUFCN2MxS2h4aVE3RHJfMGRjY1hldDFJeEVsOTZ1ZjhfSjNOdmVydWJ3TXpNenAyWmRheTZUb1lyaFBqR0hqNmU3X1RsRXZq?oc=5",
+            "published_at": 1796194740,
+            "source": "global_bloomberg",
+            "category": "headline",
+            "bucket": "global"
+          },
+          {
+            "id": "gn_bloomberg_1796201739_6364",
+            "title": "Japanese Investors Mourn Buffett, See Stock Bets Enduring",
+            "summary": "Japanese Investors Mourn Buffett, See Stock Bets Enduring",
+            "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQc3FxLTZwZUR4a1NlMVNPdXVVNmROYjlGX2hPMFA3NHkzLUcyREd2WTQ3ZVZuT1pKaHJlZHJQM3BCMDEzVWJ4MHdtNXB2Uzh0VkV2NktSLUNpeVlEc3VwS0Q2Wnc0amxuZ3lqUzlVTXB6R05BRkt0ZkdLLVFXZGdQNlMtbGVWelNMZWNIdVlqODR5RGFVSWNSY2NoYmlOS3FERTFtOWhnV3VBbUk?oc=5",
+            "published_at": 1796192160,
+            "source": "global_bloomberg",
+            "category": "headline",
+            "bucket": "global"
+          }
+        ],
+        "count": 2
+      },
+      {
+        "name": "API 新聞",
+        "subtitle": "NewsAPI.ai / Finnhub / AI 專區",
+        "icon": "🔌",
+        "items": [
+          {
+            "id": "6678250",
+            "title": "港股震盪、AI需求激增與水資源緊張，市場展現多元動態分析",
+            "summary": "港股震盪、AI需求激增與水資源緊張，市場展現多元動態分析",
+            "url": "https://news.cnyes.com/news/id/6678250",
+            "published_at": 1796201106,
+            "source": "cnyes",
+            "category": "ai_news",
+            "bucket": "api"
+          },
+          {
+            "id": "6678237",
+            "title": "美股市場動態：AI需求激增引發資源競爭，華為開源助推國產技術，體育產業面臨挑戰",
+            "summary": "美股市場動態：AI需求激增引發資源競爭，華為開源助推國產技術，體育產業面臨挑戰",
+            "url": "https://news.cnyes.com/news/id/6678237",
+            "published_at": 1796201104,
+            "source": "cnyes",
+            "category": "ai_news",
+            "bucket": "api"
+          },
+          {
+            "id": "6678235",
+            "title": "台股今日震盪下跌288點，市場情緒謹慎面臨多重挑戰與機會",
+            "summary": "台股今日震盪下跌288點，市場情緒謹慎面臨多重挑戰與機會",
+            "url": "https://news.cnyes.com/news/id/6678235",
+            "published_at": 1796200842,
+            "source": "cnyes",
+            "category": "ai_news",
+            "bucket": "api"
+          },
+          {
+            "id": "6678223",
+            "title": "AI技術推動記憶體需求激增，美股面臨新挑戰與機遇",
+            "summary": "AI技術推動記憶體需求激增，美股面臨新挑戰與機遇",
+            "url": "https://news.cnyes.com/news/id/6678223",
+            "published_at": 1796200208,
+            "source": "cnyes",
+            "category": "ai_news",
+            "bucket": "api"
+          }
+        ],
+        "count": 25
+      }
+    ],
+    "source_summary": [
+      {
+        "label": "MoneyDJ 熱門排行",
+        "count": 6,
+        "icon": "🇹🇼"
+      },
+      {
+        "label": "鉅亨網台灣",
+        "count": 20,
+        "icon": "🗞️"
+      },
+      {
+        "label": "美股 / 宏觀",
+        "count": 17,
+        "icon": "🇺🇸"
+      },
+      {
+        "label": "全球頭條",
+        "count": 2,
+        "icon": "🌍"
+      },
+      {
+        "label": "API 新聞",
+        "count": 25,
+        "icon": "🔌"
+      }
+    ],
+    "highlights": [
+      "🇹🇼 MoneyDJ 熱門排行 6 則",
+      "🗞️ 鉅亨網台灣 20 則",
+      "🇺🇸 美股 / 宏觀 17 則",
+      "🌍 全球頭條 2 則"
+    ]
+  },
+  "social_topic_heatmap": {
+    "source": "stock_social",
+    "benchmark": "PTT Stock / Google Trends（商業與財經）",
+    "report_date": "2026-12-02",
+    "coverage": 7,
+    "as_of": "2026-12-02T17:31:01.212951",
+    "summary": "PTT 股版討論：美議員重砲轟黃仁勳：對中共太天真、美議員揭：黃仁勳坦承知情有晶片流入中國；大眾搜尋：warren buffett、台中停水。",
+    "topics": [
+      {
+        "topic": "美議員重砲轟黃仁勳：對中共太天真",
+        "source": "ptt_stock",
+        "category": "attention",
+        "score": 100.0,
+        "velocity": 100.0,
+        "timestamp": "2026-12-02T17:31:01.212951",
+        "url": "https://www.ptt.cc/bbs/Stock/M.1796186550.A.875.html",
+        "direction": "rising",
+        "is_rising": true
+      },
+      {
+        "topic": "美議員揭：黃仁勳坦承知情有晶片流入中國",
+        "source": "ptt_stock",
+        "category": "market",
+        "score": 100.0,
+        "velocity": 100.0,
+        "timestamp": "2026-12-02T17:31:01.212951",
+        "url": "https://www.ptt.cc/bbs/Stock/M.1796188909.A.05A.html",
+        "direction": "rising",
+        "is_rising": true
+      },
+      {
+        "topic": "115年12月02日 三大法人買賣金額統計表",
+        "source": "ptt_stock",
+        "category": "market",
+        "score": 100.0,
+        "velocity": 100.0,
+        "timestamp": "2026-12-02T17:31:01.212951",
+        "url": "https://www.ptt.cc/bbs/Stock/M.1796196231.A.748.html",
+        "direction": "rising",
+        "is_rising": true
+      },
+      {
+        "topic": "1202 上市外資買賣超排行",
+        "source": "ptt_stock",
+        "category": "market",
+        "score": 92.0,
+        "velocity": 92.0,
+        "timestamp": "2026-12-02T17:31:01.212951",
+        "url": "https://www.ptt.cc/bbs/Stock/M.1796199220.A.540.html",
+        "direction": "rising",
+        "is_rising": true
+      },
+      {
+        "topic": "warren buffett",
+        "source": "google_trends_finance",
+        "category": "attention",
+        "score": 5000.0,
+        "velocity": 1000.0,
+        "timestamp": "2026-12-02T17:31:00.970661",
+        "url": "https://trends.google.com.tw/trending?geo=TW&category=3",
+        "direction": "rising",
+        "is_rising": true
+      },
+      {
+        "topic": "台中停水",
+        "source": "google_trends_finance",
+        "category": "attention",
+        "score": 2000.0,
+        "velocity": 1000.0,
+        "timestamp": "2026-12-02T17:31:00.970661",
+        "url": "https://trends.google.com.tw/trending?geo=TW&category=3",
+        "direction": "rising",
+        "is_rising": true
+      },
+      {
+        "topic": "00981a 配息",
+        "source": "google_trends_finance",
+        "category": "attention",
+        "score": 2000.0,
+        "velocity": 1000.0,
+        "timestamp": "2026-12-02T17:31:00.970661",
+        "url": "https://trends.google.com.tw/trending?geo=TW&category=3",
+        "direction": "stable",
+        "is_rising": true
+      }
+    ],
+    "source_summary": [
+      {
+        "source": "ptt_stock",
+        "count": 4
+      },
+      {
+        "source": "google_trends_finance",
+        "count": 3
+      }
+    ],
+    "by_source": {
+      "ptt_stock": [
+        {
+          "topic": "美議員重砲轟黃仁勳：對中共太天真",
+          "source": "ptt_stock",
+          "category": "attention",
+          "score": 100.0,
+          "velocity": 100.0,
+          "timestamp": "2026-12-02T17:31:01.212951",
+          "url": "https://www.ptt.cc/bbs/Stock/M.1796186550.A.875.html",
+          "direction": "rising",
+          "is_rising": true
+        },
+        {
+          "topic": "美議員揭：黃仁勳坦承知情有晶片流入中國",
+          "source": "ptt_stock",
+          "category": "market",
+          "score": 100.0,
+          "velocity": 100.0,
+          "timestamp": "2026-12-02T17:31:01.212951",
+          "url": "https://www.ptt.cc/bbs/Stock/M.1796188909.A.05A.html",
+          "direction": "rising",
+          "is_rising": true
+        },
+        {
+          "topic": "115年12月02日 三大法人買賣金額統計表",
+          "source": "ptt_stock",
+          "category": "market",
+          "score": 100.0,
+          "velocity": 100.0,
+          "timestamp": "2026-12-02T17:31:01.212951",
+          "url": "https://www.ptt.cc/bbs/Stock/M.1796196231.A.748.html",
+          "direction": "rising",
+          "is_rising": true
+        },
+        {
+          "topic": "1202 上市外資買賣超排行",
+          "source": "ptt_stock",
+          "category": "market",
+          "score": 92.0,
+          "velocity": 92.0,
+          "timestamp": "2026-12-02T17:31:01.212951",
+          "url": "https://www.ptt.cc/bbs/Stock/M.1796199220.A.540.html",
+          "direction": "rising",
+          "is_rising": true
+        }
+      ],
+      "google_trends_finance": [
+        {
+          "topic": "warren buffett",
+          "source": "google_trends_finance",
+          "category": "attention",
+          "score": 5000.0,
+          "velocity": 1000.0,
+          "timestamp": "2026-12-02T17:31:00.970661",
+          "url": "https://trends.google.com.tw/trending?geo=TW&category=3",
+          "direction": "rising",
+          "is_rising": true
+        },
+        {
+          "topic": "台中停水",
+          "source": "google_trends_finance",
+          "category": "attention",
+          "score": 2000.0,
+          "velocity": 1000.0,
+          "timestamp": "2026-12-02T17:31:00.970661",
+          "url": "https://trends.google.com.tw/trending?geo=TW&category=3",
+          "direction": "rising",
+          "is_rising": true
+        },
+        {
+          "topic": "00981a 配息",
+          "source": "google_trends_finance",
+          "category": "attention",
+          "score": 2000.0,
+          "velocity": 1000.0,
+          "timestamp": "2026-12-02T17:31:00.970661",
+          "url": "https://trends.google.com.tw/trending?geo=TW&category=3",
+          "direction": "stable",
+          "is_rising": true
+        }
+      ]
+    },
+    "raw_count": 20,
+    "shown_count": 7,
+    "excluded_by_reason": {
+      "too_short": 1,
+      "noise": 1,
+      "duplicate": 1,
+      "over_cap": 10
+    }
+  },
+  "tech_topic_heatmap": {
+    "source": "market_news",
+    "benchmark": "科技主題 / 新聞主線",
+    "report_date": "2026-12-02",
+    "coverage": 4,
+    "as_of": "2026-12-02",
+    "summary": "科技主題熱度集中在 美國強勁數據推升美元與科技股、市場轉向防禦性資產配置、AI 需求激增引發資源競爭與技術變革，主線仍由新聞主題驅動。",
+    "topics": [
+      {
+        "topic": "美國強勁數據推升美元與科技股",
+        "summary": "美國經濟數據表現優於預期，支撐美元走強，同時科技類股漲勢持續，成為市場主要驅動力。",
+        "score": 90,
+        "sources": [
+          "MoneyDJ",
+          "cnyes"
+        ],
+        "evidence": [
+          "美國數據強勁，激勵美元走強",
+          "科技類股漲勢，推動美元走強"
+        ]
+      },
+      {
+        "topic": "市場轉向防禦性資產配置",
+        "summary": "面對市場波動與高利率環境，投資人傾向將資金轉向公用事業、基礎建設及多重資產基金，以進行防禦性布局。",
+        "score": 80,
+        "sources": [
+          "MoneyDJ"
+        ],
+        "evidence": [
+          "富蘭克林：防禦當道，公用事業...",
+          "東方匯理實質收息多重資產基金...",
+          "東方匯理全球策略收益基金十月份經理..."
+        ]
+      },
+      {
+        "topic": "AI 需求激增引發資源競爭與技術變革",
+        "summary": "AI 需求持續擴張，不僅帶動相關產業發展，亦引發對資源競爭的關注，同時華為開源等技術動態正影響市場格局。",
+        "score": 75,
+        "sources": [
+          "cnyes"
+        ],
+        "evidence": [
+          "AI需求激增與水資源緊張",
+          "AI需求激增引發資源競爭，華為開源助推國產技術"
+        ]
+      },
+      {
+        "topic": "台灣產業投資與開發案進展",
+        "summary": "台灣企業在生技與不動產開發領域展現積極投資意願，包括大型聯貸案與捷運站周邊的複合式開發計畫。",
+        "score": 70,
+        "sources": [
+          "cnyes"
+        ],
+        "evidence": [
+          "臺銀主辦第一生技47億聯貸案",
+          "欣巴巴奪高捷橘線 O9 苓雅運動園區站 BC 基地開發案"
+        ]
+      }
+    ]
+  },
+  "ai_analysis": {
+    "full_text": "【收盤結論】\n今日台股加權指數收在 41,252.01 點，下跌 288.03 點，市場呈現明顯的漲跌分歧，上市櫃合計僅 207 家上漲，卻有 819 家下跌。儘管美股費半指數昨日強勢反彈 4.71%，台積電 ADR 亦上漲 3.54%，但台股現貨市場並未跟隨美股漲勢，反而由鋼鐵工業與航運業支撐盤面，電子零組件與塑膠工業則面臨較大賣壓。\n【新聞驅動】\n市場核心動能圍繞在「AI 需求激增引發資源競爭與技術變革」，以及「美國強勁數據推升美元與科技股」所帶來的資金排擠效應。雖然科技股在國際市場表現強勁，但台股內部資金轉向「防禦性配置與避險需求」，導致盤面出現強勢美元與科技股反彈與台股現貨下跌的矛盾現象。\n【國際與台股】\n國際市場方面，S&P 500 上漲 0.81%、Nasdaq 上漲 1.31%，費半指數更以 4.71% 的漲幅領跑，顯示美股科技板塊情緒高昂。然而，台股籌碼面顯示外資賣超 27 億元、自營商賣超 56.9 億元，僅投信買超 49 億元，顯示內外資對當前高檔行情的看法存在顯著差異，台股情緒指標目前處於 28 的「恐懼 (Fear)」水準。\n【KOL與情緒】\n社群觀點中，67% 的 KOL 持看多立場，主要聚焦於「強勢美元與科技股反彈」及「AI 交易分歧與政策干擾」等議題。目前 CNN F&G 指數為 34，處於「恐懼 (Fear)」區間，而 Crypto F&G 指數更低至 12，顯示整體投資人對風險資產的信心仍顯不足，避險情緒在加密貨幣與台股現貨市場中均有體現。\n【觀察重點】\n若外資在後續交易日轉為連續買超，代表國際資金對台股科技權值股的信心回穩。若台股加權指數能守穩關鍵整數關卡並縮小下跌家數比例，代表市場避險情緒獲得緩解。若台指期夜盤漲跌幅與現貨收盤表現持續背離，代表市場對美股科技股的連動性仍存在高度不確定性。\n\n【關鍵數據】\n道瓊=50,935.33 (+0.22%)\nNasdaq=24,800.05 (+1.31%)\nS&P 500=7,404.20 (+0.81%)\n費半=9,883.19 (+4.71%)\n布蘭特原油=94.79 (-0.91%)",
+    "generated_at": "2026-12-02T17:32:30",
+    "source": "model_retry"
+  },
+  "prediction_review": {
+    "available": true,
+    "date": "2026-12-02",
+    "verdict": "partially_accurate",
+    "score": 0.6667,
+    "summary": "早報預測大盤開在 41,540 點附近，實際收盤為 41,252 點，且台積電溢價收斂轉為賣壓，整體市場走勢符合早報對溢價收斂與追高風險的警示。",
+    "predictions": [
+      {
+        "claim": "大盤直接開在 41,540 點附近",
+        "actual": "收盤 41,252 點，開盤後未能維持高檔並走跌",
+        "result": "incorrect"
+      },
+      {
+        "claim": "若台積電開高走低、溢價率快速跌破 5%，應視為短線資金調節訊號",
+        "actual": "大盤收跌 288 點，顯示開盤後確實出現資金調節與賣壓",
+        "result": "correct"
+      },
+      {
+        "claim": "市場處於籌碼面軋空，務必嚴格執行停損設定",
+        "actual": "大盤收跌且下跌家數遠多於上漲家數，顯示追高風險確實存在",
+        "result": "correct"
+      }
+    ]
+  },
+  "monthly_revenue_summary": {
+    "shown": {
+      "year_month": "2026-10",
+      "reported": 1980,
+      "positive_share": 0.703,
+      "median_yoy": 14.38
+    },
+    "comparison": {
+      "year_month": "2026-09",
+      "reported": 1982,
+      "positive_share": 0.7119,
+      "median_yoy": 14.23
+    },
+    "pending": {
+      "year_month": "2026-11",
+      "reported": 1
+    },
+    "min_industry_count": 15,
+    "top": [
+      {
+        "industry": "電子通路業",
+        "count": 36,
+        "median_yoy": 36.52,
+        "comparison_median_yoy": 35.61
+      },
+      {
+        "industry": "其他電子業",
+        "count": 93,
+        "median_yoy": 30.54,
+        "comparison_median_yoy": 23.8
+      },
+      {
+        "industry": "建材營造業",
+        "count": 87,
+        "median_yoy": 28.81,
+        "comparison_median_yoy": 20.78
+      },
+      {
+        "industry": "電子零組件業",
+        "count": 210,
+        "median_yoy": 28.07,
+        "comparison_median_yoy": 25.52
+      },
+      {
+        "industry": "航運業",
+        "count": 33,
+        "median_yoy": 25.39,
+        "comparison_median_yoy": 25.67
+      }
+    ],
+    "bottom": [
+      {
+        "industry": "金融保險業",
+        "count": 39,
+        "median_yoy": -8.58,
+        "comparison_median_yoy": 6.42
+      },
+      {
+        "industry": "食品工業",
+        "count": 33,
+        "median_yoy": 0.14,
+        "comparison_median_yoy": 5.12
+      },
+      {
+        "industry": "紡織纖維",
+        "count": 52,
+        "median_yoy": 1.19,
+        "comparison_median_yoy": 6.31
+      },
+      {
+        "industry": "觀光餐旅",
+        "count": 50,
+        "median_yoy": 1.38,
+        "comparison_median_yoy": 8.98
+      },
+      {
+        "industry": "貿易百貨業",
+        "count": 19,
+        "median_yoy": 3.24,
+        "comparison_median_yoy": 8.14
+      }
+    ]
+  },
+  "chart_orchestration": {
+    "family": "Midweek Risk",
+    "report_type": "evening",
+    "report_date": "2026-12-02",
+    "chart_budget": 4,
+    "source": "gemini",
+    "generated_at": "2026-12-02T17:32:47",
+    "selected_charts": [
+      {
+        "id": "taiwan_price_panel",
+        "title": "加權指數走勢",
+        "description": "台股加權指數近段走勢與盤中漲跌訊號。",
+        "families": [
+          "Close Summary",
+          "Midweek Risk",
+          "Weekend Macro",
+          "Next Week Preview"
+        ],
+        "takeaway": "指數收低且漲跌家數結構不佳，多頭信心脆弱。",
+        "watch": "台股成交量能變化與是否持續縮量整理。",
+        "priority": "medium"
+      },
+      {
+        "id": "sentiment_panel",
+        "title": "市場情緒",
+        "description": "CNN 恐懼貪婪、加密貨幣情緒、台灣市場情緒與廣度。",
+        "families": [
+          "Pre-open",
+          "Close Summary",
+          "Midweek Risk",
+          "Weekend Macro",
+          "Next Week Preview"
+        ],
+        "takeaway": "市場情緒指標已轉向恐懼，短線避險情緒濃厚。",
+        "watch": "恐懼貪婪指數是否持續惡化。",
+        "priority": "medium"
+      },
+      {
+        "id": "social_topic_heatmap_panel",
+        "title": "市場注意力雷達",
+        "description": "PTT 股版與 Google 搜尋的注意力，分來源列出；是注意力而不是交易訊號。",
+        "families": [
+          "Pre-open",
+          "Close Summary",
+          "Midweek Risk",
+          "Weekend Macro",
+          "Next Week Preview"
+        ],
+        "takeaway": "黃仁勳相關新聞議題發酵，對 AI 族群形成短線心理壓制。",
+        "watch": "相關負面輿論的擴散速度與對股價造成的負面修正幅度。",
+        "priority": "medium"
+      },
+      {
+        "id": "news_theme_strip",
+        "title": "多來源新聞主題",
+        "description": "Gemini 整合後的 3 到 5 個核心新聞主題與來源證據。",
+        "families": [
+          "Pre-open",
+          "Close Summary",
+          "Midweek Risk",
+          "Weekend Macro",
+          "Next Week Preview"
+        ],
+        "takeaway": "全球科技股動能強勁，但台灣市場轉向避險，結構性賣壓主要來自電子類股。",
+        "watch": "美元指數走勢對國際資金回流台股的影響。",
+        "priority": "medium"
+      }
+    ],
+    "chart_order": [
+      "taiwan_price_panel",
+      "sentiment_panel",
+      "social_topic_heatmap_panel",
+      "news_theme_strip"
+    ],
+    "chart_commentary": [
+      {
+        "chart_id": "taiwan_price_panel",
+        "takeaway": "指數收低且漲跌家數結構不佳，多頭信心脆弱。",
+        "watch": "台股成交量能變化與是否持續縮量整理。"
+      },
+      {
+        "chart_id": "sentiment_panel",
+        "takeaway": "市場情緒指標已轉向恐懼，短線避險情緒濃厚。",
+        "watch": "恐懼貪婪指數是否持續惡化。"
+      },
+      {
+        "chart_id": "social_topic_heatmap_panel",
+        "takeaway": "黃仁勳相關新聞議題發酵，對 AI 族群形成短線心理壓制。",
+        "watch": "相關負面輿論的擴散速度與對股價造成的負面修正幅度。"
+      },
+      {
+        "chart_id": "news_theme_strip",
+        "takeaway": "全球科技股動能強勁，但台灣市場轉向避險，結構性賣壓主要來自電子類股。",
+        "watch": "美元指數走勢對國際資金回流台股的影響。"
+      }
+    ],
+    "overall_summary": "今日台股呈現「內外分歧」格局，儘管美股費半與台積電 ADR 在國際市場表現強勁，但台股內部未能跟漲，反面臨電子零組件賣壓，資金明顯轉向防禦性族群如鋼鐵與航運。市場情緒落入恐懼區，下跌家數遠大於上漲家數，顯示投資人對於 AI 高估值下的資源競爭與地緣政治干擾感到擔憂。",
+    "news_themes": [
+      {
+        "label": "台美市場脫鉤與資金防禦",
+        "summary": "儘管美股與科技股表現強勁，台股受限於內部對於資源競爭的擔憂，資金轉向防禦性資產。",
+        "sources": [
+          "鉅亨網台灣",
+          "美股/宏觀"
+        ],
+        "evidence": [
+          "加權指數下跌 288 點，上市櫃 819 家下跌",
+          "資金轉向鋼鐵工業與航運業等防禦板塊"
+        ]
+      },
+      {
+        "label": "地緣政治與 AI 技術格局變數",
+        "summary": "市場高度關注黃仁勳與晶片流向中國的相關地緣政治新聞，社群討論熱度高漲，成為抑制 AI 板塊反彈的重要心理因素。",
+        "sources": [
+          "PTT 股版",
+          "Google Trends"
+        ],
+        "evidence": [
+          "美議員質疑黃仁勳對華策略相關討論成為 PTT 熱門話題"
+        ]
+      }
+    ],
+    "chart_gap_suggestions": [
+      {
+        "chart_name": "地緣政治風險圖 (ACLED)",
+        "why_needed": "把衝突事件數、致死數與未來風險預測可視化，讓地緣政治對市場的影響更直觀。",
+        "data_needed": [
+          "recent conflict count",
+          "fatalities",
+          "forecast hotspots",
+          "date range"
+        ],
+        "which_report_types": [
+          "morning",
+          "evening",
+          "weekend_morning",
+          "weekend_evening",
+          "weekly_review"
+        ],
+        "priority": "high",
+        "evidence": "專案已有 ACLED service，但目前未做成可視化圖表。"
+      },
+      {
+        "chart_name": "社群熱度圖 (PTT / Dcard)",
+        "why_needed": "把 PTT 與 Dcard 的熱門討論、看多看空比與主題熱度做成圖，補足市場情緒面。",
+        "data_needed": [
+          "top posts",
+          "bullish/bearish ratio",
+          "topic themes",
+          "engagement score"
+        ],
+        "which_report_types": [
+          "morning",
+          "evening",
+          "weekend_morning",
+          "weekend_evening"
+        ],
+        "priority": "medium",
+        "evidence": "現有 trend_pulse 與社群抓取已能提供底層資料。"
+      }
+    ]
+  },
+  "external_analyst_views": {
+    "label": "外部分析師觀點（Seeking Alpha）— 作者觀點，非本系統判斷",
+    "items": [
+      {
+        "symbol": "NVDA",
+        "title": "Nvidia: If You Didn't Sell Before The Jensen Huang Drama, It's Too Late Now",
+        "author": "Hunting Alphas",
+        "date": "2026-11-27",
+        "url": "https://seekingalpha.com/article/4972640-nvidia-if-you-didnt-sell-before-the-jensen-huang-drama-its-too-late-now",
+        "summary": "事實：Nvidia 2028 財年營收成長財測由 70% 上調至 75%。Rubin 平台首季營收近 200 億美元。公司面臨約 300 基點的毛利率下修壓力，主因記憶體與封裝成本上升。未來承諾支出達 5,180 億美元，資產負債表外擔保金達 1,180 億美元（含 1,050 億美元的 OpenAI 相關擔保）。目前面臨美國政府出口管制調查、國會查詢及 SEC 會計調查。股價一年期預估本益比（P/E）約 10.3 倍。\n\n作者觀點：作者認為原先看空的理由已隨執行長黃仁勳復職而改變，現階段不再過度聚焦執行長議題。作者指出公司雖有強勁需求但存在財務風險，包括供應商融資與過高負債，且 CDS 指標顯示違約機率上升。儘管估值具吸引力，但因監管風險、利潤壓縮與技術面多空拉鋸，作者將評級調整為「中立持有」。"
+      },
+      {
+        "symbol": "AMD",
+        "title": "AMD: The Sell-Off Is Getting Interesting",
+        "author": "Tech Stock Pros",
+        "date": "2026-11-25",
+        "url": "https://seekingalpha.com/article/4972045-amd-the-sell-off-is-getting-interesting",
+        "summary": "**事實：**\nAMD 股價近期大幅波動，季度內累計下跌約 32%，跑輸費城半導體指數（SOX）。美國商務部針對中國企業租用境外算力的限制新規（IFR）已於 11 月 19 日生效，擴大對印尼、馬來西亞、新加坡等地先進 AI 晶片出口的審查。同時，市場傳出美國擬對中國及其他國家徵收額外關稅。此外，AMD 已提交 S-3 文件，註冊包括 OpenAI 與 Meta 在內共 3.369 億股的再售股份。公司預計明年資料中心營收佔比將達 60%，伺服器 CPU 市場規模於 2030 年可達 2,200 億美元。\n\n**作者觀點：**\n作者認為，即便有 Nvidia 執行長回歸帶動 AI 類股，但美國的出口限制與關稅政策仍是 AMD 揮之不去的利空。儘管該股估值已自高點修正，且基本面受惠於 Helios 產能爬坡及 CPU 市佔率提升，但作者警告 2027 年中起，客製化 AI ASIC 與 Arm 架構 CPU 將帶來威脅。作者對 AMD 維持買進評級，建議在股價低於 400 美元（或靠近 345 美元）時布局。"
+      }
+    ]
+  },
+  "etf_0050": {
+    "price_date": "2026-12-02",
+    "close": 97.3,
+    "change_pct": -0.61,
+    "lag_sessions": 0,
+    "asof": "2026-12-02",
+    "drawdown_1y_pct": -16.48,
+    "high_1y": 116.5,
+    "high_1y_date": "2026-10-06",
+    "returns": {
+      "1y": 60.9,
+      "3y": 216.4,
+      "5y": 217.4
+    }
+  },
+  "data_health": {
+    "us_macro": {
+      "state": "OK",
+      "source": "research.db/macro_economic_data",
+      "updated_at": "2026-12-01",
+      "age_days": 1,
+      "max_age_days": 1,
+      "reason": null,
+      "freshness_label": "current"
+    },
+    "asia_market": {
+      "state": "OK",
+      "source": "yfinance",
+      "updated_at": "2026-12-02",
+      "age_days": 0,
+      "max_age_days": 1,
+      "reason": null,
+      "freshness_label": "current"
+    },
+    "sentiment": {
+      "state": "OK",
+      "source": "research.db / stock.db",
+      "updated_at": "2026-12-02",
+      "age_days": 0,
+      "max_age_days": 1,
+      "reason": null,
+      "freshness_label": "current"
+    },
+    "market_news": {
+      "state": "OK",
+      "source": "None",
+      "updated_at": "2026-12-02 17:16:17",
+      "age_days": 0,
+      "max_age_days": 1,
+      "reason": null,
+      "freshness_label": "current"
+    },
+    "ai_analysis": {
+      "state": "OK",
+      "source": "gemini",
+      "updated_at": "2026-12-02",
+      "age_days": 0,
+      "max_age_days": 0,
+      "reason": null,
+      "freshness_label": "current"
+    },
+    "tw_market_internals": {
+      "state": "OK",
+      "source": "stock.db",
+      "updated_at": "2026-12-01",
+      "age_days": 1,
+      "max_age_days": 1,
+      "reason": null,
+      "freshness_label": "current"
+    },
+    "institutional": {
+      "state": "OK",
+      "source": "market_stats_twse",
+      "updated_at": "2026-12-02",
+      "age_days": 0,
+      "max_age_days": 2,
+      "reason": null,
+      "freshness_label": "current"
+    },
+    "sector_flow": {
+      "state": "OK",
+      "source": "stock.db",
+      "updated_at": "2026-12-02",
+      "age_days": 0,
+      "max_age_days": 2,
+      "reason": null,
+      "freshness_label": "current"
+    },
+    "social_pulse": {
+      "state": "OK",
+      "source": "kol_sentiment",
+      "updated_at": "2026-12-02",
+      "age_days": 0,
+      "max_age_days": 2,
+      "reason": null,
+      "freshness_label": "current"
+    },
+    "prediction_review": {
+      "state": "OK",
+      "source": "gemini / prediction_accuracy",
+      "updated_at": "2026-12-02",
+      "age_days": 0,
+      "max_age_days": 2,
+      "reason": null,
+      "freshness_label": "current"
+    }
+  },
+  "observation": {
+    "state": "未達門檻",
+    "signal": "neutral",
+    "bull": [],
+    "bear": [],
+    "below": [
+      "外資 -3 億"
+    ],
+    "stale": [],
+    "absorbed": [
+      "美股（S&P 500 +0.81%、Nasdaq +1.31%、費半 +4.71%）已反映於 12-02 台股",
+      "VIX 單日 -12.30% 已反映於 12-02 台股"
+    ],
+    "confirm": [
+      "尚無因素達觀察門檻，等待夜盤或開盤確認"
+    ],
+    "invalid": [],
+    "nearest": "外資 -3 億（門檻 ±767 億）",
+    "next_session": "2026-12-03",
+    "as_of": "2026-12-02 17:32",
+    "disclaimer": "依目前資料整理的情境，不構成投資建議"
+  },
+  "signal_rule_version": "numeric_observation_v3",
+  "headline": {
+    "teaser": "未達門檻｜最接近門檻：外資 -3 億（門檻 ±767 億）",
+    "signal": "neutral",
+    "action": "未達門檻"
+  },
+  "history_7d": {
+    "report_type": "evening",
+    "window_size": 7,
+    "window_basis": "trading_days",
+    "signals": [
+      {
+        "date": "2026-11-24",
+        "signal": "neutral",
+        "source_report_type": "evening",
+        "rule_version": "numeric_observation_v3"
+      },
+      {
+        "date": "2026-11-25",
+        "signal": "bearish",
+        "source_report_type": "evening",
+        "rule_version": "numeric_observation_v3"
+      },
+      {
+        "date": "2026-11-26",
+        "signal": "neutral",
+        "source_report_type": "evening",
+        "rule_version": "numeric_observation_v3"
+      },
+      {
+        "date": "2026-11-27",
+        "signal": "neutral",
+        "source_report_type": "evening",
+        "rule_version": "numeric_observation_v3"
+      },
+      {
+        "date": "2026-11-30",
+        "signal": "neutral",
+        "source_report_type": "evening",
+        "rule_version": "numeric_observation_v3"
+      },
+      {
+        "date": "2026-12-01",
+        "signal": "neutral",
+        "source_report_type": "evening",
+        "rule_version": "numeric_observation_v3"
+      },
+      {
+        "date": "2026-12-02",
+        "signal": "neutral",
+        "source_report_type": "evening",
+        "rule_version": "numeric_observation_v3"
+      }
+    ],
+    "predictions": [
+      {
+        "date": "2026-11-24",
+        "verdict": "inaccurate",
+        "score": 0.3333
+      },
+      {
+        "date": "2026-11-25",
+        "verdict": "accurate",
+        "score": 1.0
+      },
+      {
+        "date": "2026-11-26",
+        "verdict": "inaccurate",
+        "score": 0.0
+      },
+      {
+        "date": "2026-11-27",
+        "verdict": "inaccurate",
+        "score": 0.0
+      },
+      {
+        "date": "2026-11-30",
+        "verdict": "inaccurate",
+        "score": 0.25
+      },
+      {
+        "date": "2026-12-01",
+        "verdict": "partially_accurate",
+        "score": 0.6667
+      },
+      {
+        "date": "2026-12-02",
+        "verdict": "partially_accurate",
+        "score": 0.6667
+      }
+    ],
+    "recurring_topics": [],
+    "accuracy_rate": 0.2857142857142857
+  }
+}
