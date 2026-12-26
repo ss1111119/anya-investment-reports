@@ -539,7 +539,15 @@
       gap: 16px;
     }
     @media(max-width:1100px) { .sentiment-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media(max-width:600px) { .sentiment-grid { grid-template-columns: 1fr; } }
+    .fg-breadth { font-size: var(--fs-num-lg); font-weight: 800; margin: 10px 0; line-height: 1; white-space: nowrap; }
+    .fg-source { margin-top: 8px; font-size: var(--fs-caption); color: var(--muted); text-align: center; }
+    /* Four cards stacked on a phone put 875px between the reader and what follows. */
+    @media(max-width:600px) {
+      .sentiment-grid { gap: 8px; }
+      .fg-card { padding: 14px 10px; min-height: 0; }
+      .fg-breadth { font-size: var(--fs-num); }
+      .fg-source { font-size: var(--fs-micro); }
+    }
     .fg-card {
       background: linear-gradient(145deg, var(--surface-2), var(--surface)); 
       border: 1px solid var(--border);
@@ -663,6 +671,8 @@
     .sector-col-title { font-size: var(--fs-caption); font-weight: 600; margin-bottom: 12px; }
     .sector-item { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
     .sector-name { font-size: var(--fs-ui); min-width: 72px; }
+    .sector-count { font-size: var(--fs-micro); color: var(--muted); white-space: nowrap; }
+    .ext-view a { color: var(--accent); }
     .bar-wrap { flex:1; background: var(--surface-3); border-radius: 4px; height: 6px; overflow: hidden; }
     .bar { height: 100%; border-radius: 4px; transition: width .6s cubic-bezier(.2,1,.2,1); }
     .bar-str { background: var(--market-rise); }

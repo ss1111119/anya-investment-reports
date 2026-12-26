@@ -17,6 +17,8 @@ let _sectionCollapseState = loadSectionCollapseState();
 let _reportDate = '';
 let _dataHealth = {};
 let _usLatestDate = '';
+// Ids of the sections this layout shows for this report; null until a render.
+let _shownSectionIds = null;
 
 // Type labels
 const TYPE_LABELS = {
@@ -38,12 +40,30 @@ const abs  = n => n==null ? null : Math.abs(n);
 const fgClass = lbl => {
   if(!lbl) return 'fg-neutral';
   const l = lbl.toLowerCase();
-  return l.includes('greed') ? 'fg-greed' : l.includes('fear') ? 'fg-fear' : 'fg-neutral';
+  return /greed|貪婪/.test(l) ? 'fg-greed' : /fear|恐懼/.test(l) ? 'fg-fear' : 'fg-neutral';
 };
 
 const escHtml = (value = '') => String(value)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+// The only way Markdown becomes HTML on this page. The text can quote news
+// headlines, so no tag of its own survives: every "<" is held as a private-use
+// character while marked runs and comes back as "&lt;" (escaping it beforehand
+// would show "&lt;" literally inside code). Links keep only http and https,
+// tested on the address as written, so an encoded or spaced "javascript:" is
+// not a link either. Images show their alt text.
+const LT_HELD = '\uE000';
+function markdownToHtml(text) {
+  const renderer = new marked.Renderer();
+  const plainLink = renderer.link;
+  renderer.link = function(href, title, label) {
+    return /^https?:\/\//i.test(String(href || '')) ? plainLink.call(this, href, title, label) : label;
+  };
+  renderer.image = (href, title, alt) => alt;
+  return marked.parse(String(text || '').replace(/</g, LT_HELD), { renderer }).replaceAll(LT_HELD, '&lt;');
+}
+
 const shortDate = s => {
   const ds = String(s || '').slice(0, 10);
   return /^\d{4}-\d{2}-\d{2}$/.test(ds) ? ds.slice(5) : ds;
@@ -169,29 +189,28 @@ function collapseAllSections() {
   setAllCollapsibleSections(true);
 }
 
-// The TAIEX banner now lives inside the hero's key numbers, and 圖表重點 /
-// AI 深度分析 are folded into the 盤勢解讀 card ('interpretation'), so
-// 'taiex', 'chart_orchestration' and 'ai' no longer appear as their own slots.
+// Facts first, the reading after them, and the three low-sample sections
+// (news, community buzz, KOL) collapsed at the very end
+// (the-page-opens-with-the-facts). A slot with no data renders nothing.
+// The TAIEX banner lives inside the hero's key numbers, and 圖表重點 /
+// AI 深度分析 are folded into the 盤勢解讀 card ('interpretation').
 const WEEKLY_TEMPLATE_SECTION_ORDER = {
-  'Pre-open': ['hero', 'observation', 'etf_0050', 'premarket', 'us_macro', 'interpretation', 'market_snapshot', 'tw_internals', 'history', 'sa_consensus', 'social_heatmap', 'news', 'kol', 'history_strip'],
-  'Close Summary': ['hero', 'observation', 'etf_0050', 'interpretation', 'institutional', 'tw_internals', 'sector_flow', 'monthly_revenue', 'us_sector_history', 'history', 'sa_consensus', 'external_analyst_views', 'social_heatmap', 'news', 'kol', 'history_strip'],
-  'Midweek Risk': ['hero', 'observation', 'etf_0050', 'interpretation', 'premarket', 'institutional', 'tw_internals', 'market_snapshot', 'sector_flow', 'monthly_revenue', 'us_macro', 'us_sector_history', 'history', 'sa_consensus', 'external_analyst_views', 'social_heatmap', 'news', 'kol', 'history_strip'],
-  'Weekend Macro': ['hero', 'observation', 'etf_0050', 'interpretation', 'us_macro', 'commodity_history', 'yield_oil_history', 'us_sector_history', 'market_snapshot', 'institutional', 'tw_internals', 'sa_consensus', 'external_analyst_views', 'social_heatmap', 'news', 'kol', 'history_strip'],
-  'Next Week Preview': ['hero', 'observation', 'etf_0050', 'interpretation', 'us_macro', 'commodity_history', 'yield_oil_history', 'us_sector_history', 'institutional', 'tw_internals', 'market_snapshot', 'monthly_revenue', 'sa_consensus', 'external_analyst_views', 'social_heatmap', 'news', 'kol', 'history_strip'],
+  'Pre-open': ['hero', 'observation', 'premarket', 'us_macro', 'market_state', 'etf_0050', 'interpretation', 'history', 'history_strip', 'news', 'social_heatmap', 'kol'],
+  'Close Summary': ['hero', 'observation', 'institutional', 'market_state', 'sector_flow', 'monthly_revenue', 'etf_0050', 'us_sector_history', 'interpretation', 'history_strip', 'external_analyst_views', 'news', 'social_heatmap', 'kol'],
+  'Weekend Macro': ['hero', 'observation', 'us_macro', 'commodities_rates', 'us_sector_history', 'institutional', 'market_state', 'etf_0050', 'interpretation', 'history', 'history_strip', 'external_analyst_views', 'news', 'social_heatmap', 'kol'],
 };
 
 // Maps an APPROVED_CHART_LIBRARY chart id to the on-page section anchor that renders it.
 const CHART_ID_TO_SECTION = {
   us_macro_panel: 'sec-macro',
   futures_adr_panel: 'sec-tw',
-  sa_analyst_consensus_panel: 'sec-sa-consensus',
   social_topic_heatmap_panel: 'sec-social-heatmap',
-  commodity_risk_panel: 'sec-commodity',
-  treasury_oil_panel: 'sec-yield-oil',
+  commodity_risk_panel: 'sec-commodities-rates',
+  treasury_oil_panel: 'sec-commodities-rates',
   us_sector_rotation_panel: 'sec-us-sector',
-  sentiment_panel: 'sec-sentiment',
+  sentiment_panel: 'sec-market-state',
   taiwan_price_panel: 'sec-history',
-  market_breadth_panel: 'sec-sentiment',
+  market_breadth_panel: 'sec-market-state',
   institutional_flow_panel: 'sec-inst',
   sector_rotation_panel: 'sec-sector',
   news_theme_strip: 'sec-news',
@@ -205,30 +224,47 @@ function parseReportDate(dateValue) {
   return Number.isNaN(fallback.getTime()) ? null : fallback;
 }
 
+// Three layouts. Midweek Risk and Next Week Preview were retired on 2026-11-11
+// (the-page-opens-with-the-facts): the first stacked the pre-open sections on
+// the close ones, the second was Weekend Macro in another order. The family is
+// always computed here from the report type and date, never read from the
+// report JSON, so reports published under a retired name render with the
+// current layouts. services/chart_orchestration.py routes the same way.
+// The section order of one report. A weekday closure's morning edition
+// (weekend_morning dated Monday to Friday) uses the weekend layout but keeps
+// 台股盤前: the next session is days away, not a week, and the night futures and
+// FTSE Taiwan figures appear in no other section.
+function sectionOrder(d, family) {
+  const order = WEEKLY_TEMPLATE_SECTION_ORDER[canonicalFamily(family)] || WEEKLY_TEMPLATE_SECTION_ORDER['Pre-open'];
+  const day = parseReportDate(d?.date)?.getDay();
+  if(String(d?.report_type || '').toLowerCase() !== 'weekend_morning' || !(day >= 1 && day <= 5) || order.includes('premarket')) {
+    return order;
+  }
+  return order.flatMap(key => key === 'observation' ? [key, 'premarket'] : [key]);
+}
+
 function getWeeklyTemplateFamily(d) {
   const reportType = String(d?.report_type || '').toLowerCase();
   const weekday = parseReportDate(d?.date)?.getDay();
-  const pythonWeekday = weekday == null ? null : ((weekday + 6) % 7);
+  const isWeekend = weekday === 0 || weekday === 6;
 
-  if(reportType === 'weekly_review') {
-    return pythonWeekday === 6 ? 'Weekend Macro' : 'Next Week Preview';
+  if(['weekend_morning', 'weekend_evening', 'weekly_review'].includes(reportType) || isWeekend) {
+    return 'Weekend Macro';
   }
-  if(reportType === 'weekend_evening') {
-    return pythonWeekday === 6 ? 'Next Week Preview' : 'Weekend Macro';
-  }
-  if(reportType === 'weekend_morning') {
-    return (pythonWeekday === 5 || pythonWeekday === 6) ? 'Weekend Macro' : 'Pre-open';
-  }
-  if(reportType === 'evening') {
-    if(pythonWeekday === 4) return 'Next Week Preview';
-    if(pythonWeekday === 2 || pythonWeekday === 3) return 'Midweek Risk';
-    return 'Close Summary';
-  }
-
-  if(pythonWeekday === 6) return 'Weekend Macro';
-  if(pythonWeekday === 4) return 'Next Week Preview';
-  if(pythonWeekday === 2 || pythonWeekday === 3) return 'Midweek Risk';
+  if(reportType === 'evening') return 'Close Summary';
   return 'Pre-open';
+}
+
+// A retired name can still arrive from a stored report or an older caller;
+// every lookup keyed by a family name maps it first.
+const RETIRED_TEMPLATE_FAMILIES = {
+  'Midweek Risk': 'Close Summary',
+  'Next Week Preview': 'Weekend Macro',
+};
+
+function canonicalFamily(family) {
+  const name = String(family || '');
+  return RETIRED_TEMPLATE_FAMILIES[name] || name;
 }
 
 // Reader-facing names for the layout keys above; the keys themselves stay as
@@ -236,17 +272,16 @@ function getWeeklyTemplateFamily(d) {
 const TEMPLATE_FAMILY_LABELS = {
   'Pre-open': '盤前',
   'Close Summary': '收盤總結',
-  'Midweek Risk': '週中風險',
   'Weekend Macro': '週末總經',
-  'Next Week Preview': '下週展望',
 };
 
 function familyBadgeLabel(family) {
-  return TEMPLATE_FAMILY_LABELS[family] || String(family || '');
+  const name = canonicalFamily(family);
+  return TEMPLATE_FAMILY_LABELS[name] || name;
 }
 
 function familyClassName(family) {
-  return String(family || 'Pre-open').toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+  return (canonicalFamily(family) || 'Pre-open').toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
 }
 
 function buildReportSectionMap(d, family) {
@@ -254,7 +289,7 @@ function buildReportSectionMap(d, family) {
   const sig   = 'neutral';
   const emoji = '📊';
   const familyClass = familyClassName(family);
-  const typeLabel = TYPE_LABELS[d.report_type] || d.report_type || '';
+  const typeLabel = escHtml(TYPE_LABELS[d.report_type] || d.report_type || '');
   const actionBadge = d.headline?.action ? `<span class="action-badge action-${sig}">${escHtml(d.headline.action)}</span>` : '';
 
   // Quick-summary key numbers for the first screen. Each tile names its period
@@ -306,40 +341,28 @@ function buildReportSectionMap(d, family) {
   // Teaser is generated text; it sometimes keeps markdown bold markers.
   const teaser = String(d.headline?.teaser || '—').replace(/\*\*/g, '');
 
-    const marketSnapshot = (d.sentiment || d.tw_premarket)
-      ? `<div class="two-col">
-           ${d.sentiment ? renderSentiment(d.sentiment, d) : ''}
-           ${d.tw_premarket ? renderTwHistoryChart(d) : ''}
-         </div>`
-      : '';
-
-    const premarket = d.tw_premarket ? renderTwPremarket(d.tw_premarket) : '';
-    const history = d.taiex_history?.length ? renderHistoryTable(d.taiex_history) : '';
-    const commodityHistory = d.commodity_history?.series?.length ? renderCommodityHistory(d.commodity_history) : '';
-    const yieldOilHistory = d.yield_oil_history?.series?.length ? renderYieldOilHistory(d.yield_oil_history) : '';
+  const marketState = renderMarketState(d);
+  const premarket = d.tw_premarket ? renderTwPremarket(d.tw_premarket) : '';
+  const history = d.taiex_history?.length ? renderHistoryTable(d.taiex_history, d) : '';
+  const commoditiesRates = renderCommoditiesRates(d);
   const usSectorHistory = d.us_sector_history?.series?.length ? renderUsSectorHistory(d.us_sector_history) : '';
   const institutional = d.institutional ? renderInstitutional(d.institutional) : '';
   const sectorFlow = d.sector_flow ? renderSectorFlow(d.sector_flow) : '';
   const monthlyRevenue = d.monthly_revenue_summary ? renderMonthlyRevenue(d.monthly_revenue_summary) : '';
   const externalAnalystViews = d.external_analyst_views ? renderExternalAnalystViews(d.external_analyst_views) : '';
-  const twInternals = d.tw_market_internals ? renderTwMarketInternals(d.tw_market_internals) : '';
-  const interpretation = (d.market_news || d.sentiment || d.tw_premarket || d.social_pulse || d.us_macro || d.ai_analysis || d.chart_orchestration)
-    ? renderMarketInterpretation(d)
-    : '';
   const news = d.market_news && (d.market_news.source_groups?.length || d.market_news.news_list?.length || d.market_news.themes?.length)
     ? renderMarketNews(d.market_news)
     : '';
   const kol = d.social_pulse ? renderKol(d.social_pulse) : '';
   const usMacro = d.us_macro?.length ? renderUsMacro(d.us_macro) : '';
-  const saConsensus = d.sa_consensus ? renderSeekingAlphaConsensus(d.sa_consensus) : '';
   const socialHeatmap = d.social_topic_heatmap ? renderSocialTopicHeatmap(d.social_topic_heatmap) : '';
   const predictionReview = d.prediction_review?.available !== false ? renderPredictionReview(d.prediction_review) : '';
   const historyStrip = d.history_7d ? renderHistoryStrip(d.history_7d) : '';
-  const freshnessNotice = renderDataFreshnessNotice(d.data_health);
+  const freshnessNotice = renderDataFreshnessNotice(d.data_health, d);
   const observation = d.observation ? renderObservation(d.observation) : '';
   const etf0050 = d.etf_0050 ? renderEtf0050(d.etf_0050) : '';
 
-  return {
+  const sections = {
     hero: `
       <div id="sec-hero" class="section-card hero-card">
         <div class="hero-stripe"></div>
@@ -366,18 +389,16 @@ function buildReportSectionMap(d, family) {
     observation,
     taiex: '',
     etf_0050: etf0050,
-    market_snapshot: marketSnapshot,
-      premarket,
-      history,
-      commodity_history: commodityHistory,
-      yield_oil_history: yieldOilHistory,
-      us_sector_history: usSectorHistory,
-      institutional,
-      sector_flow: sectorFlow,
-      monthly_revenue: monthlyRevenue,
-      external_analyst_views: externalAnalystViews,
-    tw_internals: twInternals,
-    interpretation,
+    market_state: marketState,
+    premarket,
+    history,
+    commodities_rates: commoditiesRates,
+    us_sector_history: usSectorHistory,
+    institutional,
+    sector_flow: sectorFlow,
+    monthly_revenue: monthlyRevenue,
+    external_analyst_views: externalAnalystViews,
+    interpretation: '',
     chart_orchestration: '',
     news,
     kol,
@@ -385,9 +406,16 @@ function buildReportSectionMap(d, family) {
     history_strip: historyStrip,
     ai: '',
     us_macro: usMacro,
-    sa_consensus: saConsensus,
     social_heatmap: socialHeatmap,
   };
+  // Last, because its chart cards link to the other sections.
+  const order = sectionOrder(d, family);
+  _shownSectionIds = new Set(order.flatMap(key =>
+    [...(sections[key] || '').matchAll(/id="(sec-[a-z0-9-]+)"/g)].map(m => m[1])));
+  if(d.market_news || d.sentiment || d.tw_premarket || d.social_pulse || d.us_macro || d.ai_analysis || d.chart_orchestration) {
+    sections.interpretation = renderMarketInterpretation(d);
+  }
+  return sections;
 }
 
 // ── Market status ────────────────────────────────────────────────────────────
@@ -433,7 +461,7 @@ function toggleTTS() {
 // （長條 0%、指針 50%），強制排版一次，下一格畫面再還原成目標值，transition 才會跑。
 // 使用者設定「減少動態效果」時不做，直接顯示最終值。
 const BAR_TRANSITIONS = [
-  { selector: '.bar, .breadth-bar-bull, .kol-bar-bull, .kol-bar-neutral', prop: 'width', start: '0%' },
+  { selector: '.bar, .breadth-bar-bull', prop: 'width', start: '0%' },
   { selector: '.linear-gauge-marker', prop: 'left', start: '50%' },
 ];
 
@@ -623,7 +651,7 @@ async function loadIndex() {
     if(entry) loadReport(entry.file, { history: 'replace' });
   } catch(e) {
     document.getElementById('app').innerHTML =
-      `<div class="loader" style="color:var(--red)">⚠️ 無法載入報告清單：${e.message}</div>`;
+      `<div class="loader" style="color:var(--red)">⚠️ 無法載入報告清單：${escHtml(e.message)}</div>`;
   }
 }
 
@@ -760,7 +788,7 @@ async function loadReport(file, { history: historyMode = 'push' } = {}) {
     destroyCharts();
     app.classList.remove('is-switching', 'is-entering');
     app.innerHTML =
-      `<div class="loader" style="color:var(--red)">⚠️ 載入失敗：${e.message}</div>`;
+      `<div class="loader" style="color:var(--red)">⚠️ 載入失敗：${escHtml(e.message)}</div>`;
   }
 }
 
@@ -798,7 +826,7 @@ function render(d) {
   _dataHealth = (d.data_health && typeof d.data_health === 'object') ? d.data_health : {};
   _usLatestDate = (d.us_macro || []).map(r => String(r.date || '').slice(0, 10)).filter(Boolean).sort().pop() || '';
   const sections = buildReportSectionMap(d, family);
-  const order = WEEKLY_TEMPLATE_SECTION_ORDER[family] || WEEKLY_TEMPLATE_SECTION_ORDER['Pre-open'];
+  const order = sectionOrder(d, family);
   const html = order.map(key => sections[key] || '').join('');
 
   document.getElementById('app').innerHTML = html;
@@ -820,7 +848,6 @@ function render(d) {
       if(d.yield_oil_history?.series?.length) buildYieldOilHistoryChart(d.yield_oil_history);
       if(d.us_sector_history?.series?.length) buildUSSectorHistoryChart(d.us_sector_history);
       if(d.sector_flow) buildSectorChart(d.sector_flow);
-      if(d.sa_consensus) buildSaConsensusChart(d.sa_consensus);
       if(d.ai_analysis) renderMarkdown(d.ai_analysis);
       updateAnchors();
       updateReportNavButtons();
@@ -838,10 +865,10 @@ function toggleTeaser(btn) {
 // ── Section navigation (built from what was actually rendered) ──────────────
 const SECTION_NAV_LABELS = {
   'sec-hero': '概覽', 'sec-observation': '觀察重點', 'sec-interpret': '盤勢解讀',
-  'sec-tw': '台股盤前', 'sec-macro': '美股指標', 'sec-commodity': '商品走勢',
-  'sec-yield-oil': '美債油價', 'sec-us-sector': '美股類股', 'sec-sentiment': '市場情緒',
-  'sec-etf0050': '0050', 'sec-inst': '三大法人', 'sec-tw-internals': '內部結構',
-  'sec-sector': '板塊流向', 'sec-monthly-revenue': '月營收', 'sec-history': '歷史走勢', 'sec-sa-consensus': '分析師共識',
+  'sec-tw': '台股盤前', 'sec-macro': '美股指標', 'sec-commodities-rates': '商品與利率',
+  'sec-us-sector': '美股類股', 'sec-market-state': '市場狀態',
+  'sec-etf0050': '0050', 'sec-inst': '三大法人',
+  'sec-sector': '板塊流向', 'sec-monthly-revenue': '月營收', 'sec-history': '歷史走勢',
   'sec-external-analysts': '外部觀點', 'sec-social-heatmap': '社群熱度', 'sec-news': '新聞', 'sec-kol': 'KOL 情緒',
   'sec-prediction-review': '預測驗證', 'sec-history-strip': '歷史對比', 'sec-ai': '深度分析',
 };
@@ -889,73 +916,6 @@ function renderUsMacro(rows) {
   return card('sec-macro','🌐 美股宏觀指標', `
     <div class="card-note">漲跌皆為該資料日的單日變動；資料日與報告日不同時，日期標在漲跌旁。</div>
     <div class="macro-grid">${chips}</div>`);
-}
-
-function renderSeekingAlphaConsensus(sa) {
-  const escapeHtml = (value = '') => String(value)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-  const items = (sa.top_picks || [])
-    .map(item => ({
-      ...item,
-      symbol: String(item.symbol || '').trim(),
-    }))
-    .filter(item => item.symbol);
-  if(!items.length) return '';
-
-  const summary = String(sa.summary || 'Seeking Alpha 共識資料').trim();
-  const benchmark = String(sa.benchmark || 'Magnificent 7').trim();
-  const coverage = sa.coverage != null ? Number(sa.coverage) : items.length;
-  const asOf = String(sa.as_of || '').trim();
-  const focusItems = items.slice(0, 5);
-  const overviewChips = [
-    { label: '來源', value: String(sa.source || 'seeking_alpha') },
-    { label: '覆蓋', value: `${coverage} 檔` },
-    { label: '樣本', value: benchmark },
-  ];
-
-  const itemCards = focusItems.map(item => {
-    const factor = item.factor_grades || {};
-    const ratingChips = [
-      ['Quant', item.quant_rating],
-      ['Author', item.authors_rating],
-      ['Wall St.', item.wall_street_rating],
-      ['Avg', item.consensus_score],
-    ];
-    return `
-      <div class="news-theme-card">
-        <div class="news-theme-name">
-          <strong style="color:var(--text);font-size:var(--fs-title);">${escapeHtml(item.symbol)}</strong>
-          <span class="news-theme-score">${escapeHtml(item.consensus_score != null ? item.consensus_score.toFixed(2) : '—')}</span>
-        </div>
-        <div style="font-size:var(--fs-caption);color:var(--muted);line-height:1.55;margin-bottom:8px;">
-          ${ratingChips.map(([label, value]) => `<span style="display:inline-block;margin-right:8px;margin-bottom:6px;">${escapeHtml(label)}：${escapeHtml(value != null ? Number(value).toFixed(2) : '—')}</span>`).join('')}
-        </div>
-        <div style="font-size:var(--fs-caption);color:var(--muted);line-height:1.55;">
-          <span style="display:inline-block;margin-right:8px;">V ${escapeHtml(factor.value || '—')}</span>
-          <span style="display:inline-block;margin-right:8px;">G ${escapeHtml(factor.growth || '—')}</span>
-          <span style="display:inline-block;margin-right:8px;">P ${escapeHtml(factor.profitability || '—')}</span>
-          <span style="display:inline-block;margin-right:8px;">M ${escapeHtml(factor.momentum || '—')}</span>
-          <span style="display:inline-block;margin-right:8px;">R ${escapeHtml(factor.revisions || '—')}</span>
-        </div>
-      </div>
-    `;
-  }).join('');
-
-  return card('sec-sa-consensus', `📌 美股分析師共識圖${asOf ? ` <span style="font-size:var(--fs-micro);color:var(--muted);font-weight:400">(${escapeHtml(asOf)})</span>` : ''}`, `
-    <div class="interpret-summary">${escapeHtml(summary)}</div>
-    <div class="interpret-meta">
-      ${overviewChips.map(chip => `<span class="interpret-chip">${escapeHtml(chip.label)}：${escapeHtml(chip.value)}</span>`).join('')}
-    </div>
-    <div class="news-theme-grid" style="margin-top:14px;">
-      ${itemCards}
-    </div>
-    <div style="margin-top:14px;height:280px;"><canvas id="sa-consensus-chart"></canvas></div>
-    <div style="margin-top:8px;font-size:var(--fs-micro);color:var(--muted);">圖上的評級數值越低，代表 Seeking Alpha 的共識越強。</div>
-  `);
 }
 
 function renderSocialTopicHeatmap(heatmap) {
@@ -1016,53 +976,73 @@ function renderSocialTopicHeatmap(heatmap) {
   return card('sec-social-heatmap', `📡 市場注意力雷達${asOf ? ` <span style="font-size:var(--fs-micro);color:var(--muted);font-weight:400">(${escapeHtml(String(asOf).replace('T', ' ').slice(0, 16))})</span>` : ''}`, body, { collapsible: true, peek: peekTopics.length ? `熱門：${peekTopics.join('、')}` : '' });
 }
 
-// ── Sentiment ─────────────────────────────────────────────────────────────────
+// ── Market state: internals, margin, put/call ratio and sentiment in one card ─
+// Until the-page-opens-with-the-facts these were three places: 市場情緒 and
+// 台股內部結構 as separate cards, and margin and the put/call ratio inside
+// 台股盤前, which evening reports do not have. Every figure keeps its own data
+// date: margin is published the next trading morning, so an evening report
+// shows the previous trading day's and says so.
+const subHead = text => `<div style="font-size:var(--fs-ui);font-weight:700;color:var(--muted);margin:18px 0 8px;">${text}</div>`;
+
+function renderMarketState(d) {
+  // The breadth card below shows the same advancers and decliners; the
+  // limit-up card repeats them only when that card is missing or differs.
+  const t = d.tw_market_internals?.turnover;
+  const breadthShown = t?.up_count != null && t.up_count === d.sentiment?.tw_market?.gainers;
+  const structure = renderTwMarketInternals(d.tw_market_internals, d.tw_premarket, breadthShown);
+  const sentiment = d.sentiment ? renderSentiment(d.sentiment, d) : '';
+  if(!structure && !sentiment) return '';
+  return card('sec-market-state', '📊 市場狀態', `${structure}${structure && sentiment ? subHead('情緒指標') : ''}${sentiment}`);
+}
+
 function renderSentiment(s, d = {}) {
   const t = d.tw_market_internals?.turnover;
-  const breadthDate = (t && t.up_count != null && t.up_count === s.tw_market?.gainers) ? t.date : '';
+  // tw_index is read from the same row as the breadth counts and carries its date.
+  const breadthDate = s.tw_index?.date
+    || ((t && t.up_count != null && t.up_count === s.tw_market?.gainers) ? t.date : '');
   const cnn    = s.cnn    || {};
   const crypto = s.crypto || {};
   const tw_g   = s.tw_greed || {};
   const tw     = s.tw_market || {};
   const tot    = tw.total || 0;
   const bullPct= tot ? Math.round((tw.gainers||0)/tot*100) : 50;
-  return card('sec-sentiment','😨 市場情緒', `
+  return `
     <div class="fg-note">情緒指標量測市場參與者偏向<span class="fg-greed">貪婪</span>或<span class="fg-fear">恐懼</span>的程度，數值愈高愈貪婪、愈低愈恐懼；顏色代表情緒區間，與漲跌無關。</div>
     <div class="sentiment-grid">
       <div class="fg-card">
         <div class="fg-label">台灣市場情緒</div>
-        <div class="fg-value ${fgClass(tw_g.label)}">${tw_g.value??'資料待補'}</div>
-        <div class="fg-text ${fgClass(tw_g.label)}">${tw_g.label||'—'}</div>
+        <div class="fg-value ${fgClass(tw_g.label)}">${escHtml(tw_g.value??'資料待補')}</div>
+        <div class="fg-text ${fgClass(tw_g.label)}">${escHtml(tw_g.label||'—')}</div>
         <div class="linear-gauge-wrap">
           <div class="linear-gauge-bg"></div>
-          <div class="linear-gauge-marker" style="left:${tw_g.value!=null?tw_g.value:50}%"></div>
+          <div class="linear-gauge-marker" style="left:${escHtml(tw_g.value??50)}%"></div>
         </div>
-        <div style="margin-top:8px;font-size:var(--fs-caption);color:var(--muted);text-align:center;">台灣籌碼情緒 / 貪婪恐懼</div>
+        <div class="fg-source">台灣籌碼情緒 / 貪婪恐懼</div>
       </div>
       <div class="fg-card">
-        <div class="fg-label">CNN 恐懼貪婪</div>
-        <div class="fg-value ${fgClass(cnn.label)}">${cnn.value??'資料待補'}</div>
-        <div class="fg-text ${fgClass(cnn.label)}">${cnn.label||'—'}</div>
+        <div class="fg-label">CNN 恐懼貪婪 ${dateTag(cnn.date)}</div>
+        <div class="fg-value ${fgClass(cnn.label)}">${escHtml(cnn.value??'資料待補')}</div>
+        <div class="fg-text ${fgClass(cnn.label)}">${escHtml(cnn.label||'—')}</div>
         <div class="linear-gauge-wrap">
           <div class="linear-gauge-bg"></div>
-          <div class="linear-gauge-marker" style="left:${cnn.value!=null?cnn.value:50}%"></div>
+          <div class="linear-gauge-marker" style="left:${escHtml(cnn.value??50)}%"></div>
         </div>
       </div>
       <div class="fg-card">
-        <div class="fg-label">加密貨幣情緒</div>
-        <div class="fg-value ${fgClass(crypto.label)}">${crypto.value??'資料待補'}</div>
-        <div class="fg-text ${fgClass(crypto.label)}">${crypto.label||'—'}</div>
+        <div class="fg-label">加密貨幣情緒 ${dateTag(crypto.date)}</div>
+        <div class="fg-value ${fgClass(crypto.label)}">${escHtml(crypto.value??'資料待補')}</div>
+        <div class="fg-text ${fgClass(crypto.label)}">${escHtml(crypto.label||'—')}</div>
         <div class="linear-gauge-wrap">
           <div class="linear-gauge-bg"></div>
-          <div class="linear-gauge-marker" style="left:${crypto.value!=null?crypto.value:50}%"></div>
+          <div class="linear-gauge-marker" style="left:${escHtml(crypto.value??50)}%"></div>
         </div>
       </div>
       <div class="fg-card" style="justify-content:center">
         <div class="fg-label">台股市場廣度 ${dateTag(breadthDate)}</div>
-        <div style="font-size:var(--fs-num-lg); font-weight:800; margin:10px 0; line-height:1;">
-          <span class="up">${tw.gainers??'—'}</span>
+        <div class="fg-breadth">
+          <span class="up">${escHtml(tw.gainers??'—')}</span>
           <span style="color:var(--muted); font-size:var(--fs-heading); font-weight:400; margin:0 4px;">/</span>
-          <span class="dn">${tw.losers??'—'}</span>
+          <span class="dn">${escHtml(tw.losers??'—')}</span>
         </div>
         <div class="breadth-bar-wrap" style="margin:12px 0 8px;">
           <div class="breadth-bar-bull" style="width:${bullPct}%"></div>
@@ -1072,7 +1052,7 @@ function renderSentiment(s, d = {}) {
           <span class="dn" style="font-weight:700;">跌 ${100-bullPct}%</span>
         </div>
       </div>
-    </div>`);
+    </div>`;
 }
 
 // ── TW History area chart ─────────────────────────────────────────────────────
@@ -1080,26 +1060,34 @@ function renderSentiment(s, d = {}) {
     const titleMap = {
       'Pre-open': '📈 盤前指數走勢',
       'Close Summary': '📈 收盤指數走勢',
-      'Midweek Risk': '📈 週中風險走勢',
       'Weekend Macro': '📈 昨夜指數走勢',
-      'Next Week Preview': '📈 下週觀察走勢',
     };
-    const title = titleMap[_currentTemplateFamily || 'Pre-open'] || '📈 指數走勢';
-    const hasHistory = Array.isArray(d.taiex_history) && d.taiex_history.length > 0;
-    const emptyState = hasHistory ? '' : `<div style="height:180px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:var(--fs-ui);">目前沒有可繪製的歷史資料。</div>`;
-    return card('',''+title, `
-      <div class="chart-wrap" style="height:240px;">
-        ${hasHistory ? '<canvas id="taiex-chart"></canvas>' : emptyState}
-      </div>`);
+    const title = titleMap[canonicalFamily(_currentTemplateFamily || 'Pre-open')] || '📈 指數走勢';
+    // Drawn only when there is history to draw: evening reports carry no
+    // taiex_history, and keying this on tw_premarket (as before) would have
+    // put an empty chart on every evening page once they carry margin there.
+    const hasHistory = Array.isArray(d?.taiex_history) && d.taiex_history.length > 0;
+    if(!hasHistory) return '';
+    return `${subHead(title)}
+      <div class="chart-wrap" style="height:240px;margin-bottom:16px;">
+        <canvas id="taiex-chart"></canvas>
+      </div>`;
+  }
+
+  // ── Commodities and rates: one card ──────────────────────────────────────────
+  function renderCommoditiesRates(d) {
+    const parts = [];
+    if(d.commodity_history?.series?.length) parts.push(renderCommodityHistory(d.commodity_history));
+    if(d.yield_oil_history?.series?.length) parts.push(renderYieldOilHistory(d.yield_oil_history, new Set((d.commodity_history?.series || []).map(s => s.symbol))));
+    return parts.length ? card('sec-commodities-rates', '📦 商品與利率', parts.join('')) : '';
   }
 
   function renderCommodityHistory(c) {
     const titleMap = {
       'Weekend Macro': '📦 關鍵商品價格走勢',
-      'Next Week Preview': '📦 關鍵商品價格走勢',
-      'Midweek Risk': '📦 關鍵商品價格走勢',
+      'Close Summary': '📦 關鍵商品價格走勢',
     };
-    const title = titleMap[_currentTemplateFamily || 'Weekend Macro'] || '📦 關鍵商品價格走勢';
+    const title = titleMap[canonicalFamily(_currentTemplateFamily || 'Weekend Macro')] || '📦 關鍵商品價格走勢';
     const series = Array.isArray(c.series) ? c.series : [];
     const dates = Array.isArray(c.dates) ? c.dates : [];
     const chips = series.map(s => `
@@ -1110,35 +1098,37 @@ function renderSentiment(s, d = {}) {
       </div>
     `).join('');
     const lastC = dates.length ? dates[dates.length - 1] : '';
-    return card('sec-commodity', title, `
-      <div class="card-note">卡片數字為最新資料日的單日漲跌；下方走勢圖為${dates.length ? ` ${shortDate(dates[0])} ~ ${shortDate(lastC)} ` : '區間'}累積變化（起點=100）。</div>
+    return `${subHead(title)}
+      <div class="card-note">卡片數字為最新資料日的單日漲跌；下方走勢圖為${dates.length ? ` ${escHtml(shortDate(dates[0]))} ~ ${escHtml(shortDate(lastC))} ` : '區間'}累積變化（起點=100）。</div>
       <div class="macro-grid">${chips}</div>
       <div style="margin-top:14px;height:260px;"><canvas id="commodity-chart"></canvas></div>
-    `);
+    `;
   }
 
-  function renderYieldOilHistory(c) {
+  // `shown`: symbols the commodity block of the same card already has a chip for.
+  // The two histories end on different days, so one card said Brent 88.22 -2.68%
+  // and Brent 93.90 +3.63% (2026-12-25). The chart keeps both lines.
+  function renderYieldOilHistory(c, shown = new Set()) {
     const titleMap = {
       'Weekend Macro': '📈 美債殖利率與油價（歷史關聯）',
-      'Next Week Preview': '📈 美債殖利率與油價（歷史關聯）',
-      'Midweek Risk': '📈 美債殖利率與油價（歷史關聯）',
+      'Close Summary': '📈 美債殖利率與油價（歷史關聯）',
     };
-    const title = titleMap[_currentTemplateFamily || 'Weekend Macro'] || '📈 美債殖利率與油價（歷史關聯）';
+    const title = titleMap[canonicalFamily(_currentTemplateFamily || 'Weekend Macro')] || '📈 美債殖利率與油價（歷史關聯）';
     const series = Array.isArray(c.series) ? c.series : [];
     const dates = Array.isArray(c.dates) ? c.dates : [];
     const dateRange = dates.length ? `資料區間：${dates[0]} ~ ${dates[dates.length - 1]}` : '';
-    const chips = series.map(s => `
+    const chips = series.filter(s => !shown.has(s.symbol)).map(s => `
       <div class="macro-chip">
         <div class="chip-name">${escHtml(s.name)}</div>
         <div class="chip-value">${s.latest != null ? fmt(s.latest, 2) : '資料待補'}</div>
         <div class="chip-chg ${cls(s.change_pct)}">${arr(s.change_pct)} ${fmtPct(s.change_pct)} ${periodTag('單日')} ${(() => { const ds = seriesLastDate(s, c.dates); return dateTag(ds, { stale: usSeriesStale(ds) }); })()}</div>
       </div>
     `).join('');
-    return card('sec-yield-oil', title, `
-      <div class="card-note">卡片數字為最新資料日的單日變動；走勢圖為區間累積變化（起點=100）。${dateRange ? `${dateRange}。` : ''}</div>
+    return `${subHead(title)}
+      <div class="card-note">卡片數字為最新資料日的單日變動；走勢圖為區間累積變化（起點=100）。${dateRange ? `${escHtml(dateRange)}。` : ''}</div>
       <div class="macro-grid">${chips}</div>
       <div style="margin-top:14px;height:260px;"><canvas id="yield-oil-chart"></canvas></div>
-    `);
+    `;
   }
 
   function renderUsSectorHistory(c) {
@@ -1150,11 +1140,9 @@ function renderSentiment(s, d = {}) {
       .replace(/'/g, '&#39;');
     const titleMap = {
       'Weekend Macro': '📊 美股產業類股輪動與避險流向',
-      'Next Week Preview': '📊 美股產業類股輪動與避險流向',
-      'Midweek Risk': '📊 美股產業類股輪動與避險流向',
       'Close Summary': '📊 美股產業類股輪動與避險流向',
     };
-    const title = titleMap[_currentTemplateFamily || 'Weekend Macro'] || '📊 美股產業類股輪動與避險流向';
+    const title = titleMap[canonicalFamily(_currentTemplateFamily || 'Weekend Macro')] || '📊 美股產業類股輪動與避險流向';
     const series = Array.isArray(c.series) ? c.series : [];
     const dates = Array.isArray(c.dates) ? c.dates : [];
     const dateRange = dates.length ? `資料區間：${dates[0]} ~ ${dates[dates.length - 1]}` : '';
@@ -1206,7 +1194,7 @@ function renderSentiment(s, d = {}) {
       </div>
     `).join('');
     return card('sec-us-sector', title, `
-      <div class="card-note">類股卡片為最新交易日${lastDay ? `（${lastDay}）` : ''}的<strong>單日</strong>漲跌；下方「累積」一行與走勢圖是${dates.length ? ` ${shortDate(dates[0])} 以來的` : '區間'}<strong>累積</strong>表現，兩者不可混讀。</div>
+      <div class="card-note">類股卡片為最新交易日${lastDay ? `（${escHtml(lastDay)}）` : ''}的<strong>單日</strong>漲跌；下方「累積」一行與走勢圖是${dates.length ? ` ${escHtml(shortDate(dates[0]))} 以來的` : '區間'}<strong>累積</strong>表現，兩者不可混讀。</div>
       <div class="macro-grid">${chips}</div>
       <div class="interpret-panel" style="margin-top:12px;padding:12px 14px;">
         <div class="interpret-summary">${escapeHtml(biasText)}</div>
@@ -1219,11 +1207,9 @@ function renderSentiment(s, d = {}) {
 
 // ── TW Premarket ─────────────────────────────────────────────────────────────
 function renderTwPremarket(p) {
-  const regime = p.regime || p.trend_state || '—';
-  const regClass = regime.includes('bull')||regime.includes('上漲')?'bullish':
-                   regime.includes('bear')||regime.includes('下跌')?'bearish':'neutral';
-  const maint = p.maintenance_ratio;
-  const maintClass = maint!=null ? (maint<150?'st-risk':maint<160?'flat':'st-safe') : 'flat';
+  // Margin and the put/call ratio are in 市場狀態, which every layout has.
+  // 不顯示 p.regime／p.vol_state：2026-02-04～12-25 已發布的報告帶的都是 2 月 3 日的舊值。
+  if(p.sgx_fut?.value == null && p.rich_fut?.value == null) return '';
   return card('sec-tw','🇹🇼 台股盤前', `
     <div class="premarket-grid">
       <div class="pm-chip">
@@ -1236,30 +1222,15 @@ function renderTwPremarket(p) {
         <div class="pm-value ${cls(p.rich_fut?.change_pct)}">${p.rich_fut?.value!=null?fmtK(p.rich_fut.value):'資料待補'}</div>
         <div class="chip-chg ${cls(p.rich_fut?.change_pct)}">${p.rich_fut?.change_pct != null ? `${arr(p.rich_fut.change_pct)} ${fmtPct(p.rich_fut.change_pct)} ${periodTag('夜盤')}` : `<span class="flat">${escHtml(p.rich_fut?.change_note || '漲跌幅暫無')}</span>`}</div>
       </div>
-      <div class="pm-chip">
-        <div class="pm-label">市場趨勢</div>
-        <div class="pm-value" style="font-size:var(--fs-body);margin-top:4px">
-          <span class="regime-pill rp-${regClass}">${regime}</span>
-        </div>
-      </div>
-      <div class="pm-chip">
-        <div class="pm-label">PC Ratio ${dateTag(p.pc_ratio_date)}</div>
-        <div class="pm-value">${p.pc_ratio!=null?fmt(p.pc_ratio):'資料待補'}</div>
-      </div>
-      <div class="pm-chip">
-        <div class="pm-label">融資維持率 ${dateTag(p.margin_date)}</div>
-        <div class="pm-value ${maintClass}">${maint!=null?fmt(maint)+'%':'資料待補'}</div>
-      </div>
-      ${p.vol_state ? `<div class="pm-chip"><div class="pm-label">波動狀態</div><div class="pm-value" style="font-size:var(--fs-ui);margin-top:4px">${p.vol_state}</div></div>` : ''}
     </div>`);
 }
 
 // ── TAIEX History Table ───────────────────────────────────────────────────────
-function renderHistoryTable(rows) {
+function renderHistoryTable(rows, d = {}) {
   const header = `<tr><th>日期</th><th>收盤點數</th><th>單日漲跌</th><th>漲跌幅</th><th>外資(億)</th><th>投信(億)</th><th>自營(億)</th></tr>`;
   const body = rows.map(r => `
     <tr>
-      <td>${r.date||'—'}</td>
+      <td>${escHtml(r.date||'—')}</td>
       <td>${fmtK(r.close)}</td>
       <td class="${cls(r.change)}">${r.change!=null?(r.change>0?'+':'')+fmt(r.change,0):'—'}</td>
       <td class="${cls(r.change_pct)}">${fmtPct(r.change_pct)}</td>
@@ -1267,7 +1238,7 @@ function renderHistoryTable(rows) {
       <td class="${cls(r.trust_net)}">${r.trust_net!=null?(r.trust_net>0?'+':'')+fmt(r.trust_net):'—'}</td>
       <td class="${cls(r.dealer_net)}">${r.dealer_net!=null?(r.dealer_net>0?'+':'')+fmt(r.dealer_net):'—'}</td>
     </tr>`).join('');
-  return card('sec-history','📅 近期歷史走勢', `<table><thead>${header}</thead><tbody>${body}</tbody></table>`);
+  return card('sec-history','📅 近期歷史走勢', `${renderTwHistoryChart(d)}<div style="overflow-x:auto;"><table><thead>${header}</thead><tbody>${body}</tbody></table></div>`);
 }
 
 // ── 0050 status: describes, never advises ────────────────────────────────────
@@ -1277,7 +1248,7 @@ function renderHistoryTable(rows) {
 function renderEtf0050(e) {
   const lag = e.lag_sessions || 0;
   const lagBadge = lag >= 1
-    ? ` <span style="font-size:var(--fs-micro);color:var(--yellow);font-weight:700;border:1px solid rgba(240,195,74,.25);background:rgba(240,195,74,.08);padding:2px 8px;border-radius:999px;">資料延遲 ${lag} 個交易日</span>`
+    ? ` <span style="font-size:var(--fs-micro);color:var(--yellow);font-weight:700;border:1px solid rgba(240,195,74,.25);background:rgba(240,195,74,.08);padding:2px 8px;border-radius:999px;">資料延遲 ${escHtml(lag)} 個交易日</span>`
     : '';
   const change = (lag < 3 && e.change_pct != null)
     ? `<span class="${cls(e.change_pct)}" style="margin-left:8px;font-size:var(--fs-lead)">${fmtPct(e.change_pct)}</span> ${periodTag('單日')}`
@@ -1293,7 +1264,7 @@ function renderEtf0050(e) {
       <div>
         <div style="${muted}">距近 1 年高點（還原價）${periodTag('1Y')}</div>
         <div style="font-size:var(--fs-heading);font-weight:600">${e.drawdown_1y_pct != null ? fmtPct(e.drawdown_1y_pct) : '—'}</div>
-        <div style="${muted}">高點 ${e.high_1y_date || '—'}</div>
+        <div style="${muted}">高點 ${escHtml(e.high_1y_date || '—')}</div>
       </div>
     </div>
     <table style="margin-top:12px">
@@ -1307,8 +1278,8 @@ function renderEtf0050(e) {
 // ── Institutional ─────────────────────────────────────────────────────────────
 function renderInstitutional(inst) {
   const items=[{n:'外資',v:inst.foreign_net},{n:'投信',v:inst.trust_net},{n:'自營商',v:inst.dealer_net}];
-  const staleBadge = inst.stale ? `<span style="font-size:var(--fs-micro);color:var(--yellow);font-weight:700;border:1px solid rgba(240,195,74,.25);background:rgba(240,195,74,.08);padding:2px 8px;border-radius:999px;">資料偏舊${inst.age_days!=null?` ${inst.age_days} 天`:''}</span>` : '';
-  const sourceBadge = inst.source ? `<span style="font-size:var(--fs-micro);color:var(--muted);font-weight:400;margin-left:6px;">來源：${inst.source}</span>` : '';
+  const staleBadge = inst.stale ? `<span style="font-size:var(--fs-micro);color:var(--yellow);font-weight:700;border:1px solid rgba(240,195,74,.25);background:rgba(240,195,74,.08);padding:2px 8px;border-radius:999px;">資料偏舊${inst.age_days!=null?` ${escHtml(inst.age_days)} 天`:''}</span>` : '';
+  const sourceBadge = inst.source ? `<span style="font-size:var(--fs-micro);color:var(--muted);font-weight:400;margin-left:6px;">來源：${escHtml(inst.source)}</span>` : '';
   return card('sec-inst',`🏛️ 三大法人 ${dateTag(inst.date)} ${sourceBadge} ${staleBadge}`, `
     <div class="inst-row">
       ${items.map(i=>`
@@ -1318,11 +1289,18 @@ function renderInstitutional(inst) {
           <div class="inst-unit">億元 · 單日</div>
         </div>`).join('')}
     </div>
-    ${inst.note ? `<div style="margin-top:6px;font-size:var(--fs-caption);color:var(--muted);">${inst.note}</div>` : ''}`);
+    ${inst.note ? `<div style="margin-top:6px;font-size:var(--fs-caption);color:var(--muted);">${escHtml(inst.note)}</div>` : ''}`);
 }
 
-// ── TW Market Internals (turnover / OTC index / foreign futures OI) ───────────
-function renderTwMarketInternals(m) {
+// ── TW Market Internals (turnover / OTC index / foreign futures OI / margin / PC ratio)
+// A block of 市場狀態, not a card of its own. `p` is tw_premarket: the whole
+// block on a morning report, margin and the put/call ratio only on an evening one.
+function renderTwMarketInternals(m, p, breadthShown = false) {
+  const hasMargin = p && (p.maintenance_ratio != null || p.margin_balance != null);
+  const hasRatio = p && p.pc_ratio != null;
+  if(!m && !hasMargin && !hasRatio) return '';
+  m = m || {};
+  p = p || {};
   const money = v => v==null ? '資料暫無'
     : (Math.abs(v) >= 1e12 ? (v/1e12).toFixed(2)+' 兆'
       : (v/1e8).toFixed(0)+' 億');
@@ -1330,6 +1308,7 @@ function renderTwMarketInternals(m) {
   // market_stats_tpex.trade_value is in thousands of NT$ (TPEx st41), unlike TWSE's
   // NT$; it showed 「量 2 億」 for NT$2,120 億 until 2026-10-20.
 
+  const hasInternals = Boolean(t || o || f || m.valuation);
   const turnoverHtml = t ? `
     <div class="inst-card">
       <div class="inst-name">成交值 ${dateTag(t.date)}</div>
@@ -1338,55 +1317,77 @@ function renderTwMarketInternals(m) {
     </div>
     <div class="inst-card">
       <div class="inst-name">漲跌停 ${dateTag(t.date)}</div>
-      <div class="inst-value"><span class="up">▲${t.limit_up_count??'—'}</span> / <span class="dn">▼${t.limit_down_count??'—'}</span></div>
-      <div class="inst-unit">漲 ${t.up_count??'—'} / 跌 ${t.down_count??'—'}</div>
-    </div>` : `<div class="inst-card"><div class="inst-name">成交/廣度</div><div class="inst-value">資料暫無</div></div>`;
+      <div class="inst-value"><span class="up">▲${escHtml(t.limit_up_count??'—')}</span> / <span class="dn">▼${escHtml(t.limit_down_count??'—')}</span></div>
+      <div class="inst-unit">${breadthShown ? '漲停 / 跌停家數' : `漲 ${escHtml(t.up_count??'—')} / 跌 ${escHtml(t.down_count??'—')}`}</div>
+    </div>` : (hasInternals ? `<div class="inst-card"><div class="inst-name">成交/廣度</div><div class="inst-value">資料暫無</div></div>` : '');
 
   const otcHtml = o ? `
     <div class="inst-card">
       <div class="inst-name">櫃買指數 ${dateTag(o.date)}</div>
       <div class="inst-value ${cls(o.change)}">${fmt(o.price)}</div>
-      <div class="inst-unit">單日 ${o.change!=null?(o.change>0?'+':'')+fmt(o.change):'—'} 點 · 量 ${money(o.trade_value == null ? null : o.trade_value * 1000)}</div>
-    </div>` : `<div class="inst-card"><div class="inst-name">櫃買指數</div><div class="inst-value">資料暫無</div></div>`;
+      <div class="inst-unit">單日 ${o.change!=null?(o.change>0?'+':'')+fmt(o.change):'—'} 點</div><div class="inst-unit">量 ${money(o.trade_value == null ? null : o.trade_value * 1000)}</div>
+    </div>` : (hasInternals ? `<div class="inst-card"><div class="inst-name">櫃買指數</div><div class="inst-value">資料暫無</div></div>` : '');
 
   const futHtml = f ? `
     <div class="inst-card">
       <div class="inst-name">外資期貨淨未平倉 ${dateTag(f.date)}</div>
       <div class="inst-value ${cls(f.net_oi_vol)}">${f.net_oi_vol!=null?(f.net_oi_vol>0?'+':'')+fmtK(f.net_oi_vol):'—'}</div>
-      <div class="inst-unit">口 · ${f.contract||'TX'}</div>
-    </div>` : `<div class="inst-card"><div class="inst-name">外資期貨淨未平倉</div><div class="inst-value">資料暫無</div></div>`;
+      <div class="inst-unit">口 · ${escHtml(f.contract||'TX')}</div>
+    </div>` : (hasInternals ? `<div class="inst-card"><div class="inst-name">外資期貨淨未平倉</div><div class="inst-value">資料暫無</div></div>` : '');
 
   const v = m.valuation;
   const valHtml = v ? `
     <div class="inst-card">
       <div class="inst-name">大盤估值 ${dateTag(v.date, { stale: Boolean(v.stale) })}</div>
-      <div class="inst-value">PER ${fmt(v.market_per)} · PBR ${fmt(v.market_pbr)}</div>
-      <div class="inst-unit">殖利率 ${fmt(v.market_yield)}%</div>
-    </div>` : `<div class="inst-card"><div class="inst-name">大盤估值</div><div class="inst-value">資料暫無</div></div>`;
+      <div class="inst-value">PER ${fmt(v.market_per)}</div>
+      <div class="inst-unit">PBR ${fmt(v.market_pbr)} · 殖利率 ${fmt(v.market_yield)}%</div>
+    </div>` : (hasInternals ? `<div class="inst-card"><div class="inst-name">大盤估值</div><div class="inst-value">資料暫無</div></div>` : '');
 
-  return card('sec-tw-internals',
-    `📊 台股內部結構`,
-    `<div class="inst-row">${turnoverHtml}${otcHtml}${futHtml}${valHtml}</div>`);
+  const maint = p.maintenance_ratio;
+  const maintClass = maint != null ? (maint < 150 ? 'st-risk' : maint < 160 ? 'flat' : 'st-safe') : 'flat';
+  const marginHtml = hasMargin ? `
+    <div class="inst-card" data-fact="margin">
+      <div class="inst-name">融資維持率 ${dateTag(p.margin_date)}</div>
+      <div class="inst-value ${maintClass}">${maint != null ? fmt(maint) + '%' : '資料暫無'}</div>
+      <div class="inst-unit">融資餘額 ${p.margin_balance != null ? fmtK(p.margin_balance / 1e8) + ' 億' : '—'}</div>
+    </div>` : '';
+  const ratioHtml = hasRatio ? `
+    <div class="inst-card" data-fact="pc-ratio">
+      <div class="inst-name">PC Ratio ${dateTag(p.pc_ratio_date)}</div>
+      <div class="inst-value">${fmt(p.pc_ratio)}</div>
+      <div class="inst-unit">賣權 ÷ 買權</div>
+    </div>` : '';
+
+  return `<div class="inst-row" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));">${turnoverHtml}${otcHtml}${futHtml}${valHtml}${marginHtml}${ratioHtml}</div>`;
 }
 
+
 // ── Sector Flow ───────────────────────────────────────────────────────────────
+// The two exchanges both have a 資訊服務業; name the exchange when both are listed.
+function sectorNamer(sf) {
+  const markets = {};
+  [...(sf.top5_strong||[]), ...(sf.top5_weak||[])].forEach(s => (markets[s.sector] ??= new Set()).add(s.market));
+  const label = { Listed: '上市', OTC: '上櫃' };
+  return s => markets[s.sector]?.size > 1 && label[s.market] ? `${s.sector}（${label[s.market]}）` : String(s.sector || '');
+}
+
 function renderSectorFlow(sf) {
-  const maxS = Math.max(...(sf.top5_strong||[]).map(s=>abs(s.avg_change)||0),1);
-  const maxW = Math.max(...(sf.top5_weak||[]).map(s=>abs(s.avg_change)||0),1);
-  const strList = (sf.top5_strong||[]).map(s=>`
+  const nameOf = sectorNamer(sf);
+  // Colour and sign follow the number, not the list it is in: on a day when
+  // nearly everything fell, the strongest five can be down as well.
+  const list = rows => {
+    const max = Math.max(...rows.map(s=>abs(s.avg_change)||0),1);
+    return rows.map(s=>`
     <div class="sector-item">
-      <div class="sector-name">${s.sector}</div>
-      <div class="bar-wrap"><div class="bar bar-str" style="width:${Math.min(100,abs(s.avg_change)/maxS*100)}%"></div></div>
-      <div class="sector-pct up">+${fmt(s.avg_change)}%</div>
+      <div class="sector-name">${escHtml(nameOf(s))}${s.stock_count != null ? ` <span class="sector-count">${escHtml(s.stock_count)} 檔</span>` : ''}</div>
+      <div class="bar-wrap"><div class="bar ${s.avg_change < 0 ? 'bar-wk' : 'bar-str'}" style="width:${Math.min(100,(abs(s.avg_change)||0)/max*100)}%"></div></div>
+      <div class="sector-pct ${cls(s.avg_change)}">${fmtPct(s.avg_change)}</div>
     </div>`).join('');
-  const wkList = (sf.top5_weak||[]).map(s=>`
-    <div class="sector-item">
-      <div class="sector-name">${s.sector}</div>
-      <div class="bar-wrap"><div class="bar bar-wk" style="width:${Math.min(100,abs(s.avg_change)/maxW*100)}%"></div></div>
-      <div class="sector-pct dn">${fmt(s.avg_change)}%</div>
-    </div>`).join('');
+  };
+  const strList = list(sf.top5_strong||[]);
+  const wkList = list(sf.top5_weak||[]);
   return card('sec-sector', `📊 板塊資金流向 ${dateTag(sf.date)}`, `
-    <div class="card-note">板塊漲跌為${sf.date ? ` ${escHtml(shortDate(sf.date))} ` : ''}<strong>單日</strong>平均漲跌。</div>
+    <div class="card-note">板塊漲跌為${sf.date ? ` ${escHtml(shortDate(sf.date))} ` : ''}<strong>單日</strong>平均漲跌。${sf.min_stock_count ? `只列 ${escHtml(sf.min_stock_count)} 檔以上的類股。` : ''}</div>
     <div class="sector-cols">
       <div>
         <div class="sector-col-title" style="color:var(--market-rise)">▲ 強勢板塊 Top 5</div>
@@ -1397,7 +1398,7 @@ function renderSectorFlow(sf) {
         ${wkList||'<span style="color:var(--muted)">無資料</span>'}
       </div>
     </div>
-    <div style="margin-top:18px"><canvas id="sector-chart" height="160"></canvas></div>`);
+    <div style="margin-top:18px"><canvas id="sector-chart" height="220"></canvas></div>`);
 }
 
 // ── Monthly revenue, market-wide (monthly-revenue-is-reported-market-wide) ────
@@ -1445,6 +1446,8 @@ function renderExternalAnalystViews(v) {
   if(!items.length) return '';
   const label = v.label || '外部分析師觀點（Seeking Alpha）— 作者觀點，非本系統判斷';
   const safeUrl = u => /^https:\/\/seekingalpha\.com\//.test(String(u || '')) ? String(u) : '';
+  // Escaped first, so the only tag that can come out of the text is <strong>.
+  const bold = text => escHtml(text || '').replace(/\*\*(?!\s)([^*\n]+)(?<!\s)\*\*/g, '<strong>$1</strong>');
   const rows = items.map(it => {
     const url = safeUrl(it.url);
     const title = escHtml(it.title || '');
@@ -1453,7 +1456,7 @@ function renderExternalAnalystViews(v) {
     <div class="ext-view" style="margin-top:14px">
       <div class="sector-col-title">${escHtml(it.symbol || '')}${title ? `：${url ? `<a href="${escHtml(url)}" target="_blank" rel="noopener noreferrer">${title}</a>` : title}` : ''}</div>
       ${meta ? `<div class="card-note">${meta}${url && !title ? ` · <a href="${escHtml(url)}" target="_blank" rel="noopener noreferrer">原文</a>` : ''}</div>` : ''}
-      <div style="white-space:pre-line;line-height:1.6">${escHtml(it.summary || '')}</div>
+      <div style="white-space:pre-line;line-height:1.6">${bold(it.summary)}</div>
     </div>`;
   }).join('');
   return card('sec-external-analysts', '🌐 外部分析師觀點', `
@@ -1491,7 +1494,6 @@ function renderMarketInterpretation(d) {
   if (summaries.length) evidence.push('新聞已整合多來源');
   if (highlights.length) evidence.push('題材焦點明確');
   if (sentiment.tw_index?.change != null) evidence.push('台股指數有即時變動');
-  if (tw.regime || tw.trend_state) evidence.push('盤前趨勢已確認');
   if (bullPct != null || bearPct != null) evidence.push('KOL 觀點可比對');
   if (macroRows.length) evidence.push('國際市場可交叉驗證');
 
@@ -1633,7 +1635,10 @@ function renderChartOrchestration(o) {
     const desc = chart.description || '';
     const takeaway = chart.takeaway || desc || '';
     const action = chart.action || '';
-    const sectionId = CHART_ID_TO_SECTION[chart.id];
+    // Not every chart the model may pick has its section in this layout (an
+    // evening page has no 商品與利率), and a link to nothing does nothing.
+    const mapped = CHART_ID_TO_SECTION[chart.id];
+    const sectionId = !_shownSectionIds || _shownSectionIds.has(mapped) ? mapped : '';
     const clickAttrs = sectionId
       ? ` role="link" tabindex="0" style="cursor:pointer;" onclick="jumpToSection('${sectionId}')" onkeydown="if(event.key==='Enter'){jumpToSection('${sectionId}')}"`
       : '';
@@ -1717,9 +1722,9 @@ function renderObservation(o) {
 // showed it: a weekend report presented Thursday's market internals the same
 // way as today's. Only sections that are not current are listed.
 const DATA_HEALTH_LABELS = {
-  us_macro: '美股宏觀', asia_market: '亞洲市場', sentiment: '市場情緒',
-  market_news: '新聞', ai_analysis: '深度分析', tw_premarket: '台股盤前',
-  tw_market_internals: '台股內部結構', institutional: '三大法人',
+  us_macro: '美股宏觀', asia_market: '亞洲市場', sentiment: '情緒指標',
+  market_news: '新聞', ai_analysis: '深度分析', tw_premarket: '盤前數據',
+  tw_market_internals: '市場狀態', institutional: '三大法人',
   sector_flow: '類股排行', social_pulse: 'KOL 情緒',
 };
 
@@ -1732,7 +1737,7 @@ const DATA_HEALTH_MISSING_REASONS = {
   market_data_missing: '無當日收盤可比對',
 };
 
-function renderDataFreshnessNotice(health) {
+function renderDataFreshnessNotice(health, d) {
   if (!health || typeof health !== 'object') return '';
   const escapeHtml = (value = '') => String(value)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -1745,7 +1750,16 @@ function renderDataFreshnessNotice(health) {
     // Not shown on the page, so not reported missing either
     // (the-page-shows-no-grade-of-another-report).
     if (key === 'prediction_review') return;
-    const label = DATA_HEALTH_LABELS[key] || key;
+    // A section retired since the report was stored has no name here; its raw
+    // key means nothing to a reader.
+    let label = DATA_HEALTH_LABELS[key];
+    if (!label) return;
+    // Evening and weekly-review reports carry only margin and the put/call
+    // ratio under tw_premarket, and only the ratio can be late (margin always
+    // publishes a session behind and shows its own date).
+    if (key === 'tw_premarket' && d && !d.tw_premarket?.rich_fut && !d.tw_premarket?.sgx_fut) {
+      label = h.state === 'MISSING' || !h.updated_at ? '融資與 PC Ratio' : 'PC Ratio';
+    }
     if (h.state === 'MISSING' || !h.updated_at) {
       const why = DATA_HEALTH_MISSING_REASONS[h.reason];
       if (why) explained.push(`${label}${why}`);
@@ -1762,26 +1776,32 @@ function renderDataFreshnessNotice(health) {
 }
 
 // ── KOL ──────────────────────────────────────────────────────────────────────
+// A head count and topics only. About five KOLs are sampled, so "60% 多" was
+// three people; the percentages and the bullish/bearish bar are gone
+// (the-page-opens-with-the-facts). social_pulse still carries bullish_pct and
+// bearish_pct for the narrative prompt; the page does not show them.
 function renderKol(sp) {
-  const bull = Number(sp.bullish_pct || 0);
-  const bear = Number(sp.bearish_pct != null ? sp.bearish_pct : 100 - bull);
-  const neutral = Math.max(0, 100 - bull - bear);
+  const count = Number(sp.total_kols || 0);
+  const countText = `${count} 位 KOL`;
   const themes = (sp.top_themes || [])
     .map(t => ({ theme: String(t.theme || '').trim(), score: t.score }))
     .filter(t => t.theme)
     .filter((t, idx, arr) => idx === arr.findIndex(x => x.theme === t.theme));
   const keyTopics = themes.slice(0, 3).map(t => t.theme);
+  // top_themes has always been read from trend_history, summarised from the
+  // undated MoneyDJ ranking: not what KOLs said. Reports stored before
+  // 2026-12-25 carry no `undated` flag, so the label does not depend on it.
   const topicSummary = keyTopics.length
-    ? `KOL 重點聚焦在 ${keyTopics.join('、')}。`
+    ? `熱門排行主題：${escHtml(keyTopics.join('、'))}。 <span class="data-tag">熱門排行，非當日新聞</span>`
     : '目前可用 KOL 主題不足，暫時無法整理重點。';
-  const narrative = sp.retail_narrative ? sp.retail_narrative.replace(/\n/g, '<br>') : '';
+  const narrative = escHtml(sp.retail_narrative || '').replace(/\n/g, '<br>');
   return card('sec-kol','📰 KOL 市場情緒', `
     <div class="interpret-panel">
       <div class="interpret-summary">${topicSummary}</div>
       ${themes.length ? `
         <div class="theme-row">
           ${themes.slice(0, 5).map(t=>`
-            <div class="theme-pill">${t.theme}<span class="theme-score">${t.score}</span></div>`).join('')}
+            <div class="theme-pill">${escHtml(t.theme)}<span class="theme-score">${escHtml(t.score)}</span></div>`).join('')}
         </div>
       ` : ''}
       ${narrative ? `
@@ -1791,16 +1811,9 @@ function renderKol(sp) {
         </div>
       ` : ''}
       <div class="kol-row">
-        <span class="up" style="font-weight:600">${bull}% 多</span>
-        <div class="kol-bar-bg">
-          <div class="kol-bar-bull" style="width:${bull}%"></div>
-          <div class="kol-bar-neutral" style="width:${neutral}%"></div>
-          <div class="kol-bar-bear" style="width:${bear}%"></div>
-        </div>
-        <span class="dn" style="font-weight:600">${bear}% 空</span>
-        <span style="color:var(--muted);font-size:var(--fs-caption)">${neutral}% 中性 / ${sp.total_kols||0} 位 KOL 統計${(sp.total_kols||0) < 10 ? '（樣本少，僅供參考）' : ''}</span>
+        <span style="color:var(--muted);font-size:var(--fs-caption)">${countText} 統計${count < 10 ? '（樣本少，僅供參考）' : ''}</span>
       </div>
-    </div>`, { collapsible: true, peek: `${sp.total_kols||0} 位 KOL：多 ${bull}%／空 ${bear}%${keyTopics.length ? `；${keyTopics[0]}` : ''}` });
+    </div>`, { collapsible: true, peek: `${countText}${keyTopics.length ? `；${keyTopics[0]}（熱門排行，非當日新聞）` : ''}` });
 }
 
 // ── History strip (7-day signal / recurring topics) ─────────────────────────
@@ -1850,7 +1863,7 @@ function renderHistoryStrip(h) {
     `<div class="hs-topic-row">
       <span class="hs-topic-name">${escapeHtml(t.topic)}</span>
       <span class="hs-topic-source">${t.source === 'social' ? '社群' : '科技'}</span>
-      <span class="hs-topic-days">連續 ${t.days} 天</span>
+      <span class="hs-topic-days">連續 ${escHtml(t.days)} 天</span>
     </div>`
   ).join('');
 
@@ -1885,14 +1898,14 @@ function renderPredictionReview(pr) {
   const color = verdictColor[pr.verdict] || '#6B7280';
   const label = verdictLabel[pr.verdict] || pr.verdict;
   const scorePct = pr.score != null ? Math.round(pr.score * 100) + '%' : '';
-  const badge = `<span style="background:${color};color:#fff;padding:2px 10px;border-radius:12px;font-size:var(--fs-ui);font-weight:600">${label}</span>`;
+  const badge = `<span style="background:${color};color:#fff;padding:2px 10px;border-radius:12px;font-size:var(--fs-ui);font-weight:600">${escHtml(label)}</span>`;
   const scoreSpan = scorePct ? `<span style="margin-left:10px;color:var(--muted);font-size:var(--fs-ui)">評分 ${scorePct}</span>` : '';
-  const summary = pr.summary ? `<div style="margin:10px 0 14px;color:var(--text)">${pr.summary}</div>` : '';
+  const summary = pr.summary ? `<div style="margin:10px 0 14px;color:var(--text)">${escHtml(pr.summary)}</div>` : '';
   const iconMap = { correct: '✅', incorrect: '❌', partial: '⚡' };
   const rows = (pr.predictions || []).map(p =>
     `<div style="padding:6px 0;border-bottom:1px solid var(--border)">
-      ${iconMap[p.result] || '•'} <b>${p.claim}</b>
-      <span style="color:var(--muted);margin-left:6px">→ ${p.actual}</span>
+      ${iconMap[p.result] || '•'} <b>${escHtml(p.claim)}</b>
+      <span style="color:var(--muted);margin-left:6px">→ ${escHtml(p.actual)}</span>
     </div>`
   ).join('');
   const body = `<div>${badge}${scoreSpan}${summary}${rows}</div>`;
@@ -1925,7 +1938,7 @@ function renderAI(ai) {
     <summary>${who.icon} ${who.fold} <span class="sub-fold-meta">${escHtml(String(ts).replace('T', ' ').slice(0, 16))} 生成</span></summary>
     <div class="sub-fold-body">
       <div class="persona-tabs">${tabs}</div>${panels}
-      <div id="ai-full-text" style="display:none">${(ai.full_text||'').replace(/</g,'&lt;')}</div>
+      <div id="ai-full-text" style="display:none">${escHtml(ai.full_text||'')}</div>
     </div>
   </details>`;
 }
@@ -1941,7 +1954,7 @@ function switchTab(id) {
 function renderMarkdown(ai) {
   document.querySelectorAll('.persona-panel').forEach(el=>{
     const raw = decodeURIComponent(el.dataset.raw||'');
-    if(raw) el.innerHTML = marked.parse(raw);
+    if(raw) el.innerHTML = markdownToHtml(raw);
   });
 }
 
@@ -1957,7 +1970,10 @@ function renderMarketNews(n) {
     .map(t => ({
       ...t,
       name: String(t?.name || t?.label || '').trim(),
-      insight: String(t?.insight || t?.summary || '').trim(),
+      // The badge says it; the same words at the end of the text are dropped.
+      insight: String(t?.insight || t?.summary || '').trim()
+        .replace(t?.undated === true ? /（[^（）]*非當日新聞）$/ : /$^/, ''),
+      undated: t?.undated === true,
     }))
     .filter(t => t.name);
   let html = '<div class="news-integrated">';
@@ -1969,6 +1985,7 @@ function renderMarketNews(n) {
           <div class="news-theme-card">
             <div class="news-theme-name">
               <strong style="color:var(--text);font-size:var(--fs-title);">${escapeHtml(t.name || '')}</strong>
+              ${t.undated ? '<span class="data-tag">熱門排行，非當日新聞</span>' : ''}
               <span class="news-theme-score">熱度 ${escapeHtml(t.score ?? '—')}</span>
             </div>
             <div style="font-size:var(--fs-body);color:var(--text);line-height:1.55;">${escapeHtml(t.insight || '')}</div>
@@ -1986,12 +2003,10 @@ function renderMarketNews(n) {
   const titleMap = {
     'Pre-open': '📰 多來源新聞整合',
     'Close Summary': '📰 收盤後多來源新聞整合',
-    'Midweek Risk': '📰 風險主題整合',
     'Weekend Macro': '📰 週末多來源新聞整合',
-    'Next Week Preview': '📰 下週題材整合',
   };
-  const title = titleMap[_currentTemplateFamily || 'Pre-open'] || '📰 多來源新聞整合';
-  const peek = themes.length ? `${themes.length} 個主題：${themes.slice(0, 3).map(t => t.name).join('、')}` : '';
+  const title = titleMap[canonicalFamily(_currentTemplateFamily || 'Pre-open')] || '📰 多來源新聞整合';
+  const peek = themes.length ? `${themes.length} 個主題：${themes.slice(0, 3).map(t => t.name).join('、')}${themes.some(t => t.undated) ? '（熱門排行，非當日新聞）' : ''}` : '';
   return card('sec-news', title, html, { collapsible: true, peek });
 }
 
@@ -2263,6 +2278,11 @@ const chartDefaults = {
     });
   }
 
+// Sentiment hues (fear teal / greed orange), never the rise/fall colours. By
+// the payload's label, not the value: CNN and the crypto index grade the same
+// number differently (services/fear_greed.py).
+const sentimentColor = label => ({ 'fg-fear': '#38d9c0', 'fg-greed': '#ff9f43' })[fgClass(label)] || '#8da1bf';
+
 function buildSentimentCharts(s) {
   const drawGauge = (id, val, color) => {
     const el = document.getElementById(id);
@@ -2287,10 +2307,8 @@ function buildSentimentCharts(s) {
       }
     });
   };
-  // Sentiment hues (fear teal / greed orange), never the rise/fall colours.
-  const sentimentColor = v => (v??50)<40?'#38d9c0':(v??50)>60?'#ff9f43':'#8da1bf';
-  const cnnColor = sentimentColor(s.cnn?.value);
-  const crColor  = sentimentColor(s.crypto?.value);
+  const cnnColor = sentimentColor(s.cnn?.label);
+  const crColor  = sentimentColor(s.crypto?.label);
   drawGauge('cnn-gauge',    s.cnn?.value,    cnnColor);
   drawGauge('crypto-gauge', s.crypto?.value, crColor);
 }
@@ -2300,8 +2318,9 @@ function buildSectorChart(sf) {
   if(!el) return;
   const strong = (sf.top5_strong||[]).slice(0,5);
   const weak   = (sf.top5_weak  ||[]).slice(0,5);
-  const labels  = [...strong.map(s=>s.sector), ...weak.map(s=>s.sector)];
-  const values  = [...strong.map(s=>s.avg_change||0), ...weak.map(s=>s.avg_change||0)];
+  const nameOf  = sectorNamer(sf);
+  const labels  = [...strong, ...weak].map(nameOf);
+  const values  = [...strong, ...weak].map(s=>s.avg_change ?? null);
   // Taiwan convention: red rises, green falls.
   const colors  = values.map(v=>v>=0?'rgba(242,94,94,0.7)':'rgba(52,208,88,0.7)');
   _charts['sector'] = new Chart(el, {
@@ -2315,94 +2334,7 @@ function buildSectorChart(sf) {
       }},
       scales:{
         x:{ ticks:{color:'#7a8ba8',font:{size:10},callback:v=>`${v>0?'+':''}${v}%`}, grid:{color:dark} },
-        y:{ ticks:{color:'#e2e8f5',font:{size:11}}, grid:{color:'transparent'} }
-      },
-      maintainAspectRatio: false,
-    }
-  });
-}
-
-function buildSaConsensusChart(sa) {
-  const el = document.getElementById('sa-consensus-chart');
-  if(!el || !sa || !Array.isArray(sa.top_picks) || sa.top_picks.length < 1) return;
-  if(_charts.saConsensus) {
-    _charts.saConsensus.destroy();
-    delete _charts.saConsensus;
-  }
-  const items = sa.top_picks
-    .map(item => ({
-      ...item,
-      symbol: String(item.symbol || '').trim(),
-    }))
-    .filter(item => item.symbol);
-  if(!items.length) return;
-
-  const labels = items.map(item => item.symbol);
-  const quant = items.map(item => item.quant_rating != null ? Number(item.quant_rating) : null);
-  const wall = items.map(item => item.wall_street_rating != null ? Number(item.wall_street_rating) : null);
-  const authors = items.map(item => item.authors_rating != null ? Number(item.authors_rating) : null);
-
-  _charts.saConsensus = new Chart(el, {
-    type: 'bar',
-    data: {
-      labels,
-      datasets: [
-        {
-          label: 'Quant',
-          data: quant,
-          backgroundColor: 'rgba(57,135,229,0.75)',
-          borderColor: '#3987e5',
-          borderWidth: 1,
-          borderRadius: 4,
-        },
-        {
-          label: 'Wall Street',
-          data: wall,
-          backgroundColor: 'rgba(217,89,38,0.75)',
-          borderColor: '#d95926',
-          borderWidth: 1,
-          borderRadius: 4,
-        },
-        {
-          label: 'Authors',
-          data: authors,
-          backgroundColor: 'rgba(25,158,112,0.75)',
-          borderColor: '#199e70',
-          borderWidth: 1,
-          borderRadius: 4,
-        },
-      ]
-    },
-    options: {
-      ...chartDefaults,
-      indexAxis: 'y',
-      plugins: {
-        legend: {
-          display: true,
-          labels: { color: '#c7d4ea', font: { size: 11 } },
-        },
-        tooltip: {
-          callbacks: {
-            label: ctx => {
-              const raw = ctx.raw != null ? Number(ctx.raw).toFixed(2) : 'N/A';
-              return `${ctx.dataset.label}: ${raw}（越低越強）`;
-            }
-          }
-        }
-      },
-      scales: {
-        x: {
-          min: 0,
-          max: 5,
-          ticks: {
-            color:'#7a8ba8',
-            font:{size:10},
-            callback: value => Number(value).toFixed ? Number(value).toFixed(0) : value,
-          },
-          grid:{ color: dark },
-          title: { display:true, text:'評級值（越低越強）', color:'#7a8ba8', font:{ size:10 } }
-        },
-        y: { ticks: { color:'#e2e8f5', font:{ size:11 } }, grid:{ color:'transparent' } }
+        y:{ ticks:{color:'#e2e8f5',font:{size:11},autoSkip:false}, grid:{color:'transparent'} }
       },
       maintainAspectRatio: false,
     }
