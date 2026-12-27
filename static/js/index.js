@@ -284,13 +284,73 @@ function familyClassName(family) {
   return (canonicalFamily(family) || 'Pre-open').toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
 }
 
+// The first line of the page: what happened, from the payload's own numbers and
+// fixed wording. The rule result used to stand here, and on 2026-12-24 (TAIEX
+// +768.89) it read 「未達門檻｜最接近門檻：外資 +253 億」. A figure that is not this
+// report's session is named as missing or carries its date, never passed off as
+// today's. '' when the report's own dates cannot tell.
+function heroLead(d) {
+  const day = String(d.date || '').slice(0, 10);
+  const type = String(d.report_type || '').toLowerCase();
+  const has = v => v != null && v !== '' && Number.isFinite(Number(v));
+  const moved = v => Number(v) === 0 ? '持平' : `${Number(v) > 0 ? '上漲' : '下跌'} ${fmt(Math.abs(Number(v)))}%`;
+  const usClose = () => {
+    const rows = ['SP500', 'SOX'].map(s => (d.us_macro || []).find(r => r.symbol === s))
+      .filter(r => r && has(r.change_pct) && r.date);
+    const latest = rows.map(r => String(r.date).slice(0, 10)).sort().pop();
+    const shown = rows.filter(r => String(r.date).slice(0, 10) === latest)
+      .map(r => `${r.symbol === 'SOX' ? '費半' : 'S&P 500 '}${moved(r.change_pct)}`);
+    return shown.length ? `美股 ${shortDate(latest)} 收盤 ${shown.join('、')}` : '美股收盤資料未取得';
+  };
+
+  if(type === 'weekend_morning' || type === 'weekend_evening') return `台股今日休市；${usClose()}。`;
+  if(type === 'morning') {
+    const rich = d.tw_premarket?.rich_fut;
+    // Filed under the trading day it leads into, so tonight's is dated today.
+    const night = rich && has(rich.change_pct) && !rich.stale && String(rich.latest_date || '').slice(0, 10) === day;
+    return `${usClose()}；${night ? `台指期夜盤${moved(rich.change_pct)}` : '台指期夜盤資料未取得'}。`;
+  }
+  if(type !== 'evening') return '';
+
+  const idx = d.sentiment?.tw_index;
+  const idxDay = String(idx?.date || taiexDate(d) || '').slice(0, 10);
+  if(idx?.price && !idxDay) return '';
+  const change = Number(idx?.change);
+  const taiex = idx?.price && has(idx.change)
+    ? (change === 0 ? `加權指數平盤，收在 ${fmt(idx.price)} 點`
+      : `加權指數${change > 0 ? '上漲' : '下跌'} ${fmt(Math.abs(change))} 點${has(idx.change_pct) ? `（${fmtPct(Number(idx.change_pct))}）` : ''}，收在 ${fmt(idx.price)} 點`)
+    : '';
+  if(!taiex) return '今日加權指數收盤資料未取得。';
+  // An evening report on a weekday closure has the last session's index.
+  if(idxDay !== day) return `今日沒有台股收盤資料（休市或尚未取得）；最近交易日 ${shortDate(idxDay)} ${taiex}。`;
+  const parts = [taiex];
+  const inst = d.institutional;
+  if(inst && has(inst.foreign_net) && !inst.stale && String(inst.date || '').slice(0, 10) === day) {
+    const net = Number(inst.foreign_net);
+    parts.push(net === 0 ? '外資買賣超為 0' : `外資${net > 0 ? '買超' : '賣超'} ${fmt(Math.abs(net), 1)} 億元`);
+  } else parts.push('今日外資買賣超資料未取得');
+  return `${parts.join('；')}。`;
+}
+
+// The rule result under it. It says what was judged, and lists the figures
+// without calling them bullish or bearish: the rules are not shown to predict.
+function heroRule(obs) {
+  if(!obs || !obs.state) return '';
+  const crossed = [...(obs.bull || []), ...(obs.bear || [])];
+  if(crossed.length) return `本期觀察指標達到門檻：${crossed.join('、')}`;
+  return obs.state === '資料不足' ? '本期觀察指標資料不足，未判斷' : '本期觀察指標未達設定門檻';
+}
+
 function buildReportSectionMap(d, family) {
   // The hero shows no direction (the-report-watches-and-does-not-advise).
   const sig   = 'neutral';
   const emoji = '📊';
   const familyClass = familyClassName(family);
   const typeLabel = escHtml(TYPE_LABELS[d.report_type] || d.report_type || '');
-  const actionBadge = d.headline?.action ? `<span class="action-badge action-${sig}">${escHtml(d.headline.action)}</span>` : '';
+  const lead = heroLead(d);
+  const rule = lead ? heroRule(d.observation) : '';
+  // Next to the date a bare 「未達門檻」 does not say what missed which threshold.
+  const actionBadge = !lead && d.headline?.action ? `<span class="action-badge action-${sig}">${escHtml(d.headline.action)}</span>` : '';
 
   // Quick-summary key numbers for the first screen. Each tile names its period
   // and carries its own data date.
@@ -339,7 +399,7 @@ function buildReportSectionMap(d, family) {
   const keyNumbers = keyTiles.length ? `<div class="hero-keys">${keyTiles.join('')}</div>` : '';
   const cutoff = d.observation?.as_of || String(d.generated_at || '').replace('T', ' ').slice(0, 16);
   // Teaser is generated text; it sometimes keeps markdown bold markers.
-  const teaser = String(d.headline?.teaser || '—').replace(/\*\*/g, '');
+  const teaser = lead || String(d.headline?.teaser || '—').replace(/\*\*/g, '');
 
   const marketState = renderMarketState(d);
   const premarket = d.tw_premarket ? renderTwPremarket(d.tw_premarket) : '';
@@ -356,7 +416,6 @@ function buildReportSectionMap(d, family) {
   const kol = d.social_pulse ? renderKol(d.social_pulse) : '';
   const usMacro = d.us_macro?.length ? renderUsMacro(d.us_macro) : '';
   const socialHeatmap = d.social_topic_heatmap ? renderSocialTopicHeatmap(d.social_topic_heatmap) : '';
-  const predictionReview = d.prediction_review?.available !== false ? renderPredictionReview(d.prediction_review) : '';
   const historyStrip = d.history_7d ? renderHistoryStrip(d.history_7d) : '';
   const freshnessNotice = renderDataFreshnessNotice(d.data_health, d);
   const observation = d.observation ? renderObservation(d.observation) : '';
@@ -383,7 +442,9 @@ function buildReportSectionMap(d, family) {
         </div>
         <div id="hero-teaser" class="is-clamped">${escHtml(teaser)}</div>
         <button type="button" class="teaser-more" onclick="toggleTeaser(this)" aria-expanded="false">展開全文</button>
+        ${rule ? `<div class="hero-rule">${escHtml(rule)}</div>` : ''}
         ${keyNumbers}
+        <button type="button" class="hero-jump" onclick="jumpToSection('sec-interpret')">跳至盤勢解讀 ↓</button>
         ${freshnessNotice}
       </div>`,
     observation,
@@ -402,7 +463,6 @@ function buildReportSectionMap(d, family) {
     chart_orchestration: '',
     news,
     kol,
-    prediction_review: predictionReview,
     history_strip: historyStrip,
     ai: '',
     us_macro: usMacro,
@@ -870,7 +930,7 @@ const SECTION_NAV_LABELS = {
   'sec-etf0050': '0050', 'sec-inst': '三大法人',
   'sec-sector': '板塊流向', 'sec-monthly-revenue': '月營收', 'sec-history': '歷史走勢',
   'sec-external-analysts': '外部觀點', 'sec-social-heatmap': '社群熱度', 'sec-news': '新聞', 'sec-kol': 'KOL 情緒',
-  'sec-prediction-review': '預測驗證', 'sec-history-strip': '歷史對比', 'sec-ai': '深度分析',
+  'sec-history-strip': '歷史對比', 'sec-ai': '深度分析',
 };
 
 function buildAnchorNav() {
@@ -1005,7 +1065,10 @@ function renderSentiment(s, d = {}) {
   const tw_g   = s.tw_greed || {};
   const tw     = s.tw_market || {};
   const tot    = tw.total || 0;
-  const bullPct= tot ? Math.round((tw.gainers||0)/tot*100) : 50;
+  // Unchanged stocks are neither: "100 - gainers" printed them as falling.
+  const known  = tot && tw.gainers != null && tw.losers != null;
+  const bullPct= known ? Math.round(tw.gainers/tot*100) : null;
+  const bearPct= known ? Math.round(tw.losers/tot*100) : null;
   return `
     <div class="fg-note">情緒指標量測市場參與者偏向<span class="fg-greed">貪婪</span>或<span class="fg-fear">恐懼</span>的程度，數值愈高愈貪婪、愈低愈恐懼；顏色代表情緒區間，與漲跌無關。</div>
     <div class="sentiment-grid">
@@ -1045,11 +1108,11 @@ function renderSentiment(s, d = {}) {
           <span class="dn">${escHtml(tw.losers??'—')}</span>
         </div>
         <div class="breadth-bar-wrap" style="margin:12px 0 8px;">
-          <div class="breadth-bar-bull" style="width:${bullPct}%"></div>
+          <div class="breadth-bar-bull" style="width:${bullPct??0}%"></div>
         </div>
         <div class="breadth-nums">
-          <span class="up" style="font-weight:700;">漲 ${bullPct}%</span>
-          <span class="dn" style="font-weight:700;">跌 ${100-bullPct}%</span>
+          <span class="up" style="font-weight:700;">漲 ${bullPct??'—'}%</span>
+          <span class="dn" style="font-weight:700;">跌 ${bearPct??'—'}%</span>
         </div>
       </div>
     </div>`;
@@ -1060,7 +1123,7 @@ function renderSentiment(s, d = {}) {
     const titleMap = {
       'Pre-open': '📈 盤前指數走勢',
       'Close Summary': '📈 收盤指數走勢',
-      'Weekend Macro': '📈 昨夜指數走勢',
+      'Weekend Macro': '📈 近期指數走勢',
     };
     const title = titleMap[canonicalFamily(_currentTemplateFamily || 'Pre-open')] || '📈 指數走勢';
     // Drawn only when there is history to draw: evening reports carry no
@@ -1173,7 +1236,9 @@ function renderSentiment(s, d = {}) {
     const offensiveAvg = avgCum(offensiveSet);
     const sinceText = dates.length ? `${dates[0].slice(5)} 以來` : '區間內';
     const biasText = (defensiveAvg != null && offensiveAvg != null)
-      ? `${sinceText}資金相對偏向${defensiveAvg >= offensiveAvg ? '防禦' : '進攻'}族群`
+      ? (Math.abs(defensiveAvg - offensiveAvg) < 0.5
+          ? `${sinceText}進攻與防禦族群表現相近`
+          : `${sinceText}${defensiveAvg >= offensiveAvg ? '防禦' : '進攻'}族群漲跌表現較強`)
         + `（進攻平均 ${fmtPct(offensiveAvg)}、防禦平均 ${fmtPct(defensiveAvg)}）。`
       : '目前仍在觀察輪動方向。';
     const leaderText = leader
@@ -1371,6 +1436,23 @@ function sectorNamer(sf) {
   return s => markets[s.sector]?.size > 1 && label[s.market] ? `${s.sector}（${label[s.market]}）` : String(s.sector || '');
 }
 
+// Since 2026-12-25 the lists are the largest rises and falls (`ranked_by`:
+// "change"). Before, they were picked by strength against each exchange's own
+// index (2026-12-24: 上市 +2.06%, 上櫃 +1.15%), so a flat sector could be listed
+// as weak: those reports say how they were picked. Either way the rows are in
+// the order of the number they show.
+function sectorLists(sf) {
+  const by = sign => (a, b) => (a.avg_change == null) - (b.avg_change == null) || sign * (a.avg_change - b.avg_change);
+  const byChange = sf.ranked_by === 'change';
+  return {
+    byChange,
+    strong: [...(sf.top5_strong || [])].sort(by(-1)),
+    weak: [...(sf.top5_weak || [])].sort(by(1)),
+    strongTitle: byChange ? '漲幅前 5' : '相對大盤較強',
+    weakTitle: byChange ? '跌幅前 5' : '相對大盤較弱',
+  };
+}
+
 function renderSectorFlow(sf) {
   const nameOf = sectorNamer(sf);
   // Colour and sign follow the number, not the list it is in: on a day when
@@ -1384,18 +1466,18 @@ function renderSectorFlow(sf) {
       <div class="sector-pct ${cls(s.avg_change)}">${fmtPct(s.avg_change)}</div>
     </div>`).join('');
   };
-  const strList = list(sf.top5_strong||[]);
-  const wkList = list(sf.top5_weak||[]);
+  const lists = sectorLists(sf);
+  const none = text => `<span style="color:var(--muted)">${lists.byChange ? text : '無資料'}</span>`;
   return card('sec-sector', `📊 板塊資金流向 ${dateTag(sf.date)}`, `
-    <div class="card-note">板塊漲跌為${sf.date ? ` ${escHtml(shortDate(sf.date))} ` : ''}<strong>單日</strong>平均漲跌。${sf.min_stock_count ? `只列 ${escHtml(sf.min_stock_count)} 檔以上的類股。` : ''}</div>
+    <div class="card-note">板塊漲跌為${sf.date ? ` ${escHtml(shortDate(sf.date))} ` : ''}<strong>單日</strong>平均漲跌。${lists.byChange ? '' : '依相對大盤強弱挑選，數字為類股當日漲跌。'}${sf.min_stock_count ? `只列 ${escHtml(sf.min_stock_count)} 檔以上的類股。` : ''}</div>
     <div class="sector-cols">
       <div>
-        <div class="sector-col-title" style="color:var(--market-rise)">▲ 強勢板塊 Top 5</div>
-        ${strList||'<span style="color:var(--muted)">無資料</span>'}
+        <div class="sector-col-title" style="color:var(--market-rise)">▲ ${lists.strongTitle}</div>
+        ${list(lists.strong) || none('當日沒有上漲的類股')}
       </div>
       <div>
-        <div class="sector-col-title" style="color:var(--market-fall)">▼ 弱勢板塊 Top 5</div>
-        ${wkList||'<span style="color:var(--muted)">無資料</span>'}
+        <div class="sector-col-title" style="color:var(--market-fall)">▼ ${lists.weakTitle}</div>
+        ${list(lists.weak) || none('當日沒有下跌的類股')}
       </div>
     </div>
     <div style="margin-top:18px"><canvas id="sector-chart" height="220"></canvas></div>`);
@@ -1747,8 +1829,7 @@ function renderDataFreshnessNotice(health, d) {
   const explained = [];
   Object.entries(health).forEach(([key, h]) => {
     if (!h || typeof h !== 'object' || h.state === 'OK') return;
-    // Not shown on the page, so not reported missing either
-    // (the-page-shows-no-grade-of-another-report).
+    // Stored reports still list the AI self-grade that was retired on 2026-12-25.
     if (key === 'prediction_review') return;
     // A section retired since the report was stored has no name here; its raw
     // key means nothing to a reader.
@@ -1806,7 +1887,7 @@ function renderKol(sp) {
       ` : ''}
       ${narrative ? `
         <div class="observation-box">
-          <div class="obs-title">KOL 觀點與觀察重點</div>
+          <div class="obs-title">PTT 討論摘要</div>
           <div class="obs-content">${narrative}</div>
         </div>
       ` : ''}
@@ -1856,9 +1937,6 @@ function renderHistoryStrip(h) {
     ? `<div style="margin-top:6px;font-size:var(--fs-caption);color:var(--muted)">虛線左側為舊規則（會受 AI 文字用詞影響），${RULE_BOUNDARY_NOTE}，兩側不可直接比較。</div>`
     : '';
 
-  // No prediction row: the verdicts grade morning_briefs/<date>_brief.txt, not
-  // the morning report on this page (the-page-shows-no-grade-of-another-report).
-
   const topicsList = (h.recurring_topics || []).map(t =>
     `<div class="hs-topic-row">
       <span class="hs-topic-name">${escapeHtml(t.topic)}</span>
@@ -1887,31 +1965,6 @@ function renderHistoryStrip(h) {
 }
 
 // ── AI Analysis (persona tabs) ────────────────────────────────────────────────
-function renderPredictionReview(pr) {
-  if (!pr || pr.available === false) {
-    return card('sec-prediction-review', '🎯 今日預測驗證',
-      '<div style="color:var(--muted);padding:12px 0">今日資料尚未就緒</div>',
-      { collapsible: true });
-  }
-  const verdictColor = { accurate: '#16A34A', partially_accurate: '#D97706', inaccurate: '#DC2626' };
-  const verdictLabel = { accurate: '準確', partially_accurate: '部分準確', inaccurate: '不準確' };
-  const color = verdictColor[pr.verdict] || '#6B7280';
-  const label = verdictLabel[pr.verdict] || pr.verdict;
-  const scorePct = pr.score != null ? Math.round(pr.score * 100) + '%' : '';
-  const badge = `<span style="background:${color};color:#fff;padding:2px 10px;border-radius:12px;font-size:var(--fs-ui);font-weight:600">${escHtml(label)}</span>`;
-  const scoreSpan = scorePct ? `<span style="margin-left:10px;color:var(--muted);font-size:var(--fs-ui)">評分 ${scorePct}</span>` : '';
-  const summary = pr.summary ? `<div style="margin:10px 0 14px;color:var(--text)">${escHtml(pr.summary)}</div>` : '';
-  const iconMap = { correct: '✅', incorrect: '❌', partial: '⚡' };
-  const rows = (pr.predictions || []).map(p =>
-    `<div style="padding:6px 0;border-bottom:1px solid var(--border)">
-      ${iconMap[p.result] || '•'} <b>${escHtml(p.claim)}</b>
-      <span style="color:var(--muted);margin-left:6px">→ ${escHtml(p.actual)}</span>
-    </div>`
-  ).join('');
-  const body = `<div>${badge}${scoreSpan}${summary}${rows}</div>`;
-  return card('sec-prediction-review', '🎯 今日預測驗證', body, { collapsible: true });
-}
-
 function renderAI(ai) {
   const ts = ai.generated_at||'';
   const who = aiAuthorLabel(ai);
@@ -2316,8 +2369,7 @@ function buildSentimentCharts(s) {
 function buildSectorChart(sf) {
   const el = document.getElementById('sector-chart');
   if(!el) return;
-  const strong = (sf.top5_strong||[]).slice(0,5);
-  const weak   = (sf.top5_weak  ||[]).slice(0,5);
+  const { strong, weak } = sectorLists(sf);
   const nameOf  = sectorNamer(sf);
   const labels  = [...strong, ...weak].map(nameOf);
   const values  = [...strong, ...weak].map(s=>s.avg_change ?? null);
