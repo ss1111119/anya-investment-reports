@@ -196,7 +196,7 @@ function collapseAllSections() {
 // AI 深度分析 are folded into the 盤勢解讀 card ('interpretation').
 const WEEKLY_TEMPLATE_SECTION_ORDER = {
   'Pre-open': ['hero', 'observation', 'premarket', 'us_macro', 'market_state', 'etf_0050', 'interpretation', 'history', 'history_strip', 'news', 'social_heatmap', 'kol'],
-  'Close Summary': ['hero', 'observation', 'institutional', 'market_state', 'sector_flow', 'monthly_revenue', 'etf_0050', 'us_sector_history', 'interpretation', 'history_strip', 'external_analyst_views', 'news', 'social_heatmap', 'kol'],
+  'Close Summary': ['hero', 'observation', 'institutional', 'market_state', 'sector_flow', 'industry_institutional', 'monthly_revenue', 'etf_0050', 'us_sector_history', 'interpretation', 'history_strip', 'external_analyst_views', 'news', 'social_heatmap', 'kol'],
   'Weekend Macro': ['hero', 'observation', 'us_macro', 'commodities_rates', 'us_sector_history', 'institutional', 'market_state', 'etf_0050', 'interpretation', 'history', 'history_strip', 'external_analyst_views', 'news', 'social_heatmap', 'kol'],
 };
 
@@ -408,6 +408,7 @@ function buildReportSectionMap(d, family) {
   const usSectorHistory = d.us_sector_history?.series?.length ? renderUsSectorHistory(d.us_sector_history) : '';
   const institutional = d.institutional ? renderInstitutional(d.institutional) : '';
   const sectorFlow = d.sector_flow ? renderSectorFlow(d.sector_flow) : '';
+  const industryInstitutional = d.industry_institutional ? renderIndustryInstitutional(d.industry_institutional) : '';
   const monthlyRevenue = d.monthly_revenue_summary ? renderMonthlyRevenue(d.monthly_revenue_summary) : '';
   const externalAnalystViews = d.external_analyst_views ? renderExternalAnalystViews(d.external_analyst_views) : '';
   const news = d.market_news && (d.market_news.source_groups?.length || d.market_news.news_list?.length || d.market_news.themes?.length)
@@ -457,6 +458,7 @@ function buildReportSectionMap(d, family) {
     us_sector_history: usSectorHistory,
     institutional,
     sector_flow: sectorFlow,
+    industry_institutional: industryInstitutional,
     monthly_revenue: monthlyRevenue,
     external_analyst_views: externalAnalystViews,
     interpretation: '',
@@ -928,7 +930,7 @@ const SECTION_NAV_LABELS = {
   'sec-tw': '台股盤前', 'sec-macro': '美股指標', 'sec-commodities-rates': '商品與利率',
   'sec-us-sector': '美股類股', 'sec-market-state': '市場狀態',
   'sec-etf0050': '0050', 'sec-inst': '三大法人',
-  'sec-sector': '板塊流向', 'sec-monthly-revenue': '月營收', 'sec-history': '歷史走勢',
+  'sec-sector': '類股漲跌', 'sec-industry-inst': '法人買賣產業', 'sec-monthly-revenue': '月營收', 'sec-history': '歷史走勢',
   'sec-external-analysts': '外部觀點', 'sec-social-heatmap': '社群熱度', 'sec-news': '新聞', 'sec-kol': 'KOL 情緒',
   'sec-history-strip': '歷史對比', 'sec-ai': '深度分析',
 };
@@ -1468,7 +1470,7 @@ function renderSectorFlow(sf) {
   };
   const lists = sectorLists(sf);
   const none = text => `<span style="color:var(--muted)">${lists.byChange ? text : '無資料'}</span>`;
-  return card('sec-sector', `📊 板塊資金流向 ${dateTag(sf.date)}`, `
+  return card('sec-sector', `📊 類股漲跌 ${dateTag(sf.date)}`, `
     <div class="card-note">板塊漲跌為${sf.date ? ` ${escHtml(shortDate(sf.date))} ` : ''}<strong>單日</strong>平均漲跌。${lists.byChange ? '' : '依相對大盤強弱挑選，數字為類股當日漲跌。'}${sf.min_stock_count ? `只列 ${escHtml(sf.min_stock_count)} 檔以上的類股。` : ''}</div>
     <div class="sector-cols">
       <div>
@@ -1481,6 +1483,27 @@ function renderSectorFlow(sf) {
       </div>
     </div>
     <div style="margin-top:18px"><canvas id="sector-chart" height="220"></canvas></div>`);
+}
+
+// ── Industries by foreign and trust net buying ───────────────────────────────
+// Both investors are shown beside the total: on 2026-12-24 金融保險業 read -19.2
+// because +161.5 and -180.7 cancelled. The leading stock says when one name
+// carried the industry.
+function renderIndustryInstitutional(s) {
+  const amount = v => v == null ? '—' : `${v > 0 ? '+' : ''}${fmt(v, 1)}`;
+  const cell = (label, v) => `<td class="${cls(v)}" data-label="${label}">${amount(v)}</td>`;
+  const table = (title, color, list, none) => `
+    <div class="sector-col-title" style="margin-top:14px;color:var(--market-${color})">${title}</div>
+    ${list?.length ? `<table class="ind-inst"><thead><tr><th>產業</th><th>合計</th><th>外資</th><th>投信</th><th>近 5 日</th><th>影響最大個股</th></tr></thead><tbody>${list.map(x => `
+      <tr>
+        <td class="ind-name">${escHtml(x.industry)}</td>
+        ${cell('合計', x.total)}${cell('外資', x.foreign)}${cell('投信', x.trust)}${cell('近 5 日', x.window_total)}
+        <td class="ind-lead">${escHtml(x.lead_stock?.name || x.lead_stock?.code || '')} <span class="${cls(x.lead_stock?.total)}">${amount(x.lead_stock?.total)}</span></td>
+      </tr>`).join('')}</tbody></table>` : `<span style="color:var(--muted)">${none}</span>`}`;
+  return card('sec-industry-inst', `🏦 法人買賣超產業排行 ${dateTag(s.date)}`, `
+    <div class="card-note">${escHtml(shortDate(s.date))} 外資加投信，單位億元。以買賣超股數乘收盤價<strong>估算</strong>；不含 ETF 與自營商；當日晚間的數字之後可能修正。只列 ${fmt(s.min_stock_count, 0)} 檔以上的產業。</div>
+    ${table('▲ 買超前 5', 'rise', s.bought, '當日沒有買超的產業')}
+    ${table('▼ 賣超前 5', 'fall', s.sold, '當日沒有賣超的產業')}`);
 }
 
 // ── Monthly revenue, market-wide (monthly-revenue-is-reported-market-wide) ────
@@ -1807,7 +1830,7 @@ const DATA_HEALTH_LABELS = {
   us_macro: '美股宏觀', asia_market: '亞洲市場', sentiment: '情緒指標',
   market_news: '新聞', ai_analysis: '深度分析', tw_premarket: '盤前數據',
   tw_market_internals: '市場狀態', institutional: '三大法人',
-  sector_flow: '類股排行', social_pulse: 'KOL 情緒',
+  sector_flow: '類股漲跌', industry_institutional: '法人買賣超產業排行', social_pulse: 'KOL 情緒',
 };
 
 // A section can be missing for different reasons, and "暫無資料" read as
