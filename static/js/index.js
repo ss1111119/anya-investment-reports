@@ -1941,7 +1941,7 @@ function renderHistoryStrip(h) {
     `<div class="hs-topic-row">
       <span class="hs-topic-name">${escapeHtml(t.topic)}</span>
       <span class="hs-topic-source">${t.source === 'social' ? '社群' : '科技'}</span>
-      <span class="hs-topic-days">連續 ${escHtml(t.days)} 天</span>
+      <span class="hs-topic-days">近 7 天出現 ${escHtml(t.days)} 天</span>
     </div>`
   ).join('');
 
